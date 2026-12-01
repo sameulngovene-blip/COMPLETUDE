@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="COMPLETUDE. Calçados, electrónicos e acessórios.">
+  <meta name="theme-color" content="#111111">
   <title>COMPLETUDE. | Loja Online</title>
   <link rel="stylesheet" href="style.css">
-
   <style>
     [hidden] {
       display: none !important;
@@ -34,46 +34,34 @@
 
     <!-- PÁGINA INDIVIDUAL DO PRODUTO -->
     <section id="productDetail" class="product-detail" hidden>
-
       <a href="./" class="back-link">← Voltar à loja</a>
 
       <div class="detail-layout">
-
         <div id="detailGallery" class="detail-gallery"></div>
 
         <div class="detail-information">
-
           <p class="tag">COMPLETUDE</p>
-
           <h1 id="detailName"></h1>
-
           <p id="detailPrice" class="product-price"></p>
-
           <p id="detailDescription"></p>
 
-          <!-- ESCOLHA DAS VARIAÇÕES -->
-          <div class="product-options">
+          <div id="detailColors"></div>
+          <div id="detailSizes"></div>
 
-            <div id="detailColors"></div>
-
-            <div id="detailSizes"></div>
-
-            <div class="quantity-option">
-              <label for="detailQuantity">Quantidade</label>
-              <input
-                type="number"
-                id="detailQuantity"
-                min="1"
-                value="1"
-              >
-            </div>
-
+          <div class="quantity-option">
+            <label for="detailQuantity">Quantidade</label>
+            <input
+              type="number"
+              id="detailQuantity"
+              min="1"
+              value="1"
+              required
+            >
           </div>
 
           <button type="button" id="detailOrderButton">
             FAZER O PEDIDO
           </button>
-
         </div>
       </div>
     </section>
@@ -86,7 +74,6 @@
 
     <!-- CATÁLOGO -->
     <section class="catalog" id="catalogo">
-
       <div class="catalog-heading">
         <div>
           <p class="tag">A NOSSA SELECÇÃO</p>
@@ -107,16 +94,13 @@
       <p id="emptyMessage" class="empty-message" hidden>
         Não encontramos produtos nesta categoria.
       </p>
-
     </section>
 
     <!-- VANTAGENS -->
     <section class="benefits">
-
       <h2>Compre com confiança</h2>
 
       <div class="benefit-list">
-
         <div>
           <span>🚚</span>
           <strong>Entrega grátis</strong>
@@ -134,16 +118,36 @@
           <strong>Encomenda fácil</strong>
           <p>Faça o seu pedido pelo WhatsApp.</p>
         </div>
-
       </div>
     </section>
 
-    <!-- FORMULÁRIO: SOMENTE DADOS PESSOAIS -->
-    <section class="order-section" id="pedido" hidden>
+  </main>
 
-      <h2>Finalize o seu pedido</h2>
+  <!-- JANELA POP-UP DE ENCOMENDA -->
+  <section
+    class="order-overlay"
+    id="pedido"
+    hidden
+    aria-hidden="true"
+  >
+    <div class="order-backdrop" id="orderBackdrop"></div>
 
-      <p>Preencha os seus dados para concluir a encomenda.</p>
+    <div
+      class="order-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="orderModalTitle"
+    >
+      <button
+        type="button"
+        id="closeOrderModal"
+        class="close-modal"
+        aria-label="Fechar"
+      >×</button>
+
+      <p class="tag">QUASE CONCLUÍDO</p>
+      <h2 id="orderModalTitle">Finalize o seu pedido</h2>
+      <p>Preencha os seus dados para confirmar a encomenda pelo WhatsApp.</p>
 
       <div class="selected-product" id="selectedProduct"></div>
 
@@ -165,7 +169,7 @@
           placeholder="Ex.: 84xxxxxxx"
         >
 
-        <label for="deliveryDate">Data preferida de entrega</label>
+        <label for="deliveryDate">Dia preferido para receber</label>
         <input
           type="date"
           id="deliveryDate"
@@ -176,7 +180,7 @@
         <textarea
           id="location"
           required
-          placeholder="Bairro, rua, casa ou ponto de referência"
+          placeholder="Bairro, rua e um ponto de referência"
         ></textarea>
 
         <button type="submit">
@@ -184,9 +188,8 @@
         </button>
 
       </form>
-    </section>
-
-  </main>
+    </div>
+  </section>
 
   <footer>
     <img src="assets/logo.png" alt="COMPLETUDE" class="footer-logo">
@@ -195,7 +198,7 @@
   </footer>
 
   <script src="products.js"></script>
-<script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 
 </body>
 </html>
