@@ -78,31 +78,72 @@ img {
   font-weight: bold;
 }
 
-/* APRESENTAÇÃO */
+/* BANNER PRINCIPAL */
 
-.welcome {
-  padding: 75px 8%;
-  text-align: center;
-  background: var(--cream);
+.hero-banner {
+  min-height: 440px;
+  padding: 55px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
 }
 
-.tag {
-  color: var(--gold);
-  font-size: 11px;
+.hero-content {
+  max-width: 510px;
+}
+
+.hero-content .tag {
+  color: #d1ad7e;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+  letter-spacing: -1.5px;
+}
+
+.hero-content > p:not(.tag) {
+  color: #d0d0d0;
+  font-size: 16px;
+  max-width: 420px;
+  margin-bottom: 28px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 15px 23px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 12px;
   font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  border-radius: 3px;
+  transition: 0.2s;
 }
 
-.welcome h1 {
-  max-width: 650px;
-  margin: 0 auto 14px;
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.15;
+.hero-button:hover {
+  background: var(--white);
 }
 
-.welcome > p:last-child {
-  color: var(--gray);
+.hero-image {
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e9e1d5;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* CATEGORIAS */
@@ -357,7 +398,7 @@ img {
   font-size: 14px;
 }
 
-/* JANELA POP-UP DE ENCOMENDA */
+/* POP-UP DE ENCOMENDA */
 
 .order-overlay {
   position: fixed;
@@ -539,8 +580,22 @@ footer small {
     width: 120px;
   }
 
-  .welcome {
-    padding: 55px 6%;
+  .hero-banner {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 42px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content > p:not(.tag) {
+    font-size: 14px;
+  }
+
+  .hero-image {
+    height: 260px;
   }
 
   .categories,
