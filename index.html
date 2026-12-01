@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compre os seus mocassins masculinos na COMPLETUDE. Entrega grátis em Maputo e Matola.">
+  <title>COMPLETUDE | Mocassins Masculinos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">COMPLETUDE.</a>
+    <a href="#pedido" class="header-button">Fazer pedido</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="tag">ESTILO • CONFORTO • ELEGÂNCIA</p>
+      <h1>O detalhe que transforma o seu estilo.</h1>
+      <p class="description">
+        Mocassins masculinos para quem valoriza elegância e conforto em qualquer ocasião.
+      </p>
+
+      <div class="product-image">
+        <img src="assets/mocassim-camel.jpg" alt="Mocassim masculino COMPLETUDE">
+      </div>
+
+      <div class="price">
+        <span>Preço especial</span>
+        <strong>2.499 MT</strong>
+      </div>
+
+      <a href="#pedido" class="main-button">ENCOMENDAR AGORA</a>
+
+      <p class="delivery">🚚 Entrega grátis em Maputo e Matola</p>
+      <p class="payment">Pague somente quando receber o produto.</p>
+    </section>
+
+    <section class="details">
+      <h2>Elegância em cada passo.</h2>
+      <p>Um modelo versátil para combinar com diferentes ocasiões e estilos.</p>
+
+      <div class="features">
+        <div>✓ Design elegante</div>
+        <div>✓ Fácil de combinar</div>
+        <div>✓ Ideal para várias ocasiões</div>
+      </div>
+    </section>
+
+    <section class="order" id="pedido">
+      <h2>Faça o seu pedido</h2>
+      <p>Preencha os dados para enviar a sua encomenda pelo WhatsApp.</p>
+
+      <form id="orderForm">
+        <label for="name">Nome completo</label>
+        <input type="text" id="name" required placeholder="O seu nome">
+
+        <label for="phone">Número de telefone</label>
+        <input type="tel" id="phone" required placeholder="Ex.: 84xxxxxxx">
+
+        <label for="color">Escolha a cor</label>
+        <select id="color" required>
+          <option value="">Selecionar cor</option>
+          <option value="Camel">Camel</option>
+          <option value="Castanho escuro">Castanho escuro</option>
+          <option value="Preto">Preto</option>
+          <option value="Azul">Azul</option>
+        </select>
+
+        <label for="size">Tamanho</label>
+        <select id="size" required>
+          <option value="">Selecionar tamanho</option>
+          <option>38</option>
+          <option>39</option>
+          <option>40</option>
+          <option>41</option>
+          <option>42</option>
+          <option>43</option>
+          <option>44</option>
+          <option>45</option>
+        </select>
+
+        <label for="quantity">Quantidade</label>
+        <input type="number" id="quantity" min="1" value="1" required>
+
+        <label for="location">Bairro ou localização</label>
+        <input type="text" id="location" required placeholder="Onde pretende receber?">
+
+        <label for="notes">Observações (opcional)</label>
+        <textarea id="notes" placeholder="Alguma informação adicional?"></textarea>
+
+        <button type="submit">ENVIAR PEDIDO PELO WHATSAPP</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>COMPLETUDE.</p>
+    <small>© 2026 COMPLETUDE. Todos os direitos reservados.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
