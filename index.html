@@ -21,7 +21,6 @@
     <a href="./" class="logo">
       <img src="assets/logo.png" alt="COMPLETUDE">
     </a>
-
     <a href="./#catalogo" class="header-button">Ver produtos</a>
   </header>
 
@@ -35,23 +34,46 @@
 
     <!-- PÁGINA INDIVIDUAL DO PRODUTO -->
     <section id="productDetail" class="product-detail" hidden>
+
       <a href="./" class="back-link">← Voltar à loja</a>
 
       <div class="detail-layout">
+
         <div id="detailGallery" class="detail-gallery"></div>
 
         <div class="detail-information">
+
           <p class="tag">COMPLETUDE</p>
+
           <h1 id="detailName"></h1>
+
           <p id="detailPrice" class="product-price"></p>
+
           <p id="detailDescription"></p>
 
-          <div id="detailColors"></div>
-          <div id="detailSizes"></div>
+          <!-- ESCOLHA DAS VARIAÇÕES -->
+          <div class="product-options">
+
+            <div id="detailColors"></div>
+
+            <div id="detailSizes"></div>
+
+            <div class="quantity-option">
+              <label for="detailQuantity">Quantidade</label>
+              <input
+                type="number"
+                id="detailQuantity"
+                min="1"
+                value="1"
+              >
+            </div>
+
+          </div>
 
           <button type="button" id="detailOrderButton">
             FAZER O PEDIDO
           </button>
+
         </div>
       </div>
     </section>
@@ -64,6 +86,7 @@
 
     <!-- CATÁLOGO -->
     <section class="catalog" id="catalogo">
+
       <div class="catalog-heading">
         <div>
           <p class="tag">A NOSSA SELECÇÃO</p>
@@ -84,13 +107,16 @@
       <p id="emptyMessage" class="empty-message" hidden>
         Não encontramos produtos nesta categoria.
       </p>
+
     </section>
 
     <!-- VANTAGENS -->
     <section class="benefits">
+
       <h2>Compre com confiança</h2>
 
       <div class="benefit-list">
+
         <div>
           <span>🚚</span>
           <strong>Entrega grátis</strong>
@@ -108,46 +134,54 @@
           <strong>Encomenda fácil</strong>
           <p>Faça o seu pedido pelo WhatsApp.</p>
         </div>
+
       </div>
     </section>
 
-    <!-- FORMULÁRIO DE PEDIDO -->
+    <!-- FORMULÁRIO: SOMENTE DADOS PESSOAIS -->
     <section class="order-section" id="pedido" hidden>
-      <h2>Finalize o seu pedido</h2>
-      <p>Preencha os dados para continuar pelo WhatsApp.</p>
 
-      <div class="selected-product" id="selectedProduct">
-        Nenhum produto seleccionado.
-      </div>
+      <h2>Finalize o seu pedido</h2>
+
+      <p>Preencha os seus dados para concluir a encomenda.</p>
+
+      <div class="selected-product" id="selectedProduct"></div>
 
       <form id="orderForm">
 
         <label for="name">Nome completo</label>
-        <input type="text" id="name" required placeholder="O seu nome">
+        <input
+          type="text"
+          id="name"
+          required
+          placeholder="O seu nome"
+        >
 
         <label for="phone">Número de telefone</label>
-        <input type="tel" id="phone" required placeholder="Ex.: 84xxxxxxx">
+        <input
+          type="tel"
+          id="phone"
+          required
+          placeholder="Ex.: 84xxxxxxx"
+        >
 
-        <label for="color">Cor (quando aplicável)</label>
-        <select id="color">
-          <option value="">Seleccionar cor</option>
-        </select>
+        <label for="deliveryDate">Data preferida de entrega</label>
+        <input
+          type="date"
+          id="deliveryDate"
+          required
+        >
 
-        <label for="size">Tamanho (quando aplicável)</label>
-        <select id="size">
-          <option value="">Seleccionar tamanho</option>
-        </select>
+        <label for="location">Endereço de entrega</label>
+        <textarea
+          id="location"
+          required
+          placeholder="Bairro, rua, casa ou ponto de referência"
+        ></textarea>
 
-        <label for="quantity">Quantidade</label>
-        <input type="number" id="quantity" min="1" value="1" required>
-
-        <label for="location">Bairro ou localização</label>
-        <input type="text" id="location" required placeholder="Onde pretende receber?">
-
-        <label for="notes">Observações (opcional)</label>
-        <textarea id="notes" placeholder="Informações adicionais"></textarea>
-
-        <button type="submit">ENVIAR PEDIDO PELO WHATSAPP</button>
+        <button type="submit">
+          ENVIAR PEDIDO PELO WHATSAPP
+        </button>
 
       </form>
     </section>
