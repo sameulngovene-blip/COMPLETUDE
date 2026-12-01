@@ -2,7 +2,9 @@
 const WHATSAPP_NUMBER = "258879895077";
 
 let selectedProduct = null;
-let activeCategory = "todos";
+let selectedColor = "";
+let selectedSize = "";
+let selectedQuantity = 1;
 
 const categories = window.CATEGORIES || [];
 const products = window.PRODUCTS || [];
@@ -27,7 +29,7 @@ function escapeHTML(value) {
   })[character]);
 }
 
-// MOSTRAR CATEGORIAS
+// CATEGORIAS
 function renderCategories() {
   categoryList.innerHTML = `
     <button class="category-button" data-category="todos">
@@ -49,7 +51,9 @@ function renderCategories() {
   });
 }
 
-// MOSTRAR PRODUTOS
+let activeCategory = "todos";
+
+// CATÁLOGO
 function renderProducts() {
   const search = searchInput.value.toLowerCase().trim();
 
@@ -85,7 +89,7 @@ function renderProducts() {
           type="button"
           class="product-button"
           data-product="${escapeHTML(product.id)}">
-          FAZER O PEDIDO
+          VER PRODUTO
         </button>
       </div>
     </article>
@@ -96,148 +100,170 @@ function renderProducts() {
 
   productList.querySelectorAll(".product-button").forEach(button => {
     button.addEventListener("click", () => {
-      selectProduct(button.dataset.product);
+      window.location.href =
+        "./?produto=" + encodeURIComponent(button.dataset.product);
     });
   });
 }
 
-// PREENCHER CORES E TAMANHOS
-function fillOptions(selectId, options) {
-  const select = document.getElementById(selectId);
-  const label = document.querySelector(`label[for="${selectId}"]`);
+// CRIAR OPÇÕES DE COR E TAMANHO
+function createProductOptions(containerId, selectId, labelText, options) {
+  const container = document.getElementById(containerId);
 
-  select.innerHTML = "";
-
-  const hasOptions = Array.isArray(options) && options.length > 0;
-
-  select.hidden = !hasOptions;
-  select.required = hasOptions;
-
-  if (label) {
-    label.hidden = !hasOptions;
+  if (!Array.isArray(options) || options.length === 0) {
+    container.innerHTML = "";
+    return;
   }
 
-  if (!hasOptions) return;
-
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Seleccionar";
-  select.appendChild(placeholder);
-
-  options.forEach(option => {
-    const element = document.createElement("option");
-    element.value = option;
-    element.textContent = option;
-    select.appendChild(element);
-  });
-}
-
-// SELECCIONAR PRODUTO E MOSTRAR FORMULÁRIO
-function selectProduct(productId) {
-  const product = products.find(item => item.id === productId);
-
-  if (!product) return;
-
-  selectedProduct = product;
-
-  document.getElementById("selectedProduct").textContent =
-    `${product.name} — ${formatPrice(product.price)}`;
-
-  orderForm.reset();
-
-  fillOptions("color", product.colors);
-  fillOptions("size", product.sizes);
-
-  orderSection.hidden = false;
-
-  orderSection.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  container.innerHTML = `
+    <label for="${selectId}">${labelText}</label>
+    <select id="${selectId}" required>
+      <option value="">Seleccionar ${labelText.toLowerCase()}</option>
+      ${options.map(option => `
+        <option value="${escapeHTML(option)}">
+          ${escapeHTML(option)}
+        </option>
+      `).join("")}
+    </select>
+  `;
 }
 
 // PÁGINA INDIVIDUAL DO PRODUTO
 function renderProductDetail(product) {
+  selectedProduct = product;
+
   document.getElementById("welcome").hidden = true;
   document.getElementById("categorias").hidden = true;
   document.getElementById("catalogo").hidden = true;
   document.querySelector(".benefits").hidden = true;
 
-  const detail = document.getElementById("productDetail");
-  detail.hidden = false;
+  document.getElementById("productDetail").hidden = false;
 
   document.getElementById("detailName").textContent = product.name;
-
   document.getElementById("detailPrice").textContent =
     formatPrice(product.price);
-
   document.getElementById("detailDescription").textContent =
     product.description || "";
 
   document.getElementById("detailGallery").innerHTML =
     product.images.map(image => `
-      <img src="${escapeHTML(image)}"
-        alt="${escapeHTML(product.name)}">
+      <img
+        src="${escapeHTML(image)}"
+        alt="${escapeHTML(product.name)}"
+      >
     `).join("");
 
-  document.getElementById("detailColors").textContent =
-    product.colors?.length
-      ? "Cores disponíveis: " + product.colors.join(", ")
-      : "";
+  createProductOptions(
+    "detailColors",
+    "productColor",
+    "Escolha a cor",
+    product.colors
+  );
 
-  document.getElementById("detailSizes").textContent =
-    product.sizes?.length
-      ? "Tamanhos disponíveis: " + product.sizes.join(", ")
-      : "";
+  createProductOptions(
+    "detailSizes",
+    "productSize",
+    "Escolha o tamanho",
+    product.sizes
+  );
+
+  document.getElementById("detailQuantity").value = 1;
 
   document.getElementById("detailOrderButton")
     .addEventListener("click", () => {
-      selectProduct(product.id);
+
+      const colorSelect = document.getElementById("productColor");
+      const sizeSelect = document.getElementById("productSize");
+
+      selectedColor = colorSelect ? colorSelect.value : "";
+      selectedSize = sizeSelect ? sizeSelect.value : "";
+
+      selectedQuantity = Number(
+        document.getElementById("detailQuantity").value
+      );
+
+      if (colorSelect && !selectedColor) {
+        alert("Por favor, escolha a cor.");
+        colorSelect.focus();
+        return;
+      }
+
+      if (sizeSelect && !selectedSize) {
+        alert("Por favor, escolha o tamanho.");
+        sizeSelect.focus();
+        return;
+      }
+
+      if (!Number.isInteger(selectedQuantity) || selectedQuantity < 1) {
+        alert("Seleccione uma quantidade válida.");
+        return;
+      }
+
+      const total = product.price * selectedQuantity;
+
+      document.getElementById("selectedProduct").textContent =
+        `${product.name} | Cor: ${selectedColor || "Não aplicável"} | Tamanho: ${selectedSize || "Não aplicável"} | Quantidade: ${selectedQuantity} | Total: ${formatPrice(total)}`;
+
+      orderForm.reset();
+
+      orderSection.hidden = false;
+
+      orderSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     });
 }
 
 // PESQUISA
 searchInput.addEventListener("input", renderProducts);
 
+// DATA DE ENTREGA: IMPEDIR DATAS PASSADAS
+const deliveryDate = document.getElementById("deliveryDate");
+
+const today = new Date();
+const localDate =
+  today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0") + "-" +
+  String(today.getDate()).padStart(2, "0");
+
+deliveryDate.min = localDate;
+
 // ENVIAR PEDIDO PELO WHATSAPP
 orderForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
   if (!selectedProduct) {
-    alert("Seleccione primeiro um produto.");
+    alert("Não foi possível identificar o produto.");
     return;
   }
 
   const name = document.getElementById("name").value.trim();
   const phone = document.getElementById("phone").value.trim();
-  const color = document.getElementById("color").value;
-  const size = document.getElementById("size").value;
-  const quantity = Number(document.getElementById("quantity").value);
+  const date = deliveryDate.value;
   const location = document.getElementById("location").value.trim();
-  const notes = document.getElementById("notes").value.trim();
 
-  const total = selectedProduct.price * quantity;
+  const total = selectedProduct.price * selectedQuantity;
 
   const message = `
 *NOVO PEDIDO — COMPLETUDE*
 
-*Produto:* ${selectedProduct.name}
-*Preço unitário:* ${formatPrice(selectedProduct.price)}
-*Quantidade:* ${quantity}
-*Total:* ${formatPrice(total)}
+*PRODUTO*
+Produto: ${selectedProduct.name}
+Preço unitário: ${formatPrice(selectedProduct.price)}
+Cor: ${selectedColor || "Não aplicável"}
+Tamanho: ${selectedSize || "Não aplicável"}
+Quantidade: ${selectedQuantity}
+Total: ${formatPrice(total)}
 
-*Cor:* ${color || "Não aplicável"}
-*Tamanho:* ${size || "Não aplicável"}
+*DADOS DO CLIENTE*
+Nome: ${name}
+Telefone: ${phone}
+Data pretendida de entrega: ${date}
+Endereço: ${location}
 
-*Dados do cliente*
-*Nome:* ${name}
-*Telefone:* ${phone}
-*Localização:* ${location}
-
-*Observações:* ${notes || "Nenhuma"}
-
-*Entrega:* Grátis em Maputo e Matola
-*Pagamento:* Na entrega
+*ENTREGA:* Grátis em Maputo e Matola
+*PAGAMENTO:* Na entrega
 
 Aguardo a confirmação do meu pedido.
   `.trim();
