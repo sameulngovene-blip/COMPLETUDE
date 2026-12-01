@@ -7,6 +7,12 @@
   <meta name="description" content="COMPLETUDE. Calçados, electrónicos e acessórios.">
   <title>COMPLETUDE. | Loja Online</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -44,7 +50,7 @@
           <div id="detailSizes"></div>
 
           <button type="button" id="detailOrderButton">
-            ENCOMENDAR AGORA
+            FAZER O PEDIDO
           </button>
         </div>
       </div>
@@ -105,9 +111,9 @@
       </div>
     </section>
 
-    <!-- FORMULÁRIO DE ENCOMENDA -->
-    <section class="order-section" id="pedido">
-      <h2>Finalize a sua encomenda</h2>
+    <!-- FORMULÁRIO DE PEDIDO -->
+    <section class="order-section" id="pedido" hidden>
+      <h2>Finalize o seu pedido</h2>
       <p>Preencha os dados para continuar pelo WhatsApp.</p>
 
       <div class="selected-product" id="selectedProduct">
@@ -141,7 +147,7 @@
         <label for="notes">Observações (opcional)</label>
         <textarea id="notes" placeholder="Informações adicionais"></textarea>
 
-        <button type="submit">CONTINUAR PELO WHATSAPP</button>
+        <button type="submit">ENVIAR PEDIDO PELO WHATSAPP</button>
 
       </form>
     </section>
