@@ -4,93 +4,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mocassins masculinos COMPLETUDE. Entrega grátis em Maputo e Matola.">
-  <title>COMPLETUDE. | Mocassins Masculinos</title>
+  <meta name="description" content="Descubra os produtos da COMPLETUDE. Calçados, electrónicos e acessórios.">
+  <title>COMPLETUDE. | Loja Online</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header>
+  <header class="header">
     <a href="#" class="logo">
       <img src="assets/logo.png" alt="COMPLETUDE">
     </a>
-    <a href="#pedido" class="header-button">Fazer pedido</a>
+
+    <a href="#catalogo" class="header-button">Ver produtos</a>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="tag">ESTILO • CONFORTO • ELEGÂNCIA</p>
 
-      <h1>O detalhe que transforma o seu estilo.</h1>
-
-      <p class="description">
-        Mocassins masculinos para quem valoriza elegância,
-        conforto e versatilidade em qualquer ocasião.
-      </p>
-
-      <div class="product-gallery">
-        <img src="assets/mocassim-camel.jpg" alt="Mocassim camel">
-        <img src="assets/mocassim-catanho.jpg" alt="Mocassim castanho">
-        <img src="assets/mocassim-preto.jpg" alt="Mocassim preto">
-        <img src="assets/mocassim-Azul.jpg" alt="Mocassim azul">
-      </div>
-
-      <div class="price">
-        <span>Preço</span>
-        <strong>2.499 MT</strong>
-      </div>
-
-      <a href="#pedido" class="main-button">ENCOMENDAR AGORA</a>
-
-      <p class="delivery">🚚 Entrega grátis em Maputo e Matola</p>
-      <p class="payment">Pague somente quando receber o produto.</p>
-    </section>
-
-    <section class="details">
-      <h2>Elegância em cada passo.</h2>
+    <section class="welcome">
+      <p class="tag">BEM-VINDO À COMPLETUDE</p>
+      <h1>Encontre o que combina consigo.</h1>
       <p>
-        Um modelo versátil para combinar com diferentes
-        ocasiões e estilos.
+        Qualidade, estilo e praticidade.
+        Descubra os nossos produtos.
       </p>
+    </section>
 
-      <div class="features">
-        <div>✓ Design elegante</div>
-        <div>✓ Quatro opções de cor</div>
-        <div>✓ Tamanhos do 38 ao 45</div>
+    <section class="categories" id="categorias">
+      <h2>Explore as categorias</h2>
+      <div id="categoryList" class="category-list"></div>
+    </section>
+
+    <section class="catalog" id="catalogo">
+      <div class="catalog-heading">
+        <div>
+          <p class="tag">A NOSSA SELECÇÃO</p>
+          <h2 id="catalogTitle">Todos os produtos</h2>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Pesquisar produtos..."
+        >
+      </div>
+
+      <div id="productList" class="product-grid"></div>
+
+      <p id="emptyMessage" class="empty-message" hidden>
+        Não encontramos produtos nesta categoria.
+      </p>
+    </section>
+
+    <section class="benefits">
+      <h2>Compre com confiança</h2>
+
+      <div class="benefit-list">
+        <div>
+          <span>🚚</span>
+          <strong>Entrega grátis</strong>
+          <p>Em Maputo e Matola.</p>
+        </div>
+
+        <div>
+          <span>💳</span>
+          <strong>Pagamento na entrega</strong>
+          <p>Pague quando receber.</p>
+        </div>
+
+        <div>
+          <span>📱</span>
+          <strong>Encomenda fácil</strong>
+          <p>Faça o seu pedido pelo WhatsApp.</p>
+        </div>
       </div>
     </section>
 
-    <section class="order" id="pedido">
-      <h2>Faça o seu pedido</h2>
-      <p>Preencha os dados para encomendar pelo WhatsApp.</p>
+    <section class="order-section" id="pedido">
+      <h2>Finalize a sua encomenda</h2>
+      <p>Preencha os dados para continuar pelo WhatsApp.</p>
+
+      <div class="selected-product" id="selectedProduct">
+        Nenhum produto seleccionado.
+      </div>
 
       <form id="orderForm">
+
         <label for="name">Nome completo</label>
         <input type="text" id="name" required placeholder="O seu nome">
 
         <label for="phone">Número de telefone</label>
         <input type="tel" id="phone" required placeholder="Ex.: 84xxxxxxx">
 
-        <label for="color">Escolha a cor</label>
-        <select id="color" required>
-          <option value="">Selecionar cor</option>
-          <option value="Camel">Camel</option>
-          <option value="Castanho escuro">Castanho escuro</option>
-          <option value="Preto">Preto</option>
-          <option value="Azul">Azul</option>
+        <label for="color">Cor (quando aplicável)</label>
+        <select id="color">
+          <option value="">Seleccionar cor</option>
         </select>
 
-        <label for="size">Tamanho</label>
-        <select id="size" required>
-          <option value="">Selecionar tamanho</option>
-          <option>38</option>
-          <option>39</option>
-          <option>40</option>
-          <option>41</option>
-          <option>42</option>
-          <option>43</option>
-          <option>44</option>
-          <option>45</option>
+        <label for="size">Tamanho (quando aplicável)</label>
+        <select id="size">
+          <option value="">Seleccionar tamanho</option>
         </select>
 
         <label for="quantity">Quantidade</label>
@@ -102,16 +117,21 @@
         <label for="notes">Observações (opcional)</label>
         <textarea id="notes" placeholder="Informações adicionais"></textarea>
 
-        <button type="submit">ENVIAR PEDIDO PELO WHATSAPP</button>
+        <button type="submit">CONTINUAR PELO WHATSAPP</button>
+
       </form>
     </section>
+
   </main>
 
   <footer>
-    <p>COMPLETUDE.</p>
+    <img src="assets/logo.png" alt="COMPLETUDE" class="footer-logo">
+    <p>Estilo, qualidade e confiança.</p>
     <small>© 2026 COMPLETUDE. Todos os direitos reservados.</small>
   </footer>
 
+  <script src="products.js"></script>
   <script src="script.js"></script>
+
 </body>
 </html>
