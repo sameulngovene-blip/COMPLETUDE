@@ -18,10 +18,14 @@ const selectedProductBox = document.getElementById("selectedProduct");
 const colorSelect = document.getElementById("color");
 const sizeSelect = document.getElementById("size");
 
+const productDetail = document.getElementById("productDetail");
+const welcome = document.getElementById("welcome");
+
 function formatPrice(price) {
   return Number(price).toLocaleString("pt-PT") + " MT";
 }
 
+// CATEGORIAS
 function renderCategories() {
   categoryList.innerHTML = "";
 
@@ -56,6 +60,7 @@ function filterCategory(categoryId, button) {
   renderProducts();
 }
 
+// CATÁLOGO
 function renderProducts() {
   const search = searchInput.value.toLowerCase().trim();
 
@@ -99,8 +104,11 @@ function renderProducts() {
 
     const button = document.createElement("button");
     button.className = "product-button";
-    button.textContent = "ENCOMENDAR";
-    button.onclick = () => selectProduct(product.id);
+    button.textContent = "VER PRODUTO";
+    button.onclick = () => {
+      window.location.href =
+        "./?produto=" + encodeURIComponent(product.id);
+    };
 
     info.append(name, description, price, button);
     card.append(image, info);
@@ -108,14 +116,58 @@ function renderProducts() {
   });
 }
 
+// GALERIA E DETALHES
+function renderProductDetail(product) {
+  welcome.hidden = true;
+  productDetail.hidden = false;
+
+  document.getElementById("categorias").hidden = true;
+  document.getElementById("catalogo").hidden = true;
+  document.querySelector(".benefits").hidden = true;
+
+  document.title = product.name + " | COMPLETUDE.";
+
+  document.getElementById("detailName").textContent = product.name;
+  document.getElementById("detailPrice").textContent =
+    formatPrice(product.price);
+  document.getElementById("detailDescription").textContent =
+    product.description;
+
+  const gallery = document.getElementById("detailGallery");
+  gallery.innerHTML = "";
+
+  product.images.forEach((imagePath, index) => {
+    const image = document.createElement("img");
+    image.src = imagePath;
+    image.alt = product.name + " - imagem " + (index + 1);
+    image.loading = index === 0 ? "eager" : "lazy";
+
+    gallery.appendChild(image);
+  });
+
+  const colors = document.getElementById("detailColors");
+  const sizes = document.getElementById("detailSizes");
+
+  colors.textContent = product.colors?.length
+    ? "Cores disponíveis: " + product.colors.join(", ")
+    : "";
+
+  sizes.textContent = product.sizes?.length
+    ? "Tamanhos disponíveis: " + product.sizes.join(", ")
+    : "";
+
+  document.getElementById("detailOrderButton").onclick = () => {
+    selectProduct(product.id);
+  };
+}
+
+// OPÇÕES DA ENCOMENDA
 function fillOptions(select, options, placeholder) {
   select.innerHTML = "";
 
   const first = document.createElement("option");
   first.value = "";
-  first.textContent = options && options.length
-    ? placeholder
-    : "Não aplicável";
+  first.textContent = options?.length ? placeholder : "Não aplicável";
 
   select.appendChild(first);
 
@@ -125,6 +177,14 @@ function fillOptions(select, options, placeholder) {
     item.textContent = option;
     select.appendChild(item);
   });
+
+  const label = document.querySelector(`label[for="${select.id}"]`);
+
+  if (label) {
+    label.hidden = !options?.length;
+  }
+
+  select.hidden = !options?.length;
 }
 
 function selectProduct(productId) {
@@ -145,8 +205,7 @@ function selectProduct(productId) {
   });
 }
 
-searchInput.addEventListener("input", renderProducts);
-
+// ENCOMENDA PELO WHATSAPP
 orderForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
@@ -209,5 +268,28 @@ Aguardo a confirmação da minha encomenda.
   window.open(whatsappURL, "_blank");
 });
 
-renderCategories();
-renderProducts();
+// INICIALIZAÇÃO
+function initializeStore() {
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("produto");
+
+  if (productId) {
+    const product = products.find(item =>
+      item.id === productId && item.available
+    );
+
+    if (product) {
+      renderProductDetail(product);
+      renderCategories();
+      renderProducts();
+      return;
+    }
+  }
+
+  renderCategories();
+  renderProducts();
+}
+
+searchInput.addEventListener("input", renderProducts);
+
+initializeStore();
