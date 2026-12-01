@@ -1,249 +1,52 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+const orderForm = document.getElementById("orderForm");
 
-html {
-  scroll-behavior: smooth;
-}
+orderForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f8f7f4;
-  color: #171717;
-  line-height: 1.6;
-}
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const color = document.getElementById("color").value;
+  const size = document.getElementById("size").value;
+  const quantity = Number(document.getElementById("quantity").value);
+  const location = document.getElementById("location").value.trim();
+  const notes = document.getElementById("notes").value.trim();
 
-header {
-  background: #111;
-  padding: 15px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+  const price = 2499;
+  const total = price * quantity;
 
-.logo img {
-  width: 155px;
-  height: auto;
-  display: block;
-}
-
-.header-button {
-  color: #111;
-  background: #d8c2a0;
-  text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 3px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.hero {
-  max-width: 850px;
-  margin: auto;
-  padding: 50px 20px;
-  text-align: center;
-}
-
-.tag {
-  color: #8b7455;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 17px;
-}
-
-h1 {
-  font-size: clamp(32px, 6vw, 52px);
-  line-height: 1.15;
-  max-width: 700px;
-  margin: auto;
-  letter-spacing: -1.5px;
-}
-
-.description {
-  color: #666;
-  max-width: 520px;
-  margin: 18px auto 25px;
-}
-
-.product-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  max-width: 600px;
-  margin: 28px auto;
-}
-
-.product-gallery img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 5px;
-  background: #e9e4dc;
-}
-
-.price {
-  display: flex;
-  flex-direction: column;
-  margin: 25px 0;
-}
-
-.price span {
-  color: #777;
-  font-size: 13px;
-}
-
-.price strong {
-  font-size: 36px;
-  color: #8b7455;
-}
-
-.main-button,
-.order button {
-  display: inline-block;
-  background: #171717;
-  color: white;
-  text-decoration: none;
-  padding: 16px 25px;
-  border: none;
-  border-radius: 3px;
-  font-weight: bold;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.main-button:hover,
-.order button:hover {
-  background: #8b7455;
-}
-
-.delivery {
-  margin-top: 20px;
-  font-weight: bold;
-  color: #333;
-}
-
-.payment {
-  color: #777;
-  font-size: 13px;
-  margin-top: 4px;
-}
-
-.details {
-  background: #171717;
-  color: white;
-  text-align: center;
-  padding: 55px 20px;
-}
-
-.details h2,
-.order h2 {
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.details p {
-  color: #ccc;
-}
-
-.features {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin-top: 30px;
-  font-size: 14px;
-}
-
-.order {
-  max-width: 550px;
-  margin: auto;
-  padding: 55px 22px;
-}
-
-.order h2,
-.order > p {
-  text-align: center;
-}
-
-.order > p {
-  color: #777;
-  margin-bottom: 30px;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-form label {
-  font-size: 14px;
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-form input,
-form select,
-form textarea {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #ddd;
-  border-radius: 3px;
-  background: white;
-  font-size: 15px;
-  font-family: inherit;
-}
-
-form textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.order button {
-  width: 100%;
-  margin-top: 15px;
-}
-
-footer {
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 25px 15px;
-}
-
-footer p {
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-footer small {
-  color: #aaa;
-  font-size: 11px;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 13px 5%;
+  if (!name || !phone || !color || !size || !location || quantity < 1) {
+    alert("Por favor, preencha todos os campos obrigatórios.");
+    return;
   }
 
-  .logo img {
-    width: 125px;
-  }
+  const message = `
+Olá, COMPLETUDE.! Gostaria de fazer uma encomenda.
 
-  .hero {
-    padding: 40px 16px;
-  }
+*PRODUTO:* Mocassim masculino
+*Preço unitário:* ${price.toLocaleString("pt-PT")} MT
+*Cor:* ${color}
+*Tamanho:* ${size}
+*Quantidade:* ${quantity}
+*Total:* ${total.toLocaleString("pt-PT")} MT
 
-  .product-gallery {
-    gap: 8px;
-  }
+*DADOS DO CLIENTE*
+*Nome:* ${name}
+*Telefone:* ${phone}
+*Local de entrega:* ${location}
 
-  .features {
-    flex-direction: column;
-    gap: 12px;
-  }
-}
+*Observações:* ${notes || "Nenhuma"}
+
+*Entrega grátis em Maputo e Matola.*
+*Pagamento na entrega.*
+
+Aguardo a confirmação. Obrigado!
+  `;
+
+  const whatsappNumber = "258879895077";
+  const whatsappURL =
+    "https://wa.me/" + whatsappNumber + "?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
