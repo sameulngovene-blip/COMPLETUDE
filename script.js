@@ -1,378 +1,213 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+const WHATSAPP_NUMBER = "258879895077";
+
+const categories = window.CATEGORIES || [];
+const products = window.PRODUCTS || [];
+
+let selectedCategory = "todos";
+let selectedProduct = null;
+
+const categoryList = document.getElementById("categoryList");
+const productList = document.getElementById("productList");
+const searchInput = document.getElementById("searchInput");
+const catalogTitle = document.getElementById("catalogTitle");
+const emptyMessage = document.getElementById("emptyMessage");
+
+const orderForm = document.getElementById("orderForm");
+const selectedProductBox = document.getElementById("selectedProduct");
+const colorSelect = document.getElementById("color");
+const sizeSelect = document.getElementById("size");
+
+function formatPrice(price) {
+  return Number(price).toLocaleString("pt-PT") + " MT";
 }
 
-:root {
-  --black: #111111;
-  --white: #ffffff;
-  --cream: #f7f5f0;
-  --gold: #b59a70;
-  --gray: #777777;
-  --border: #e8e6e1;
+function renderCategories() {
+  categoryList.innerHTML = "";
+
+  const allButton = document.createElement("button");
+  allButton.className = "category-button active";
+  allButton.textContent = "Todos";
+  allButton.onclick = () => filterCategory("todos", allButton);
+
+  categoryList.appendChild(allButton);
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.className = "category-button";
+    button.textContent = category.name;
+    button.onclick = () => filterCategory(category.id, button);
+    categoryList.appendChild(button);
+  });
 }
 
-html {
-  scroll-behavior: smooth;
+function filterCategory(categoryId, button) {
+  selectedCategory = categoryId;
+
+  document.querySelectorAll(".category-button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  const category = categories.find(item => item.id === categoryId);
+  catalogTitle.textContent = category ? category.name : "Todos os produtos";
+
+  renderProducts();
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--white);
-  color: var(--black);
-  line-height: 1.6;
+function renderProducts() {
+  const search = searchInput.value.toLowerCase().trim();
+
+  const filteredProducts = products.filter(product => {
+    const matchesCategory =
+      selectedCategory === "todos" ||
+      product.category === selectedCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch && product.available;
+  });
+
+  productList.innerHTML = "";
+  emptyMessage.hidden = filteredProducts.length > 0;
+
+  filteredProducts.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const image = document.createElement("img");
+    image.src = product.images[0];
+    image.alt = product.name;
+    image.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const description = document.createElement("p");
+    description.className = "product-description";
+    description.textContent = product.description;
+
+    const price = document.createElement("p");
+    price.className = "product-price";
+    price.textContent = formatPrice(product.price);
+
+    const button = document.createElement("button");
+    button.className = "product-button";
+    button.textContent = "ENCOMENDAR";
+    button.onclick = () => selectProduct(product.id);
+
+    info.append(name, description, price, button);
+    card.append(image, info);
+    productList.appendChild(card);
+  });
 }
 
-.header {
-  min-height: 75px;
-  padding: 12px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: var(--white);
+function fillOptions(select, options, placeholder) {
+  select.innerHTML = "";
+
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = options && options.length
+    ? placeholder
+    : "Não aplicável";
+
+  select.appendChild(first);
+
+  (options || []).forEach(option => {
+    const item = document.createElement("option");
+    item.value = option;
+    item.textContent = option;
+    select.appendChild(item);
+  });
 }
 
-.logo img {
-  width: 115px;
-  height: auto;
-  display: block;
+function selectProduct(productId) {
+  selectedProduct = products.find(item => item.id === productId);
+
+  if (!selectedProduct) return;
+
+  orderForm.reset();
+
+  fillOptions(colorSelect, selectedProduct.colors, "Seleccionar cor");
+  fillOptions(sizeSelect, selectedProduct.sizes, "Seleccionar tamanho");
+
+  selectedProductBox.textContent =
+    selectedProduct.name + " — " + formatPrice(selectedProduct.price);
+
+  document.getElementById("pedido").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-.header-button {
-  background: var(--black);
-  color: var(--white);
-  padding: 11px 20px;
-  text-decoration: none;
-  font-size: 13px;
-  border-radius: 3px;
-}
+searchInput.addEventListener("input", renderProducts);
 
-.welcome {
-  background: var(--cream);
-  text-align: center;
-  padding: 75px 20px;
-}
+orderForm.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-.tag {
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-.welcome h1 {
-  max-width: 650px;
-  margin: 0 auto 15px;
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.15;
-}
-
-.welcome > p:last-child {
-  color: var(--gray);
-  font-size: 15px;
-}
-
-.categories,
-.catalog,
-.benefits,
-.order-section {
-  padding: 55px 6%;
-  max-width: 1200px;
-  margin: auto;
-}
-
-.categories h2,
-.catalog h2,
-.benefits h2,
-.order-section h2 {
-  font-size: 25px;
-  margin-bottom: 22px;
-}
-
-.category-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.category-button {
-  border: 1px solid var(--border);
-  background: var(--white);
-  padding: 11px 20px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: 0.2s;
-}
-
-.category-button:hover,
-.category-button.active {
-  background: var(--black);
-  color: var(--white);
-  border-color: var(--black);
-}
-
-.catalog {
-  background: var(--cream);
-  max-width: none;
-  padding-left: max(6%, calc((100% - 1200px) / 2));
-  padding-right: max(6%, calc((100% - 1200px) / 2));
-}
-
-.catalog-heading {
-  margin-bottom: 20px;
-}
-
-.search-box {
-  margin-bottom: 25px;
-}
-
-.search-box input {
-  width: 100%;
-  max-width: 450px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  background: var(--white);
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.product-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.product-card img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-}
-
-.product-info {
-  padding: 17px;
-}
-
-.product-info h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
-}
-
-.product-description {
-  color: var(--gray);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.product-price {
-  font-size: 19px;
-  font-weight: bold;
-  margin-bottom: 13px;
-}
-
-.product-button {
-  display: block;
-  width: 100%;
-  background: var(--black);
-  color: var(--white);
-  border: none;
-  padding: 13px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.product-button:hover {
-  background: var(--gold);
-}
-
-.empty-message {
-  color: var(--gray);
-  padding: 25px 0;
-}
-
-.benefit-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.benefit-list div {
-  background: var(--cream);
-  padding: 22px;
-}
-
-.benefit-list span {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-
-.benefit-list strong {
-  display: block;
-  font-size: 14px;
-}
-
-.benefit-list p {
-  color: var(--gray);
-  font-size: 13px;
-}
-
-.order-section {
-  background: var(--cream);
-  max-width: 700px;
-  margin: 30px auto;
-  padding: 35px;
-  border-radius: 5px;
-}
-
-.order-section > p {
-  color: var(--gray);
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-.selected-product {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 15px;
-  margin-bottom: 22px;
-  font-weight: bold;
-}
-
-#orderForm {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-#orderForm label {
-  font-size: 13px;
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-#orderForm input,
-#orderForm select,
-#orderForm textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  background: var(--white);
-  font-family: inherit;
-  font-size: 14px;
-}
-
-#orderForm textarea {
-  min-height: 85px;
-  resize: vertical;
-}
-
-#orderForm button {
-  margin-top: 15px;
-  padding: 16px;
-  background: var(--black);
-  color: var(--white);
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-#orderForm button:hover {
-  background: var(--gold);
-}
-
-footer {
-  background: var(--black);
-  color: var(--white);
-  text-align: center;
-  padding: 35px 20px;
-}
-
-.footer-logo {
-  width: 90px;
-  height: auto;
-  margin-bottom: 12px;
-}
-
-footer p {
-  font-size: 13px;
-  color: #cccccc;
-  margin-bottom: 15px;
-}
-
-footer small {
-  color: #999999;
-  font-size: 11px;
-}
-
-@media (max-width: 700px) {
-  .header {
-    padding: 12px 5%;
+  if (!selectedProduct) {
+    alert("Seleccione primeiro um produto.");
+    return;
   }
 
-  .logo img {
-    width: 85px;
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const color = colorSelect.value;
+  const size = sizeSelect.value;
+  const quantity = Number(document.getElementById("quantity").value);
+  const location = document.getElementById("location").value.trim();
+  const notes = document.getElementById("notes").value.trim();
+
+  if (!name || !phone || !location || quantity < 1) {
+    alert("Preencha correctamente os campos obrigatórios.");
+    return;
   }
 
-  .welcome {
-    padding: 55px 18px;
+  if (selectedProduct.colors?.length && !color) {
+    alert("Seleccione uma cor.");
+    return;
   }
 
-  .categories,
-  .catalog,
-  .benefits {
-    padding: 40px 5%;
+  if (selectedProduct.sizes?.length && !size) {
+    alert("Seleccione um tamanho.");
+    return;
   }
 
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
+  const total = selectedProduct.price * quantity;
 
-  .product-info {
-    padding: 12px;
-  }
+  const message = `
+Olá, COMPLETUDE! Quero fazer uma encomenda.
 
-  .product-info h3 {
-    font-size: 14px;
-  }
+PRODUTO: ${selectedProduct.name}
+PREÇO: ${formatPrice(selectedProduct.price)}
+QUANTIDADE: ${quantity}
+TOTAL: ${formatPrice(total)}
+COR: ${color || "Não aplicável"}
+TAMANHO: ${size || "Não aplicável"}
 
-  .product-price {
-    font-size: 16px;
-  }
+DADOS DO CLIENTE
+Nome: ${name}
+Telefone: ${phone}
+Localização: ${location}
+Observações: ${notes || "Nenhuma"}
 
-  .product-button {
-    font-size: 10px;
-    padding: 12px 5px;
-  }
+Entrega grátis em Maputo e Matola.
+Pagamento na entrega.
 
-  .benefit-list {
-    grid-template-columns: 1fr;
-  }
+Aguardo a confirmação da minha encomenda.
+`;
 
-  .order-section {
-    margin: 20px 5%;
-    padding: 22px;
-  }
-}
+  const whatsappURL =
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
 
-@media (max-width: 360px) {
-  .product-grid {
-    grid-template-columns: 1fr;
-  }
-}
+  window.open(whatsappURL, "_blank");
+});
+
+renderCategories();
+renderProducts();
