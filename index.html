@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Descubra os produtos da COMPLETUDE. Calçados, electrónicos e acessórios.">
+  <meta name="description" content="COMPLETUDE. Calçados, electrónicos e acessórios.">
   <title>COMPLETUDE. | Loja Online</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,29 +12,51 @@
 <body>
 
   <header class="header">
-    <a href="#" class="logo">
+    <a href="./" class="logo">
       <img src="assets/logo.png" alt="COMPLETUDE">
     </a>
 
-    <a href="#catalogo" class="header-button">Ver produtos</a>
+    <a href="./#catalogo" class="header-button">Ver produtos</a>
   </header>
 
   <main>
 
-    <section class="welcome">
+    <section class="welcome" id="welcome">
       <p class="tag">BEM-VINDO À COMPLETUDE</p>
       <h1>Encontre o que combina consigo.</h1>
-      <p>
-        Qualidade, estilo e praticidade.
-        Descubra os nossos produtos.
-      </p>
+      <p>Qualidade, estilo e praticidade. Descubra os nossos produtos.</p>
     </section>
 
+    <!-- PÁGINA INDIVIDUAL DO PRODUTO -->
+    <section id="productDetail" class="product-detail" hidden>
+      <a href="./" class="back-link">← Voltar à loja</a>
+
+      <div class="detail-layout">
+        <div id="detailGallery" class="detail-gallery"></div>
+
+        <div class="detail-information">
+          <p class="tag">COMPLETUDE</p>
+          <h1 id="detailName"></h1>
+          <p id="detailPrice" class="product-price"></p>
+          <p id="detailDescription"></p>
+
+          <div id="detailColors"></div>
+          <div id="detailSizes"></div>
+
+          <button type="button" id="detailOrderButton">
+            ENCOMENDAR AGORA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIAS -->
     <section class="categories" id="categorias">
       <h2>Explore as categorias</h2>
       <div id="categoryList" class="category-list"></div>
     </section>
 
+    <!-- CATÁLOGO -->
     <section class="catalog" id="catalogo">
       <div class="catalog-heading">
         <div>
@@ -58,6 +80,7 @@
       </p>
     </section>
 
+    <!-- VANTAGENS -->
     <section class="benefits">
       <h2>Compre com confiança</h2>
 
@@ -82,6 +105,7 @@
       </div>
     </section>
 
+    <!-- FORMULÁRIO DE ENCOMENDA -->
     <section class="order-section" id="pedido">
       <h2>Finalize a sua encomenda</h2>
       <p>Preencha os dados para continuar pelo WhatsApp.</p>
