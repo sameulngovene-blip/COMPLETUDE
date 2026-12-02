@@ -28,6 +28,8 @@ const closeOrderModal = document.getElementById("closeOrderModal");
 const selectedProductElement = document.getElementById("selectedProduct");
 const orderForm = document.getElementById("orderForm");
 
+const detailOrderButtonDefaultText = detailOrderButton.textContent.trim();
+
 let selectedProduct = null;
 let selectedColor = "";
 let selectedSize = "";
@@ -72,9 +74,17 @@ function renderCategories() {
   categoryList.querySelectorAll("[data-category]").forEach(button => {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
+
+      categoryList.querySelectorAll(".category-button").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
       renderProducts();
     });
   });
+
+  const firstButton = categoryList.querySelector('[data-category="todos"]');
+  firstButton?.classList.add("active");
 }
 
 function renderProducts() {
@@ -105,27 +115,35 @@ function renderProducts() {
 
   emptyMessage.hidden = filteredProducts.length > 0;
 
-  productList.innerHTML = filteredProducts.map(product => `
-    <article class="product-card">
-      <img
-        class="product-image"
-        src="${escapeHTML(product.images?.[0] || "")}"
-        alt="${escapeHTML(product.name)}"
-      >
+  productList.innerHTML = filteredProducts.map(product => {
+    const isAvailable = product.available !== false;
 
-      <div class="product-info">
-        <h3>${escapeHTML(product.name)}</h3>
-        <p class="product-price">${formatPrice(product.price)}</p>
-
-        <a
-          class="product-button"
-          href="./?produto=${encodeURIComponent(product.id)}"
+    return `
+      <article class="product-card">
+        <img
+          class="product-image"
+          src="${escapeHTML(product.images?.[0] || "")}"
+          alt="${escapeHTML(product.name)}"
         >
-          VER PRODUTO
-        </a>
-      </div>
-    </article>
-  `).join("");
+
+        <div class="product-info">
+          <span class="product-status ${isAvailable ? "available" : "unavailable"}">
+            ${isAvailable ? "DISPONÍVEL" : "ESGOTADO"}
+          </span>
+
+          <h3>${escapeHTML(product.name)}</h3>
+          <p class="product-price">${formatPrice(product.price)}</p>
+
+          <a
+            class="product-button"
+            href="./?produto=${encodeURIComponent(product.id)}"
+          >
+            VER PRODUTO
+          </a>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 searchInput.addEventListener("input", renderProducts);
@@ -192,11 +210,23 @@ function renderProductDetail(product) {
 
   detailQuantity.value = 1;
 
-  detailOrderButton.onclick = openOrderModal;
+  const isAvailable = product.available !== false;
+
+  detailOrderButton.disabled = !isAvailable;
+  detailOrderButton.textContent = isAvailable
+    ? detailOrderButtonDefaultText
+    : "PRODUTO ESGOTADO";
+
+  detailOrderButton.onclick = isAvailable ? openOrderModal : null;
 }
 
 function openOrderModal() {
   if (!selectedProduct) return;
+
+  if (selectedProduct.available === false) {
+    alert("Este produto está esgotado neste momento.");
+    return;
+  }
 
   const colorSelect = document.getElementById("selectedColor");
   const sizeSelect = document.getElementById("selectedSize");
@@ -275,6 +305,12 @@ orderForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   if (!selectedProduct) return;
+
+  if (selectedProduct.available === false) {
+    alert("Este produto está esgotado. Não é possível efectuar a encomenda.");
+    closeOrderWindow();
+    return;
+  }
 
   const customerName = document.getElementById("name").value.trim();
   const customerPhone = document.getElementById("phone").value.trim();
@@ -391,4 +427,3 @@ if (heroSlides.length) {
   showHeroSlide(0);
   startHeroTimer();
 }
-
