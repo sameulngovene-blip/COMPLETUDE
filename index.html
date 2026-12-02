@@ -4,10 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="COMPLETUDE. Calçados, electrónicos e acessórios.">
-  <meta name="theme-color" content="#111111">
+
+  <meta name="description" content="COMPLETUDE — Descubra calçados, electrónicos e acessórios. Compre facilmente em Maputo e Matola.">
+
+  <meta name="theme-color" content="#ffffff">
+
   <title>COMPLETUDE. | Loja Online</title>
+
   <link rel="stylesheet" href="style.css">
+
   <style>
     [hidden] {
       display: none !important;
@@ -17,142 +22,228 @@
 
 <body>
 
+  <!-- CABEÇALHO -->
   <header class="header">
+
     <a href="./" class="logo">
       <img src="assets/logo.png" alt="COMPLETUDE">
     </a>
-    <a href="./#catalogo" class="header-button">Ver produtos</a>
+
+    <nav class="main-navigation">
+      <a href="./#catalogo">Novidades</a>
+      <a href="./#categorias">Categorias</a>
+      <a href="./#catalogo">Todos os produtos</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="./#catalogo" class="header-button">
+        Comprar agora
+      </a>
+    </div>
+
   </header>
+
 
   <main>
 
     <!-- BANNER PRINCIPAL -->
-    
+    <section class="hero-carousel" id="welcome">
 
-<section class="hero-carousel" id="welcome">
+      <div class="hero-slides">
 
-  <div class="hero-slides">
+        <div class="hero-slide active">
+          <img
+            src="assets/banner-mocassim.png"
+            alt="Mocassim masculino COMPLETUDE"
+          >
+        </div>
 
-    <div class="hero-slide active">
-      <img src="assets/banner-mocassim.png"
-           alt="Mocassim masculino COMPLETUDE">
-    </div>
+        <div class="hero-slide">
+          <img
+            src="assets/banner-novidades.png"
+            alt="Novidades COMPLETUDE"
+          >
+        </div>
 
-    <div class="hero-slide">
-      <img src="assets/banner-novidades.png"
-           alt="Novidades COMPLETUDE">
-    </div>
+        <div class="hero-slide">
+          <img
+            src="assets/banner-promocoes.png"
+            alt="Promoções COMPLETUDE"
+          >
+        </div>
 
-    <div class="hero-slide">
-      <img src="assets/banner-promocoes.png"
-           alt="Promoções COMPLETUDE">
-    </div>
+      </div>
 
-  </div>
+      <button
+        class="hero-arrow hero-prev"
+        id="heroPrev"
+        aria-label="Banner anterior"
+      >&#10094;</button>
 
-  <button class="hero-arrow hero-prev"
-          id="heroPrev"
-          aria-label="Banner anterior">
-    &#10094;
-  </button>
+      <button
+        class="hero-arrow hero-next"
+        id="heroNext"
+        aria-label="Próximo banner"
+      >&#10095;</button>
 
-  <button class="hero-arrow hero-next"
-          id="heroNext"
-          aria-label="Próximo banner">
-    &#10095;
-  </button>
+      <div class="hero-dots">
 
-  <div class="hero-dots">
-    <button class="hero-dot active" data-slide="0"
-            aria-label="Banner 1"></button>
-    <button class="hero-dot" data-slide="1"
-            aria-label="Banner 2"></button>
-    <button class="hero-dot" data-slide="2"
-            aria-label="Banner 3"></button>
-  </div>
+        <button
+          class="hero-dot active"
+          data-slide="0"
+          aria-label="Banner 1"
+        ></button>
 
-</section>
+        <button
+          class="hero-dot"
+          data-slide="1"
+          aria-label="Banner 2"
+        ></button>
+
+        <button
+          class="hero-dot"
+          data-slide="2"
+          aria-label="Banner 3"
+        ></button>
+
+      </div>
+
+    </section>
 
 
     <!-- CATEGORIAS -->
     <section class="categories" id="categorias">
-      <h2>Explore as categorias</h2>
-      <div id="categoryList" class="category-list"></div>
-    </section>
 
-<!-- DETALHES DO PRODUTO -->
-<section class="product-detail" id="productDetail" hidden>
-
-  <a href="./#catalogo" class="back-button">
-    ← Voltar aos produtos
-  </a>
-
-  <div class="detail-layout">
-
-    <div class="detail-gallery" id="detailGallery"></div>
-
-    <div class="detail-info">
-
-      <p class="tag">COMPLETUDE</p>
-
-      <h1 id="detailName"></h1>
-
-      <p class="detail-price" id="detailPrice"></p>
-
-      <p id="detailDescription"></p>
-
-      <div class="detail-options">
-        <div id="detailColors"></div>
-        <div id="detailSizes"></div>
+      <div class="section-heading">
+        <p class="tag">EXPLORE A COMPLETUDE</p>
+        <h2>Compre por categoria</h2>
       </div>
 
-      <label for="detailQuantity">Quantidade</label>
-      <input
-        type="number"
-        id="detailQuantity"
-        min="1"
-        value="1"
-      >
+      <div id="categoryList" class="category-list"></div>
 
-      <button type="button" id="detailOrderButton">
-        FAZER O PEDIDO
-      </button>
+    </section>
 
-    </div>
 
-  </div>
+    <!-- DETALHES DO PRODUTO -->
+    <section
+      class="product-detail"
+      id="productDetail"
+      hidden
+    >
 
-</section>
-    
+      <a href="./#catalogo" class="back-button">
+        ← Voltar aos produtos
+      </a>
+
+      <div class="detail-layout">
+
+        <div
+          class="detail-gallery"
+          id="detailGallery"
+        ></div>
+
+        <div class="detail-info">
+
+          <p class="tag">COMPLETUDE</p>
+
+          <h1 id="detailName"></h1>
+
+          <p
+            class="detail-price"
+            id="detailPrice"
+          ></p>
+
+          <p id="detailDescription"></p>
+
+          <div class="detail-options">
+            <div id="detailColors"></div>
+            <div id="detailSizes"></div>
+          </div>
+
+          <label for="detailQuantity">
+            Quantidade
+          </label>
+
+          <input
+            type="number"
+            id="detailQuantity"
+            min="1"
+            value="1"
+          >
+
+          <button
+            type="button"
+            id="detailOrderButton"
+          >
+            FAZER O PEDIDO
+          </button>
+
+          <div class="product-assurance">
+            <p>✓ Entrega grátis em Maputo e Matola</p>
+            <p>✓ Pagamento na entrega</p>
+            <p>✓ Atendimento pelo WhatsApp</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
     <!-- CATÁLOGO -->
     <section class="catalog" id="catalogo">
+
       <div class="catalog-heading">
+
         <div>
-          <p class="tag">A NOSSA SELECÇÃO</p>
-          <h2 id="catalogTitle">Todos os produtos</h2>
+          <p class="tag">DESCUBRA A NOSSA COLECÇÃO</p>
+          <h2 id="catalogTitle">
+            Todos os produtos
+          </h2>
         </div>
+
       </div>
 
-      <div class="search-box">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Pesquisar produtos..."
-        >
+      <div class="catalog-toolbar">
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Pesquisar produtos..."
+            aria-label="Pesquisar produtos"
+          >
+        </div>
+
       </div>
 
-      <div id="productList" class="product-grid"></div>
+      <div
+        id="productList"
+        class="product-grid"
+      ></div>
 
-      <p id="emptyMessage" class="empty-message" hidden>
+      <p
+        id="emptyMessage"
+        class="empty-message"
+        hidden
+      >
         Não encontramos produtos nesta categoria.
       </p>
+
     </section>
+
 
     <!-- VANTAGENS -->
     <section class="benefits">
-      <h2>Compre com confiança</h2>
+
+      <div class="section-heading">
+        <p class="tag">A SUA COMPRA, A NOSSA PRIORIDADE</p>
+        <h2>Compre com confiança</h2>
+      </div>
 
       <div class="benefit-list">
+
         <div>
           <span>🚚</span>
           <strong>Entrega grátis</strong>
@@ -170,19 +261,26 @@
           <strong>Encomenda fácil</strong>
           <p>Faça o seu pedido pelo WhatsApp.</p>
         </div>
+
       </div>
+
     </section>
 
   </main>
 
-  <!-- JANELA POP-UP DE ENCOMENDA -->
+
+  <!-- POP-UP DE ENCOMENDA -->
   <section
     class="order-overlay"
     id="pedido"
     hidden
     aria-hidden="true"
   >
-    <div class="order-backdrop" id="orderBackdrop"></div>
+
+    <div
+      class="order-backdrop"
+      id="orderBackdrop"
+    ></div>
 
     <div
       class="order-modal"
@@ -190,6 +288,7 @@
       aria-modal="true"
       aria-labelledby="orderModalTitle"
     >
+
       <button
         type="button"
         id="closeOrderModal"
@@ -198,10 +297,19 @@
       >×</button>
 
       <p class="tag">QUASE CONCLUÍDO</p>
-      <h2 id="orderModalTitle">Finalize o seu pedido</h2>
-      <p>Preencha os seus dados para confirmar a encomenda pelo WhatsApp.</p>
 
-      <div class="selected-product" id="selectedProduct"></div>
+      <h2 id="orderModalTitle">
+        Finalize o seu pedido
+      </h2>
+
+      <p>
+        Preencha os seus dados para confirmar a encomenda pelo WhatsApp.
+      </p>
+
+      <div
+        class="selected-product"
+        id="selectedProduct"
+      ></div>
 
       <form id="orderForm">
 
@@ -221,14 +329,20 @@
           placeholder="Ex.: 84xxxxxxx"
         >
 
-        <label for="deliveryDate">Dia preferido para receber</label>
+        <label for="deliveryDate">
+          Dia preferido para receber
+        </label>
+
         <input
           type="date"
           id="deliveryDate"
           required
         >
 
-        <label for="location">Endereço de entrega</label>
+        <label for="location">
+          Endereço de entrega
+        </label>
+
         <textarea
           id="location"
           required
@@ -240,17 +354,38 @@
         </button>
 
       </form>
+
     </div>
+
   </section>
 
-  <footer>
-    <img src="assets/logo.png" alt="COMPLETUDE" class="footer-logo">
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <img
+      src="assets/logo.png"
+      alt="COMPLETUDE"
+      class="footer-logo"
+    >
+
     <p>Estilo, qualidade e confiança.</p>
-    <small>© 2026 COMPLETUDE. Todos os direitos reservados.</small>
+
+    <div class="footer-links">
+      <a href="./#categorias">Categorias</a>
+      <a href="./#catalogo">Produtos</a>
+    </div>
+
+    <small>
+      © 2026 COMPLETUDE. Todos os direitos reservados.
+    </small>
+
   </footer>
 
+
+  <!-- FICHEIROS JAVASCRIPT -->
   <script src="products.js"></script>
-<script src="script.js?v=8"></script>
+  <script src="script.js?v=8"></script>
 
 </body>
 </html>
