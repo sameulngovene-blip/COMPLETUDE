@@ -80,6 +80,50 @@
       <div id="categoryList" class="category-list"></div>
     </section>
 
+<!-- DETALHES DO PRODUTO -->
+<section class="product-detail" id="productDetail" hidden>
+
+  <a href="./#catalogo" class="back-button">
+    ← Voltar aos produtos
+  </a>
+
+  <div class="detail-layout">
+
+    <div class="detail-gallery" id="detailGallery"></div>
+
+    <div class="detail-info">
+
+      <p class="tag">COMPLETUDE</p>
+
+      <h1 id="detailName"></h1>
+
+      <p class="detail-price" id="detailPrice"></p>
+
+      <p id="detailDescription"></p>
+
+      <div class="detail-options">
+        <div id="detailColors"></div>
+        <div id="detailSizes"></div>
+      </div>
+
+      <label for="detailQuantity">Quantidade</label>
+      <input
+        type="number"
+        id="detailQuantity"
+        min="1"
+        value="1"
+      >
+
+      <button type="button" id="detailOrderButton">
+        FAZER O PEDIDO
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+    
     <!-- CATÁLOGO -->
     <section class="catalog" id="catalogo">
       <div class="catalog-heading">
