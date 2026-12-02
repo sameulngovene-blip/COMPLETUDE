@@ -30,15 +30,8 @@ window.PRODUCTS = [
       "assets/mocassim-preto.jpg",
       "assets/mocassim-Azul.jpg"
     ],
-    colors: [
-      "Camel",
-      "Castanho escuro",
-      "Preto",
-      "Azul"
-    ],
-    sizes: [
-      38, 39, 40, 41, 42, 43, 44, 45
-    ],
+    colors: ["Camel", "Castanho escuro", "Preto", "Azul"],
+    sizes: [38, 39, 40, 41, 42, 43, 44, 45],
     available: true
   }
 ];
