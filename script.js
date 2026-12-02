@@ -336,3 +336,59 @@ function initializeStore() {
 }
 
 initializeStore();
+
+/* CARROSSEL DINÂMICO COMPLETUDE */
+
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroDots = document.querySelectorAll(".hero-dot");
+const heroPrev = document.getElementById("heroPrev");
+const heroNext = document.getElementById("heroNext");
+
+let currentHeroSlide = 0;
+let heroTimer;
+
+function showHeroSlide(index) {
+  if (!heroSlides.length) return;
+
+  currentHeroSlide =
+    (index + heroSlides.length) % heroSlides.length;
+
+  heroSlides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === currentHeroSlide);
+  });
+
+  heroDots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === currentHeroSlide);
+  });
+}
+
+function startHeroTimer() {
+  clearInterval(heroTimer);
+
+  heroTimer = setInterval(() => {
+    showHeroSlide(currentHeroSlide + 1);
+  }, 5000);
+}
+
+if (heroSlides.length) {
+  heroPrev?.addEventListener("click", () => {
+    showHeroSlide(currentHeroSlide - 1);
+    startHeroTimer();
+  });
+
+  heroNext?.addEventListener("click", () => {
+    showHeroSlide(currentHeroSlide + 1);
+    startHeroTimer();
+  });
+
+  heroDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showHeroSlide(index);
+      startHeroTimer();
+    });
+  });
+
+  showHeroSlide(0);
+  startHeroTimer();
+}
+
