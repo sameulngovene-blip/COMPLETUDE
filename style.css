@@ -653,3 +653,40 @@ footer small {
     height: 160px;
   }
 }
+
+/* BANNER PRINCIPAL COMPLETUDE */
+.hero-carousel {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #080808;
+}
+
+.hero-slide {
+  display: none;
+  width: 100%;
+}
+
+.hero-slide.active {
+  display: block;
+}
+
+.hero-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Ajustes para telemóveis */
+@media (max-width: 600px) {
+  .hero-carousel {
+    width: 100%;
+  }
+
+  .hero-slide img {
+    width: 100%;
+    height: auto;
+  }
+}
