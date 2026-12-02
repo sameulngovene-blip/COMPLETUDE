@@ -1,4 +1,4 @@
-
+ok
 * {
   margin: 0;
   padding: 0;
@@ -801,3 +801,304 @@ footer small {
   white-space: nowrap;
   border-radius: 20px;
 }
+
+/* =================================================
+   COMPLETUDE — AJUSTES DE COMPATIBILIDADE
+   ================================================= */
+
+/* CABEÇALHO */
+.header {
+  min-height: 76px;
+  padding: 12px var(--side-space);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.header .logo img {
+  display: block;
+  width: auto;
+  max-width: 180px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* BANNER ROTATIVO */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-slides {
+  position: relative;
+  width: 100%;
+}
+
+.hero-slide {
+  display: none;
+  width: 100%;
+}
+
+.hero-slide.active {
+  display: block;
+}
+
+.hero-slide img {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 43vw, 560px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: rgba(17,17,17,.65);
+  color: white;
+  font-size: 17px;
+}
+
+.hero-prev { left: 15px; }
+.hero-next { right: 15px; }
+
+.hero-dots {
+  position: absolute;
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+  z-index: 4;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.hero-dot.active {
+  background: white;
+}
+
+/* CATEGORIAS */
+#categorias {
+  display: block;
+  padding: 35px var(--side-space) 15px;
+  width: 100%;
+}
+
+#categorias h2 {
+  margin: 0 0 18px;
+  font-size: 21px;
+}
+
+/* VANTAGENS */
+.benefits {
+  display: block;
+  padding: 45px var(--side-space);
+  text-align: center;
+}
+
+.benefits h2 {
+  margin-bottom: 25px;
+}
+
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  max-width: var(--page-width);
+  margin: auto;
+}
+
+.benefit-list > div {
+  padding: 24px 15px;
+  background: var(--cream);
+}
+
+.benefit-list span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+/* DETALHES DO PRODUTO */
+.product-detail {
+  width: min(100% - 30px, 1200px);
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.back-button {
+  display: inline-block;
+  margin-bottom: 25px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.detail-gallery img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: var(--cream);
+}
+
+.detail-info {
+  padding: 15px 0;
+}
+
+.detail-price {
+  color: var(--gold-dark);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.detail-info input {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  margin: 8px 0 18px;
+  padding: 10px;
+  border: 1px solid var(--border);
+}
+
+#detailOrderButton {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  background: var(--black);
+  color: white;
+  font-weight: 700;
+}
+
+/* POP-UP DE ENCOMENDA */
+.order-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.order-overlay[hidden] {
+  display: none !important;
+}
+
+.order-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(4px);
+}
+
+.order-modal {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 480px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  background: white;
+  box-shadow: 0 18px 60px rgba(0,0,0,.2);
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+}
+
+.selected-product {
+  padding: 12px;
+  margin: 15px 0;
+  background: var(--cream);
+}
+
+/* RODAPÉ */
+.footer-logo {
+  width: auto;
+  max-width: 170px;
+  max-height: 55px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* TELEMÓVEIS */
+@media (max-width: 600px) {
+  .header {
+    min-height: 62px;
+    padding: 10px 15px;
+  }
+
+  .header .logo img {
+    max-width: 135px;
+    max-height: 40px;
+  }
+
+  .header-button {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+
+  .hero-slide img {
+    height: 270px;
+  }
+
+  .benefit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-detail {
+    padding: 10px;
+  }
+
+  .order-modal {
+    padding: 23px 18px;
+  }
+  }
+  
