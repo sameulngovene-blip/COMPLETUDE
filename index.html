@@ -28,48 +28,51 @@
 
     <!-- BANNER PRINCIPAL -->
     
+
 <section class="hero-carousel" id="welcome">
-  <div class="hero-slide active">
-    <img
-      src="assets/banner-mocassim.png"
-      alt="COMPLETUDE — O seu estilo. A sua escolha."
-    >
+
+  <div class="hero-slides">
+
+    <div class="hero-slide active">
+      <img src="assets/banner-mocassim.png"
+           alt="Mocassim masculino COMPLETUDE">
+    </div>
+
+    <div class="hero-slide">
+      <img src="assets/banner-novidades.png"
+           alt="Novidades COMPLETUDE">
+    </div>
+
+    <div class="hero-slide">
+      <img src="assets/banner-promocoes.png"
+           alt="Promoções COMPLETUDE">
+    </div>
+
   </div>
+
+  <button class="hero-arrow hero-prev"
+          id="heroPrev"
+          aria-label="Banner anterior">
+    &#10094;
+  </button>
+
+  <button class="hero-arrow hero-next"
+          id="heroNext"
+          aria-label="Próximo banner">
+    &#10095;
+  </button>
+
+  <div class="hero-dots">
+    <button class="hero-dot active" data-slide="0"
+            aria-label="Banner 1"></button>
+    <button class="hero-dot" data-slide="1"
+            aria-label="Banner 2"></button>
+    <button class="hero-dot" data-slide="2"
+            aria-label="Banner 3"></button>
+  </div>
+
 </section>
 
-    <!-- PÁGINA INDIVIDUAL DO PRODUTO -->
-    <section id="productDetail" class="product-detail" hidden>
-      <a href="./" class="back-link">← Voltar à loja</a>
-
-      <div class="detail-layout">
-        <div id="detailGallery" class="detail-gallery"></div>
-
-        <div class="detail-information">
-          <p class="tag">COMPLETUDE</p>
-          <h1 id="detailName"></h1>
-          <p id="detailPrice" class="product-price"></p>
-          <p id="detailDescription"></p>
-
-          <div id="detailColors"></div>
-          <div id="detailSizes"></div>
-
-          <div class="quantity-option">
-            <label for="detailQuantity">Quantidade</label>
-            <input
-              type="number"
-              id="detailQuantity"
-              min="1"
-              value="1"
-              required
-            >
-          </div>
-
-          <button type="button" id="detailOrderButton">
-            FAZER O PEDIDO
-          </button>
-        </div>
-      </div>
-    </section>
 
     <!-- CATEGORIAS -->
     <section class="categories" id="categorias">
