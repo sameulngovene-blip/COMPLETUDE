@@ -1,5 +1,19 @@
 
 window.CATEGORIES = [
+  
+{
+  id: "bolsa ALDO ",
+  name: "Floral Off-white",
+  category: "acessórios",
+  price: 2300,
+  description: "Descrição breve e atractiva do produto.",
+  images: [
+    "assets/bolsa aldo floral.jpg",
+    "assets/bolsa aldo floral-01.jpg",
+    "assets/bolsa aldo floral-02.jpg",
+  ],
+  available: true
+},
   {
     id: "calcados",
     name: "Calçados",
