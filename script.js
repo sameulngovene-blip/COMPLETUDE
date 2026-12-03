@@ -579,7 +579,8 @@ function openOrderModal() {
     return;
   }
 
-  const total = selectedProduct.price * selectedQuantity;
+  const unitPrice = getEffectivePrice(selectedProduct);
+const total = unitPrice * selectedQuantity;
 
   selectedProductElement.innerHTML = `
     <strong>${escapeHTML(selectedProduct.name)}</strong>
@@ -590,7 +591,7 @@ function openOrderModal() {
 
     <p>Quantidade: ${selectedQuantity}</p>
 
-    <p>Preço unitário: ${formatPrice(selectedProduct.price)}</p>
+    <p>Preço unitário: ${formatPrice(unitPrice)}</p>
 
     <strong>Total: ${formatPrice(total)}</strong>
   `;
