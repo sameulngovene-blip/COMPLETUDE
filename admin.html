@@ -440,6 +440,53 @@ const messageBox = document.getElementById("message");
 let products = [];
 let editingId = null;
 let existingImages = [];
+  let newImageFiles = [];
+
+function renderImagePreview(){
+  const preview = document.getElementById("preview");
+
+  preview.innerHTML = "";
+
+  existingImages.forEach((url,index)=>{
+    const item = document.createElement("div");
+    item.className = "image-item";
+
+    item.innerHTML = `
+      <img src="${escapeHTML(url)}" alt="Fotografia do produto">
+      <button type="button" class="remove-image"
+        data-remove-existing="${index}">×</button>
+      <span class="image-label">Fotografia guardada</span>
+    `;
+
+    preview.appendChild(item);
+  });
+
+  newImageFiles.forEach((file,index)=>{
+    const item = document.createElement("div");
+    item.className = "image-item";
+
+    const image = document.createElement("img");
+    image.src = URL.createObjectURL(file);
+
+    item.appendChild(image);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "remove-image";
+    button.textContent = "×";
+    button.dataset.removeNew = index;
+
+    item.appendChild(button);
+
+    const label = document.createElement("span");
+    label.className = "image-label";
+    label.textContent = "Nova fotografia";
+
+    item.appendChild(label);
+
+    preview.appendChild(item);
+  });
+      }
 
 function showMessage(text,type="success"){
   messageBox.textContent = text;
