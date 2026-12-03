@@ -691,25 +691,49 @@ document.getElementById("cancelButton")
     productForm.reset();
   });
 
-/* PRÉ-VISUALIZAÇÃO */
+/* GESTÃO DAS FOTOGRAFIAS */
 
 document.getElementById("productImages")
   .addEventListener("change",event=>{
+
     const files=Array.from(event.target.files || []);
 
-    if(files.length+existingImages.length>10){
+    if(files.length+existingImages.length+newImageFiles.length>10){
       showMessage("O limite é de 10 fotografias por produto.","error");
       event.target.value="";
       return;
     }
 
-    document.getElementById("preview").innerHTML="";
+    newImageFiles.push(...files);
 
-    files.forEach(file=>{
-      const image=document.createElement("img");
-      image.src=URL.createObjectURL(file);
-      document.getElementById("preview").appendChild(image);
-    });
+    event.target.value="";
+
+    renderImagePreview();
+  });
+
+
+document.getElementById("preview")
+  .addEventListener("click",event=>{
+
+    const removeExisting=event.target.closest("[data-remove-existing]");
+    const removeNew=event.target.closest("[data-remove-new]");
+
+    if(removeExisting){
+      const index=Number(removeExisting.dataset.removeExisting);
+
+      existingImages.splice(index,1);
+
+      renderImagePreview();
+    }
+
+    if(removeNew){
+      const index=Number(removeNew.dataset.removeNew);
+
+      newImageFiles.splice(index,1);
+
+      renderImagePreview();
+    }
+
   });
 
 /* EDITAR PRODUTO */
