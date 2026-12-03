@@ -196,7 +196,57 @@ const neighborhoods = {
 function formatPrice(price) {
   return Number(price).toLocaleString("pt-PT") + " MT";
 }
+function getEffectivePrice(product) {
+  const normalPrice = Number(product.price);
+  const promoPrice = Number(product.promotional_price);
 
+  if (
+    Number.isFinite(promoPrice) &&
+    promoPrice > 0 &&
+    promoPrice < normalPrice
+  ) {
+    return promoPrice;
+  }
+
+  return normalPrice;
+}
+
+function getPromotionHTML(product) {
+  const normalPrice = Number(product.price);
+  const promoPrice = Number(product.promotional_price);
+
+  if (
+    !Number.isFinite(promoPrice) ||
+    promoPrice <= 0 ||
+    promoPrice >= normalPrice
+  ) {
+    return `
+      <p class="product-price">
+        ${formatPrice(normalPrice)}
+      </p>
+    `;
+  }
+
+  const discount = Math.round(
+    ((normalPrice - promoPrice) / normalPrice) * 100
+  );
+
+  return `
+    <div class="promotion-info">
+      <span class="promotion-badge">-${discount}%</span>
+
+      <div class="promotion-prices">
+        <span class="old-price">
+          ${formatPrice(normalPrice)}
+        </span>
+
+        <span class="new-price">
+          ${formatPrice(promoPrice)}
+        </span>
+      </div>
+    </div>
+  `;
+}
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, function (character) {
     const entities = {
@@ -266,8 +316,8 @@ function renderProducts() {
       product.category === activeCategory;
 
     const matchesSearch =
-      product.name.toLowerCase().includes(searchTerm) ||
-      product.description.toLowerCase().includes(searchTerm);
+      (product.name || "").toLowerCase().includes(searchTerm) ||
+      (product.description || "").toLowerCase().includes(searchTerm);
 
     return matchesCategory && matchesSearch;
   });
@@ -286,14 +336,28 @@ function renderProducts() {
   productList.innerHTML = filteredProducts.map(product => {
     const isAvailable = product.available !== false;
 
+    const hasPromotion =
+      Number(product.promotional_price) > 0 &&
+      Number(product.promotional_price) < Number(product.price);
+
     return `
       <article class="product-card">
 
-        <img
-          class="product-image"
-          src="${escapeHTML(product.images?.[0] || "")}"
-          alt="${escapeHTML(product.name)}"
-        >
+        <div class="product-image-container">
+
+          <img
+            class="product-image"
+            src="${escapeHTML(product.images?.[0] || "")}"
+            alt="${escapeHTML(product.name)}"
+          >
+
+          ${hasPromotion ? `
+            <span class="product-promo-label">
+              EM PROMOÇÃO
+            </span>
+          ` : ""}
+
+        </div>
 
         <div class="product-info">
 
@@ -303,9 +367,7 @@ function renderProducts() {
 
           <h3>${escapeHTML(product.name)}</h3>
 
-          <p class="product-price">
-            ${formatPrice(product.price)}
-          </p>
+          ${getPromotionHTML(product)}
 
           <a
             class="product-button"
