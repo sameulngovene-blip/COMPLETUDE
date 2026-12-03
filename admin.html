@@ -775,9 +775,7 @@ newImageFiles=[];
     document.getElementById("productAvailable").checked=product.available;
 
     document.getElementById("productImages").value="";
-    document.getElementById("preview").innerHTML=existingImages.map(url=>
-      `<img src="${escapeHTML(url)}" alt="Fotografia existente">`
-    ).join("");
+renderImagePreview();
 
     document.getElementById("formTitle").textContent="Editar produto";
     document.getElementById("saveButton").textContent="GUARDAR ALTERAÇÕES";
