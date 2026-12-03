@@ -735,8 +735,7 @@ if (heroSlides.length) {
     });
   });
 
-  showHeroSlide(0);
+    showHeroSlide(0);
 
   startHeroTimer();
-      }
-      
+}
