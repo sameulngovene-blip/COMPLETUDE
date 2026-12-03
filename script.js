@@ -1,4 +1,3 @@
-
 const WHATSAPP_NUMBER = "258879895077";
 
 const productDetail = document.getElementById("productDetail");
@@ -301,35 +300,179 @@ function setMinimumDeliveryDate() {
   dateInput.min = `${year}-${month}-${day}`;
 }
 
+
 const deliveryCity = document.getElementById("deliveryCity");
 const deliveryNeighborhood = document.getElementById("deliveryNeighborhood");
 
 const neighborhoods = {
-  "Cidade de Maputo": [
-    "Alto Maé",
-    "Central",
-    "Coop",
-    "Malhangalene",
-    "Maxaquene A",
-    "Maxaquene B",
-    "Maxaquene C",
-    "Polana",
-    "Sommerschield",
-    "Urbanização"
-  ],
+  "Cidade de Maputo": {
+    "KaMpfumu": [
+      "Alto Maé A",
+      "Alto Maé B",
+      "Central A",
+      "Central B",
+      "Central C",
+      "Coop",
+      "Malhangalene A",
+      "Malhangalene B",
+      "Polana-Cimento A",
+      "Polana-Cimento B",
+      "Sommerschield"
+    ],
 
-  "Cidade da Matola": [
-    "Matola A",
-    "Matola B",
-    "Matola C",
-    "Fomento",
-    "Liberdade",
-    "Machava",
-    "Tsalala",
-    "Trevo",
-    "Infulene"
-  ]
+    "Nlhamankulu": [
+      "Aeroporto A",
+      "Aeroporto B",
+      "Chamanculo A",
+      "Chamanculo B",
+      "Chamanculo C",
+      "Chamanculo D",
+      "Malanga",
+      "Minkadjuine",
+      "Munhuana",
+      "Unidade 7",
+      "Xipamanine"
+    ],
+
+    "KaMaxakeni": [
+      "Mafalala",
+      "Maxaquene A",
+      "Maxaquene B",
+      "Maxaquene C",
+      "Maxaquene D",
+      "Polana-Caniço A",
+      "Polana-Caniço B",
+      "Urbanização"
+    ],
+
+    "KaMavota": [
+      "3 de Fevereiro",
+      "Albazine",
+      "Costa do Sol",
+      "F.P.L.M.",
+      "Ferroviário",
+      "Hulene A",
+      "Hulene B",
+      "Laulane",
+      "Mahotas",
+      "Mavalane A",
+      "Mavalane B"
+    ],
+
+    "KaMubukwana": [
+      "25 de Junho A",
+      "25 de Junho B",
+      "Bagamoyo",
+      "George Dimitrov",
+      "Inhagóia A",
+      "Inhagóia B",
+      "Jardim",
+      "Luís Cabral",
+      "Magoanine A",
+      "Magoanine B",
+      "Magoanine C",
+      "Malhazine",
+      "Nsalene",
+      "Zimpeto"
+    ],
+
+    "KaTembe": [
+      "Inguide",
+      "Incassane",
+      "Guachene",
+      "Chali",
+      "Chamissava"
+    ],
+
+    "KaNyaka": [
+      "Ribzwene",
+      "Inguane",
+      "Nhaquene"
+    ]
+  },
+
+  "Cidade da Matola": {
+    "Posto Administrativo de Infulene": [
+      "Zona Verde",
+      "Ndlavela",
+      "Infulene D",
+      "T-3",
+      "Acordos de Lusaka",
+      "Vale do Infulene",
+      "Khongolote",
+      "Intaca",
+      "Muhalaze",
+      "1.º de Maio",
+      "Boquisso A",
+      "Boquisso B",
+      "Mali",
+      "Mucatine",
+      "Ngolhoza"
+    ],
+
+    "Posto Administrativo da Machava": [
+      "Infulene",
+      "Unidade A",
+      "Trevo",
+      "Patrice Lumumba",
+      "Machava Sede",
+      "São Damaso",
+      "Bunhica",
+      "Tsalala",
+      "Km-15",
+      "Mathlemele",
+      "Cobe",
+      "Matola Gare",
+      "Singathela e Siduava"
+    ],
+
+    "Posto Administrativo da Matola Sede": [
+      "Matola A",
+      "Matola B",
+      "Matola C",
+      "Matola D",
+      "Matola F",
+      "Matola G",
+      "Matola H",
+      "Matola J",
+      "Fomento",
+      "Liberdade",
+      "Mussumbuluco",
+      "Mahlampsene",
+      "Sikwama"
+    ]
+  }
 };
+
+deliveryCity.addEventListener("change", function () {
+  const city = this.value;
+  const districts = neighborhoods[city];
+
+  deliveryNeighborhood.innerHTML =
+    '<option value="">Seleccione o bairro</option>';
+
+  if (!districts) {
+    deliveryNeighborhood.disabled = true;
+    return;
+  }
+
+  Object.entries(districts).forEach(([district, areas]) => {
+    const group = document.createElement("optgroup");
+    group.label = district;
+
+    areas.forEach(neighborhood => {
+      const option = document.createElement("option");
+      option.value = neighborhood;
+      option.textContent = neighborhood;
+      group.appendChild(option);
+    });
+
+    deliveryNeighborhood.appendChild(group);
+  });
+
+  deliveryNeighborhood.disabled = false;
+});
+
 
 deliveryCity.addEventListener("change", function () {
   const city = this.value;
