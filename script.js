@@ -301,6 +301,54 @@ function setMinimumDeliveryDate() {
   dateInput.min = `${year}-${month}-${day}`;
 }
 
+const deliveryCity = document.getElementById("deliveryCity");
+const deliveryNeighborhood = document.getElementById("deliveryNeighborhood");
+
+const neighborhoods = {
+  "Cidade de Maputo": [
+    "Alto Maé",
+    "Central",
+    "Coop",
+    "Malhangalene",
+    "Maxaquene A",
+    "Maxaquene B",
+    "Maxaquene C",
+    "Polana",
+    "Sommerschield",
+    "Urbanização"
+  ],
+
+  "Cidade da Matola": [
+    "Matola A",
+    "Matola B",
+    "Matola C",
+    "Fomento",
+    "Liberdade",
+    "Machava",
+    "Tsalala",
+    "Trevo",
+    "Infulene"
+  ]
+};
+
+deliveryCity.addEventListener("change", function () {
+  const city = this.value;
+  const areas = neighborhoods[city] || [];
+
+  deliveryNeighborhood.innerHTML =
+    '<option value="">Seleccione o bairro</option>';
+
+  areas.forEach(neighborhood => {
+    const option = document.createElement("option");
+    option.value = neighborhood;
+    option.textContent = neighborhood;
+
+    deliveryNeighborhood.appendChild(option);
+  });
+
+  deliveryNeighborhood.disabled = areas.length === 0;
+});
+
 orderForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
