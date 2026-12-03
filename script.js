@@ -193,9 +193,10 @@ const neighborhoods = {
    FORMATAÇÃO E SEGURANÇA
 ========================================= */
 
-formatPrice(unitPrice) {
+function formatPrice(price) {
   return Number(price).toLocaleString("pt-PT") + " MT";
 }
+
 function getEffectivePrice(product) {
   const normalPrice = Number(product.price);
   const promoPrice = Number(product.promotional_price);
@@ -247,6 +248,7 @@ function getPromotionHTML(product) {
     </div>
   `;
 }
+
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, function (character) {
     const entities = {
@@ -580,7 +582,7 @@ function openOrderModal() {
   }
 
   const unitPrice = getEffectivePrice(selectedProduct);
-const total = unitPrice * selectedQuantity;
+  const total = unitPrice * selectedQuantity;
 
   selectedProductElement.innerHTML = `
     <strong>${escapeHTML(selectedProduct.name)}</strong>
@@ -680,7 +682,8 @@ orderForm.addEventListener("submit", function (event) {
     return;
   }
 
-  const total = selectedProduct.price * selectedQuantity;
+  const unitPrice = getEffectivePrice(selectedProduct);
+  const total = unitPrice * selectedQuantity;
 
   const message = `
 *NOVA ENCOMENDA - COMPLETUDE*
@@ -689,7 +692,7 @@ orderForm.addEventListener("submit", function (event) {
 *Cor:* ${selectedColor || "Não aplicável"}
 *Tamanho:* ${selectedSize || "Não aplicável"}
 *Quantidade:* ${selectedQuantity}
-*Preço unitário:* ${formatPrice(selectedProduct.price)}
+*Preço unitário:* ${formatPrice(unitPrice)}
 *Total:* ${formatPrice(total)}
 
 *DADOS DO CLIENTE*
@@ -715,7 +718,6 @@ Encomenda enviada através da loja online COMPLETUDE.
 
   window.open(whatsappURL, "_blank");
 });
-
 
 
 /* =========================================
@@ -766,7 +768,6 @@ async function initializeStore() {
 }
 
 initializeStore();
-
 
 
 /* =========================================
@@ -823,7 +824,8 @@ if (heroSlides.length) {
     });
   });
 
-    showHeroSlide(0);
+  showHeroSlide(0);
 
   startHeroTimer();
-}
+       }
+     
