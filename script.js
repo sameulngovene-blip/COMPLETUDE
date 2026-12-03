@@ -193,7 +193,7 @@ const neighborhoods = {
    FORMATAÇÃO E SEGURANÇA
 ========================================= */
 
-function formatPrice(price) {
+formatPrice(unitPrice) {
   return Number(price).toLocaleString("pt-PT") + " MT";
 }
 function getEffectivePrice(product) {
