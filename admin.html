@@ -761,8 +761,8 @@ productList.addEventListener("click",async event=>{
     if(!product)return;
 
     editingId=product.id;
-    existingImages=[...(product.images || [])];
-
+existingImages=[...(product.images || [])];
+newImageFiles=[];
     productForm.reset();
 
     document.getElementById("productName").value=product.name;
