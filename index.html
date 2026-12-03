@@ -339,15 +339,26 @@
           required
         >
 
-        <label for="location">
-          Endereço de entrega
-        </label>
+        
+<label for="deliveryCity">Cidade de entrega</label>
+<select id="deliveryCity" required>
+  <option value="">Seleccione a cidade</option>
+  <option value="Cidade de Maputo">Cidade de Maputo</option>
+  <option value="Cidade da Matola">Cidade da Matola</option>
+</select>
 
-        <textarea
-          id="location"
-          required
-          placeholder="Bairro, rua e um ponto de referência"
-        ></textarea>
+<label for="deliveryNeighborhood">Bairro</label>
+<select id="deliveryNeighborhood" required disabled>
+  <option value="">Primeiro seleccione a cidade</option>
+</select>
+
+<label for="location">Rua e ponto de referência</label>
+<textarea
+  id="location"
+  required
+  placeholder="Ex.: Rua, quarteirão, perto da escola ou outro ponto de referência"
+></textarea>
+
 
         <button type="submit">
           ENVIAR PEDIDO PELO WHATSAPP
