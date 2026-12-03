@@ -1,267 +1,821 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Admin | COMPLETUDE</title>
 
-  <title>Admin | COMPLETUDE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f3ef;
+  color:#171717;
+  min-height:100vh;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f3ef;
-      color: #171717;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
+button,input,select,textarea{font:inherit}
 
-    .login-card {
-      background: white;
-      width: 100%;
-      max-width: 420px;
-      padding: 32px 24px;
-      border-radius: 12px;
-      box-shadow: 0 8px 35px #00000012;
-    }
+button{cursor:pointer}
 
-    .brand {
-      text-align: center;
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      margin-bottom: 8px;
-    }
+header{
+  background:#111;
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
 
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 30px;
-      font-size: 14px;
-    }
+.logo{
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
 
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: bold;
-      margin: 17px 0 8px;
-    }
+header button{
+  background:#333;
+  color:white;
+  border:0;
+  padding:10px 14px;
+  border-radius:6px;
+}
 
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #ddd;
-      border-radius: 7px;
-      font-size: 15px;
-    }
+main{
+  max-width:900px;
+  margin:auto;
+  padding:22px 15px 50px;
+}
 
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 24px;
-      border: none;
-      border-radius: 7px;
-      background: #171717;
-      color: white;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
+#loginCard,.panel{
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 5px 20px #00000008;
+  margin-bottom:20px;
+}
 
-    button:disabled {
-      opacity: .6;
-    }
+#loginCard{
+  max-width:420px;
+  margin:70px auto;
+}
 
-    #message {
-      margin-top: 18px;
-      font-size: 14px;
-      text-align: center;
-      line-height: 1.5;
-    }
+h1{font-size:24px;margin-bottom:8px}
+h2{font-size:20px;margin-bottom:18px}
+.subtitle{color:#777;margin-bottom:22px}
 
-    .success {
-      color: #18783b;
-    }
+label{
+  display:block;
+  font-size:14px;
+  font-weight:bold;
+  margin:16px 0 7px;
+}
 
-    .error {
-      color: #c62828;
-    }
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:7px;
+  background:white;
+  outline:none;
+}
 
-    #dashboard {
-      display: none;
-      text-align: center;
-    }
+input:focus,select:focus,textarea:focus{
+  border-color:#a88b52;
+}
 
-    .dashboard-title {
-      margin: 25px 0 10px;
-    }
+textarea{
+  min-height:90px;
+  resize:vertical;
+}
 
-    .logout {
-      background: #eee;
-      color: #222;
-    }
-  </style>
+.primary{
+  background:#171717;
+  color:white;
+  border:0;
+  padding:14px 18px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+.secondary{
+  background:#eee;
+  color:#171717;
+  border:0;
+  padding:11px 14px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+.danger{
+  background:#fae8e8;
+  color:#a52222;
+  border:0;
+  padding:11px 14px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+.full{width:100%;margin-top:20px}
+
+#dashboard{display:none}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.stat{
+  background:white;
+  padding:18px;
+  border-radius:10px;
+}
+
+.stat strong{
+  display:block;
+  font-size:27px;
+  margin-bottom:5px;
+}
+
+.stat span{color:#777;font-size:13px}
+
+.product-item{
+  display:flex;
+  gap:13px;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+}
+
+.product-item img{
+  width:75px;
+  height:75px;
+  object-fit:contain;
+  background:#f4f3ef;
+  border-radius:7px;
+}
+
+.product-data{flex:1;min-width:0}
+
+.product-data strong{
+  display:block;
+  margin-bottom:5px;
+}
+
+.product-data small{color:#777}
+
+.product-actions{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:9px;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+#message{
+  padding:12px;
+  border-radius:7px;
+  margin-bottom:15px;
+  display:none;
+  font-size:14px;
+}
+
+.success{background:#e5f5e9;color:#176b32}
+.error{background:#fae8e8;color:#a52222}
+
+.help{
+  color:#777;
+  font-size:12px;
+  margin-top:6px;
+  line-height:1.5;
+}
+
+#preview{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:12px;
+}
+
+#preview img{
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:7px;
+}
+
+.empty{
+  color:#777;
+  text-align:center;
+  padding:25px 5px;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+@media(max-width:520px){
+  .form-grid{grid-template-columns:1fr}
+  .product-item{align-items:flex-start}
+  .product-item img{width:65px;height:65px}
+}
+</style>
 </head>
 
 <body>
 
-  <main class="login-card">
+<header>
+  <div class="logo">COMPLETUDE.</div>
+  <button id="logoutButton" style="display:none">
+    Sair
+  </button>
+</header>
 
-    <div class="brand">COMPLETUDE.</div>
+<main>
 
-    <p class="subtitle">Painel de administração</p>
+<div id="message"></div>
 
-    <section id="login">
+<section id="loginCard">
+  <h1>Administração</h1>
+  <p class="subtitle">Acede à gestão da tua loja.</p>
 
-      <form id="loginForm">
+  <form id="loginForm">
+    <label for="email">E-mail</label>
+    <input type="email" id="email" required>
 
-        <label for="email">E-mail</label>
+    <label for="password">Palavra-passe</label>
+    <input type="password" id="password" required>
+
+    <button class="primary full" id="loginButton">
+      ENTRAR
+    </button>
+  </form>
+</section>
+
+<section id="dashboard">
+
+  <h1>Painel de gestão</h1>
+  <p class="subtitle">Gestão de produtos da COMPLETUDE.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalProducts">0</strong>
+      <span>Total de produtos</span>
+    </div>
+
+    <div class="stat">
+      <strong id="availableProducts">0</strong>
+      <span>Disponíveis</span>
+    </div>
+  </div>
+
+  <section class="panel">
+
+    <div class="section-heading">
+      <h2>Produtos</h2>
+      <button class="primary" id="newProductButton">
+        + Adicionar
+      </button>
+    </div>
+
+    <div id="productList">
+      <p class="empty">A carregar produtos...</p>
+    </div>
+
+  </section>
+
+  <section class="panel" id="productFormSection" style="display:none">
+
+    <h2 id="formTitle">Adicionar produto</h2>
+
+    <form id="productForm">
+
+      <label for="productName">Nome do produto</label>
+      <input id="productName" required placeholder="Ex: Ténis masculino">
+
+      <label for="productCategory">Categoria</label>
+      <select id="productCategory" required>
+        <option value="">Seleccionar categoria</option>
+        <option value="calcados">Calçados</option>
+        <option value="eletronicos">Electrónicos</option>
+        <option value="acessorios">Acessórios</option>
+      </select>
+
+      <label for="productDescription">Descrição</label>
+      <textarea id="productDescription" placeholder="Descrição do produto"></textarea>
+
+      <div class="form-grid">
+
+        <div>
+          <label for="productPrice">Preço normal (MT)</label>
+          <input type="number" id="productPrice" min="0" step="0.01" required>
+        </div>
+
+        <div>
+          <label for="productPromo">Preço promocional (MT)</label>
+          <input type="number" id="productPromo" min="0" step="0.01">
+        </div>
+
+      </div>
+
+      <label for="productColors">Cores disponíveis</label>
+      <input id="productColors" placeholder="Preto, Branco, Azul">
+      <p class="help">Separa as cores por vírgulas.</p>
+
+      <label for="productSizes">Tamanhos disponíveis</label>
+      <input id="productSizes" placeholder="38, 39, 40, 41">
+      <p class="help">Separa os tamanhos por vírgulas.</p>
+
+      <label for="productImages">Fotografias do produto</label>
+      <input
+        type="file"
+        id="productImages"
+        accept="image/*"
+        multiple
+      >
+
+      <p class="help">
+        Podes seleccionar várias fotografias da galeria.
+        Máximo de 10 fotografias por produto.
+      </p>
+
+      <div id="preview"></div>
+
+      <label>
         <input
-          type="email"
-          id="email"
-          required
-          autocomplete="username"
-          placeholder="O teu e-mail"
+          type="checkbox"
+          id="productAvailable"
+          checked
+          style="width:auto;margin-right:7px"
         >
+        Produto disponível
+      </label>
 
-        <label for="password">Palavra-passe</label>
-        <input
-          type="password"
-          id="password"
-          required
-          autocomplete="current-password"
-          placeholder="A tua palavra-passe"
-        >
-
-        <button id="loginButton" type="submit">
-          ENTRAR NO PAINEL
-        </button>
-
-      </form>
-
-    </section>
-
-    <section id="dashboard">
-
-      <h2 class="dashboard-title">Acesso autorizado!</h2>
-
-      <p>Bem-vindo à administração da COMPLETUDE.</p>
-
-      <p id="adminEmail" style="margin-top:12px;color:#777"></p>
-
-      <button class="logout" id="logoutButton">
-        TERMINAR SESSÃO
+      <button class="primary full" id="saveButton" type="submit">
+        PUBLICAR PRODUTO
       </button>
 
-    </section>
+      <button class="secondary full" type="button" id="cancelButton">
+        CANCELAR
+      </button>
 
-    <p id="message"></p>
+    </form>
 
-  </main>
+  </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=1"></script>
+</section>
 
-  <script>
-    const ADMIN_ID = "fa269859-c619-4e98-9106-490594d63aa7";
+</main>
 
-    const loginSection = document.getElementById("login");
-    const dashboard = document.getElementById("dashboard");
-    const loginForm = document.getElementById("loginForm");
-    const loginButton = document.getElementById("loginButton");
-    const message = document.getElementById("message");
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=1"></script>
 
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.className = type || "";
+<script>
+const ADMIN_ID = "fa269859-c619-4e98-9106-490594d63aa7";
+
+const client = window.supabaseClient;
+
+const loginCard = document.getElementById("loginCard");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const productForm = document.getElementById("productForm");
+const productList = document.getElementById("productList");
+const formSection = document.getElementById("productFormSection");
+const messageBox = document.getElementById("message");
+
+let products = [];
+let editingId = null;
+let existingImages = [];
+
+function showMessage(text,type="success"){
+  messageBox.textContent = text;
+  messageBox.className = type;
+  messageBox.style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function hideMessage(){
+  messageBox.style.display = "none";
+}
+
+function makeSlug(text){
+  return text.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .trim()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+}
+
+function parseList(value){
+  return value.split(",")
+    .map(item=>item.trim())
+    .filter(Boolean);
+}
+
+function formatPrice(value){
+  return Number(value).toLocaleString("pt-PT")+" MT";
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+/* AUTENTICAÇÃO */
+
+function showDashboard(){
+  loginCard.style.display="none";
+  dashboard.style.display="block";
+  document.getElementById("logoutButton").style.display="block";
+}
+
+async function checkSession(){
+  const {data,error}=await client.auth.getSession();
+
+  if(error){
+    showMessage("Erro ao verificar a sessão.","error");
+    return;
+  }
+
+  const user=data.session?.user;
+
+  if(!user) return;
+
+  if(user.id!==ADMIN_ID){
+    await client.auth.signOut();
+    showMessage("Conta sem autorização.","error");
+    return;
+  }
+
+  showDashboard();
+  await loadProducts();
+}
+
+loginForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  hideMessage();
+
+  const button=document.getElementById("loginButton");
+  button.disabled=true;
+  button.textContent="A VERIFICAR...";
+
+  const {data,error}=await client.auth.signInWithPassword({
+    email:document.getElementById("email").value.trim(),
+    password:document.getElementById("password").value
+  });
+
+  button.disabled=false;
+  button.textContent="ENTRAR";
+
+  if(error){
+    showMessage("Não foi possível entrar. Verifica os dados.","error");
+    return;
+  }
+
+  if(data.user.id!==ADMIN_ID){
+    await client.auth.signOut();
+    showMessage("Esta conta não tem autorização.","error");
+    return;
+  }
+
+  showDashboard();
+  await loadProducts();
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  await client.auth.signOut();
+  location.reload();
+});
+
+/* LISTAR PRODUTOS */
+
+async function loadProducts(){
+  productList.innerHTML='<p class="empty">A carregar...</p>';
+
+  const {data,error}=await client
+    .from("products")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    showMessage("Erro ao carregar produtos: "+error.message,"error");
+    return;
+  }
+
+  products=data || [];
+
+  document.getElementById("totalProducts").textContent=products.length;
+
+  document.getElementById("availableProducts").textContent=
+    products.filter(p=>p.available).length;
+
+  if(!products.length){
+    productList.innerHTML='<p class="empty">Ainda não existem produtos.</p>';
+    return;
+  }
+
+  productList.innerHTML=products.map(product=>{
+    const image=product.images?.[0] || "";
+
+    return `
+      <article class="product-item">
+
+        <img
+          src="${escapeHTML(image)}"
+          alt="${escapeHTML(product.name)}"
+        >
+
+        <div class="product-data">
+
+          <strong>${escapeHTML(product.name)}</strong>
+
+          <small>${formatPrice(product.price)}</small>
+          <br>
+          <small>${product.available?"Disponível":"Esgotado"}</small>
+
+          <div class="product-actions">
+
+            <button
+              class="secondary"
+              data-edit="${escapeHTML(product.id)}"
+            >Editar</button>
+
+            <button
+              class="secondary"
+              data-stock="${escapeHTML(product.id)}"
+            >${product.available?"Esgotar":"Reactivar"}</button>
+
+            <button
+              class="danger"
+              data-delete="${escapeHTML(product.id)}"
+            >Eliminar</button>
+
+          </div>
+
+        </div>
+
+      </article>
+    `;
+  }).join("");
+}
+
+/* FORMULÁRIO */
+
+function openNewProduct(){
+  editingId=null;
+  existingImages=[];
+  productForm.reset();
+
+  document.getElementById("productAvailable").checked=true;
+  document.getElementById("formTitle").textContent="Adicionar produto";
+  document.getElementById("saveButton").textContent="PUBLICAR PRODUTO";
+  document.getElementById("preview").innerHTML="";
+
+  formSection.style.display="block";
+  formSection.scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("newProductButton")
+  .addEventListener("click",openNewProduct);
+
+document.getElementById("cancelButton")
+  .addEventListener("click",()=>{
+    formSection.style.display="none";
+    productForm.reset();
+  });
+
+/* PRÉ-VISUALIZAÇÃO */
+
+document.getElementById("productImages")
+  .addEventListener("change",event=>{
+    const files=Array.from(event.target.files || []);
+
+    if(files.length+existingImages.length>10){
+      showMessage("O limite é de 10 fotografias por produto.","error");
+      event.target.value="";
+      return;
     }
 
-    function showDashboard(user) {
-      loginSection.style.display = "none";
-      dashboard.style.display = "block";
+    document.getElementById("preview").innerHTML="";
 
-      document.getElementById("adminEmail").textContent =
-        user.email || "";
-    }
-
-    async function checkSession() {
-      const { data, error } =
-        await window.supabaseClient.auth.getSession();
-
-      if (error) {
-        showMessage("Não foi possível verificar a sessão.", "error");
-        return;
-      }
-
-      const user = data.session?.user;
-
-      if (!user) return;
-
-      if (user.id !== ADMIN_ID) {
-        await window.supabaseClient.auth.signOut();
-        showMessage("Esta conta não tem autorização.", "error");
-        return;
-      }
-
-      showDashboard(user);
-    }
-
-    loginForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-
-      loginButton.disabled = true;
-      loginButton.textContent = "A VERIFICAR...";
-      showMessage("", "");
-
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-
-      const { data, error } =
-        await window.supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
-
-      loginButton.disabled = false;
-      loginButton.textContent = "ENTRAR NO PAINEL";
-
-      if (error) {
-        showMessage("E-mail ou palavra-passe incorretos.", "error");
-        return;
-      }
-
-      if (data.user.id !== ADMIN_ID) {
-        await window.supabaseClient.auth.signOut();
-        showMessage("Esta conta não tem autorização.", "error");
-        return;
-      }
-
-      showMessage("Acesso autorizado!", "success");
-      showDashboard(data.user);
+    files.forEach(file=>{
+      const image=document.createElement("img");
+      image.src=URL.createObjectURL(file);
+      document.getElementById("preview").appendChild(image);
     });
+  });
 
-    document.getElementById("logoutButton")
-      .addEventListener("click", async function() {
-        await window.supabaseClient.auth.signOut();
+/* EDITAR PRODUTO */
 
-        dashboard.style.display = "none";
-        loginSection.style.display = "block";
+productList.addEventListener("click",async event=>{
+  const editButton=event.target.closest("[data-edit]");
+  const stockButton=event.target.closest("[data-stock]");
+  const deleteButton=event.target.closest("[data-delete]");
 
-        loginForm.reset();
-        showMessage("Sessão terminada.", "success");
-      });
+  if(editButton){
+    const product=products.find(p=>p.id===editButton.dataset.edit);
+    if(!product)return;
 
-    checkSession();
-  </script>
+    editingId=product.id;
+    existingImages=[...(product.images || [])];
+
+    productForm.reset();
+
+    document.getElementById("productName").value=product.name;
+    document.getElementById("productCategory").value=product.category;
+    document.getElementById("productDescription").value=product.description || "";
+    document.getElementById("productPrice").value=product.price;
+    document.getElementById("productPromo").value=product.promotional_price ?? "";
+    document.getElementById("productColors").value=(product.colors || []).join(", ");
+    document.getElementById("productSizes").value=(product.sizes || []).join(", ");
+    document.getElementById("productAvailable").checked=product.available;
+
+    document.getElementById("productImages").value="";
+    document.getElementById("preview").innerHTML=existingImages.map(url=>
+      `<img src="${escapeHTML(url)}" alt="Fotografia existente">`
+    ).join("");
+
+    document.getElementById("formTitle").textContent="Editar produto";
+    document.getElementById("saveButton").textContent="GUARDAR ALTERAÇÕES";
+
+    formSection.style.display="block";
+    formSection.scrollIntoView({behavior:"smooth"});
+  }
+
+  if(stockButton){
+    const product=products.find(p=>p.id===stockButton.dataset.stock);
+    if(!product)return;
+
+    const {error}=await client.from("products")
+      .update({available:!product.available})
+      .eq("id",product.id);
+
+    if(error){
+      showMessage("Erro ao actualizar disponibilidade.","error");
+      return;
+    }
+
+    showMessage("Disponibilidade actualizada.");
+    await loadProducts();
+  }
+
+  if(deleteButton){
+    const product=products.find(p=>p.id===deleteButton.dataset.delete);
+    if(!product)return;
+
+    if(!confirm("Tens a certeza que pretendes eliminar "+product.name+"?"))return;
+
+    const {error}=await client.from("products")
+      .delete()
+      .eq("id",product.id);
+
+    if(error){
+      showMessage("Erro ao eliminar: "+error.message,"error");
+      return;
+    }
+
+    showMessage("Produto eliminado.");
+    await loadProducts();
+  }
+});
+
+/* CARREGAR FOTOGRAFIAS */
+
+async function uploadImages(files,slug){
+  const urls=[];
+
+  for(const file of files){
+    if(!file.type.startsWith("image/")){
+      throw new Error("Selecciona apenas ficheiros de imagem.");
+    }
+
+    const extension=file.name.split(".").pop().toLowerCase();
+    const fileName=crypto.randomUUID()+"."+extension;
+    const path=slug+"/"+fileName;
+
+    const {error}=await client.storage
+      .from("product-images")
+      .upload(path,file,{upsert:false});
+
+    if(error)throw error;
+
+    const {data}=client.storage
+      .from("product-images")
+      .getPublicUrl(path);
+
+    urls.push(data.publicUrl);
+  }
+
+  return urls;
+}
+
+/* GUARDAR PRODUTO */
+
+productForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  hideMessage();
+
+  const button=document.getElementById("saveButton");
+  button.disabled=true;
+  button.textContent="A GUARDAR...";
+
+  try{
+    const name=document.getElementById("productName").value.trim();
+    const slug=makeSlug(name);
+    const price=Number(document.getElementById("productPrice").value);
+
+    const promoValue=document.getElementById("productPromo").value;
+    const promotionalPrice=promoValue===""?null:Number(promoValue);
+
+    if(!slug)throw new Error("Introduz um nome válido.");
+    if(!Number.isFinite(price)||price<0)throw new Error("Preço inválido.");
+
+    if(promotionalPrice!==null &&
+       (!Number.isFinite(promotionalPrice)||promotionalPrice<0)){
+      throw new Error("Preço promocional inválido.");
+    }
+
+    const files=Array.from(document.getElementById("productImages").files || []);
+
+    if(files.length+existingImages.length>10){
+      throw new Error("O limite é de 10 fotografias.");
+    }
+
+    const uploaded=await uploadImages(files,slug);
+    const images=[...existingImages,...uploaded];
+
+    const productData={
+      name,
+      slug,
+      category:document.getElementById("productCategory").value,
+      description:document.getElementById("productDescription").value.trim(),
+      price,
+      promotional_price:promotionalPrice,
+      images,
+      colors:parseList(document.getElementById("productColors").value),
+      sizes:parseList(document.getElementById("productSizes").value),
+      available:document.getElementById("productAvailable").checked,
+      updated_at:new Date().toISOString()
+    };
+
+    if(!productData.category){
+      throw new Error("Selecciona uma categoria.");
+    }
+
+    let result;
+
+    if(editingId){
+      result=await client.from("products")
+        .update(productData)
+        .eq("id",editingId);
+    }else{
+      result=await client.from("products")
+        .insert(productData);
+    }
+
+    if(result.error)throw result.error;
+
+    showMessage(editingId?"Produto actualizado com sucesso!":"Produto publicado com sucesso!");
+
+    productForm.reset();
+    existingImages=[];
+    editingId=null;
+    formSection.style.display="none";
+
+    await loadProducts();
+
+  }catch(error){
+    showMessage(error.message || "Ocorreu um erro ao guardar.","error");
+  }
+
+  button.disabled=false;
+  button.textContent=editingId?"GUARDAR ALTERAÇÕES":"PUBLICAR PRODUTO";
+});
+
+checkSession();
+</script>
 
 </body>
-  </html>
-
+            </html>
+  
