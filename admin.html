@@ -1,1 +1,268 @@
 
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+
+  <title>Admin | COMPLETUDE</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f3ef;
+      color: #171717;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 35px #00000012;
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 17px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 24px;
+      border: none;
+      border-radius: 7px;
+      background: #171717;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .success {
+      color: #18783b;
+    }
+
+    .error {
+      color: #c62828;
+    }
+
+    #dashboard {
+      display: none;
+      text-align: center;
+    }
+
+    .dashboard-title {
+      margin: 25px 0 10px;
+    }
+
+    .logout {
+      background: #eee;
+      color: #222;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-card">
+
+    <div class="brand">COMPLETUDE.</div>
+
+    <p class="subtitle">Painel de administração</p>
+
+    <section id="login">
+
+      <form id="loginForm">
+
+        <label for="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          required
+          autocomplete="username"
+          placeholder="O teu e-mail"
+        >
+
+        <label for="password">Palavra-passe</label>
+        <input
+          type="password"
+          id="password"
+          required
+          autocomplete="current-password"
+          placeholder="A tua palavra-passe"
+        >
+
+        <button id="loginButton" type="submit">
+          ENTRAR NO PAINEL
+        </button>
+
+      </form>
+
+    </section>
+
+    <section id="dashboard">
+
+      <h2 class="dashboard-title">Acesso autorizado!</h2>
+
+      <p>Bem-vindo à administração da COMPLETUDE.</p>
+
+      <p id="adminEmail" style="margin-top:12px;color:#777"></p>
+
+      <button class="logout" id="logoutButton">
+        TERMINAR SESSÃO
+      </button>
+
+    </section>
+
+    <p id="message"></p>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=1"></script>
+
+  <script>
+    const ADMIN_ID = "fa269859-c619-4e98-9106-490594d63aa7";
+
+    const loginSection = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type || "";
+    }
+
+    function showDashboard(user) {
+      loginSection.style.display = "none";
+      dashboard.style.display = "block";
+
+      document.getElementById("adminEmail").textContent =
+        user.email || "";
+    }
+
+    async function checkSession() {
+      const { data, error } =
+        await window.supabaseClient.auth.getSession();
+
+      if (error) {
+        showMessage("Não foi possível verificar a sessão.", "error");
+        return;
+      }
+
+      const user = data.session?.user;
+
+      if (!user) return;
+
+      if (user.id !== ADMIN_ID) {
+        await window.supabaseClient.auth.signOut();
+        showMessage("Esta conta não tem autorização.", "error");
+        return;
+      }
+
+      showDashboard(user);
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "A VERIFICAR...";
+      showMessage("", "");
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { data, error } =
+        await window.supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      loginButton.disabled = false;
+      loginButton.textContent = "ENTRAR NO PAINEL";
+
+      if (error) {
+        showMessage("E-mail ou palavra-passe incorretos.", "error");
+        return;
+      }
+
+      if (data.user.id !== ADMIN_ID) {
+        await window.supabaseClient.auth.signOut();
+        showMessage("Esta conta não tem autorização.", "error");
+        return;
+      }
+
+      showMessage("Acesso autorizado!", "success");
+      showDashboard(data.user);
+    });
+
+    document.getElementById("logoutButton")
+      .addEventListener("click", async function() {
+        await window.supabaseClient.auth.signOut();
+
+        dashboard.style.display = "none";
+        loginSection.style.display = "block";
+
+        loginForm.reset();
+        showMessage("Sessão terminada.", "success");
+      });
+
+    checkSession();
+  </script>
+
+</body>
+  </html>
+
