@@ -26,13 +26,13 @@ window.PRODUCTS = [
   price: 1249,
   description: "Vans de Rede, leves e versáteis, com design moderno e confortável para o dia a dia.",
   images: [
-    "assets/Vans-verde.jpg",
-    "assets/Vans-preto-branco.jpg",
-    "assets/Vans-cinza.jpg",
-    "assets/Vans-Preto.jpg",
-    "assets/Vans-castanho.jpg",
-    "assets/Vans-azul.jpg"
-  ],
+  "assets/Vans verde.jpg",
+  "assets/Vans preto branco.jpg",
+  "assets/Vans cinza.jpg",
+  "assets/Vans preto.jpg",
+  "assets/Vans castanho.jpg",
+  "assets/Vans azul.jpg"
+],
   colors: [
     "Verde",
     "Preto-branco",
