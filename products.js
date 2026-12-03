@@ -1,19 +1,22 @@
 
 window.CATEGORIES = [
-  
+
 {
-  id: "bolsa ALDO ",
-  name: "Floral Off-white",
-  category: "acessórios",
+  id: "bolsa-aldo-floral-off-white",
+  name: "Bolsa ALDO Floral Off-white",
+  category: "acessorios",
   price: 2300,
-  description: "Descrição breve e atractiva do produto.",
+  description: "Bolsa ALDO Floral Off-white, elegante e versátil, ideal para complementar diferentes estilos.",
   images: [
     "assets/bolsa aldo floral.jpg",
     "assets/bolsa aldo floral-01.jpg",
-    "assets/bolsa aldo floral-02.jpg",
+    "assets/bolsa aldo floral-02.jpg"
   ],
+  colors: [],
+  sizes: [],
   available: true
 },
+  
   {
     id: "calcados",
     name: "Calçados",
