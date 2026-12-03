@@ -1,22 +1,5 @@
 
 window.CATEGORIES = [
-
-{
-  id: "bolsa-aldo-floral-off-white",
-  name: "Bolsa ALDO Floral Off-white",
-  category: "acessorios",
-  price: 2300,
-  description: "Bolsa ALDO Floral Off-white, elegante e versátil, ideal para complementar diferentes estilos.",
-  images: [
-    "assets/bolsa aldo floral.jpg",
-    "assets/bolsa aldo floral-01.jpg",
-    "assets/bolsa aldo floral-02.jpg"
-  ],
-  colors: [],
-  sizes: [],
-  available: true
-},
-  
   {
     id: "calcados",
     name: "Calçados",
@@ -49,6 +32,21 @@ window.PRODUCTS = [
     ],
     colors: ["Camel", "Castanho escuro", "Preto", "Azul"],
     sizes: [38, 39, 40, 41, 42, 43, 44, 45],
+    available: true
+  },
+  {
+    id: "bolsa-aldo-floral-off-white",
+    name: "Bolsa ALDO Floral Off-white",
+    category: "acessorios",
+    price: 2300,
+    description: "Bolsa ALDO Floral Off-white, elegante e versátil, ideal para complementar diferentes estilos.",
+    images: [
+      "assets/bolsa aldo floral.jpg",
+      "assets/bolsa aldo floral-01.jpg",
+      "assets/bolsa aldo floral-02.jpg"
+    ],
+    colors: [],
+    sizes: [],
     available: true
   }
 ];
