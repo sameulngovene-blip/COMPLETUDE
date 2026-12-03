@@ -654,17 +654,41 @@ Encomenda enviada através da loja online COMPLETUDE.
 });
 
 
+
 /* =========================================
-   INICIALIZAÇÃO DA LOJA
+   INICIALIZAÇÃO DA LOJA COM SUPABASE
 ========================================= */
 
-function initializeStore() {
-  renderCategories();
+async function initializeStore() {
+  try {
+    const { data, error } = await window.supabaseClient
+      .from("products")
+      .select("*")
+      .eq("available", true)
+      .order("created_at", { ascending: false });
 
+    if (error) throw error;
+
+    window.PRODUCTS = data.map(product => ({
+      ...product,
+      id: product.slug,
+      description: product.description || "",
+      images: product.images || [],
+      colors: product.colors || [],
+      sizes: product.sizes || []
+    }));
+
+    console.log("Produtos carregados do Supabase:", window.PRODUCTS);
+
+  } catch (error) {
+    console.error("Erro ao carregar produtos do Supabase:", error);
+    console.warn("A utilizar os produtos locais como alternativa.");
+  }
+
+  renderCategories();
   renderProducts();
 
   const params = new URLSearchParams(window.location.search);
-
   const productId = params.get("produto");
 
   if (productId) {
@@ -679,6 +703,7 @@ function initializeStore() {
 }
 
 initializeStore();
+
 
 
 /* =========================================
