@@ -438,7 +438,7 @@ function renderProductDetail(product) {
   productDetail.hidden = false;
 
   detailName.textContent = product.name;
-  detailPrice.textContent = formatPrice(product.price);
+  detailPrice.innerHTML = getPromotionHTML(product);
   detailDescription.textContent = product.description;
 
   detailGallery.innerHTML = (product.images || []).map(image => `
