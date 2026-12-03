@@ -1,3 +1,8 @@
+
+/* =========================================
+   COMPLETUDE — CONFIGURAÇÕES
+========================================= */
+
 const WHATSAPP_NUMBER = "258879895077";
 
 const productDetail = document.getElementById("productDetail");
@@ -27,6 +32,9 @@ const closeOrderModal = document.getElementById("closeOrderModal");
 const selectedProductElement = document.getElementById("selectedProduct");
 const orderForm = document.getElementById("orderForm");
 
+const deliveryCity = document.getElementById("deliveryCity");
+const deliveryNeighborhood = document.getElementById("deliveryNeighborhood");
+
 const detailOrderButtonDefaultText = detailOrderButton.textContent.trim();
 
 let selectedProduct = null;
@@ -35,278 +43,14 @@ let selectedSize = "";
 let selectedQuantity = 1;
 let activeCategory = "todos";
 
-function formatPrice(price) {
-  return Number(price).toLocaleString("pt-PT") + " MT";
-}
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, function (character) {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-
-    return entities[character];
-  });
-}
-
-function renderCategories() {
-  if (!Array.isArray(window.CATEGORIES)) return;
-
-  categoryList.innerHTML = `
-    <button class="category-button" data-category="todos">
-      Todos
-    </button>
-    ${window.CATEGORIES.map(category => `
-      <button
-        class="category-button"
-        data-category="${escapeHTML(category.id)}"
-      >
-        ${escapeHTML(category.name)}
-      </button>
-    `).join("")}
-  `;
-
-  categoryList.querySelectorAll("[data-category]").forEach(button => {
-    button.addEventListener("click", () => {
-      activeCategory = button.dataset.category;
-
-      categoryList.querySelectorAll(".category-button").forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
-
-      renderProducts();
-    });
-  });
-
-  const firstButton = categoryList.querySelector('[data-category="todos"]');
-  firstButton?.classList.add("active");
-}
-
-function renderProducts() {
-  if (!Array.isArray(window.PRODUCTS)) return;
-
-  const searchTerm = searchInput.value.toLowerCase().trim();
-
-  const filteredProducts = window.PRODUCTS.filter(product => {
-    const matchesCategory =
-      activeCategory === "todos" ||
-      product.category === activeCategory;
-
-    const matchesSearch =
-      product.name.toLowerCase().includes(searchTerm) ||
-      product.description.toLowerCase().includes(searchTerm);
-
-    return matchesCategory && matchesSearch;
-  });
-
-  const category = window.CATEGORIES.find(
-    item => item.id === activeCategory
-  );
-
-  catalogTitle.textContent =
-    activeCategory === "todos"
-      ? "Todos os produtos"
-      : category?.name || "Produtos";
-
-  emptyMessage.hidden = filteredProducts.length > 0;
-
-  productList.innerHTML = filteredProducts.map(product => {
-    const isAvailable = product.available !== false;
-
-    return `
-      <article class="product-card">
-        <img
-          class="product-image"
-          src="${escapeHTML(product.images?.[0] || "")}"
-          alt="${escapeHTML(product.name)}"
-        >
-
-        <div class="product-info">
-          <span class="product-status ${isAvailable ? "available" : "unavailable"}">
-            ${isAvailable ? "DISPONÍVEL" : "ESGOTADO"}
-          </span>
-
-          <h3>${escapeHTML(product.name)}</h3>
-          <p class="product-price">${formatPrice(product.price)}</p>
-
-          <a
-            class="product-button"
-            href="./?produto=${encodeURIComponent(product.id)}"
-          >
-            VER PRODUTO
-          </a>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-searchInput.addEventListener("input", renderProducts);
-
-function createProductOptions(containerId, fieldId, labelText, options) {
-  const container = document.getElementById(containerId);
-
-  if (!Array.isArray(options) || options.length === 0) {
-    container.innerHTML = "";
-    return;
-  }
-
-  container.innerHTML = `
-    <div class="product-option">
-      <label for="${fieldId}">${labelText}</label>
-
-      <select id="${fieldId}" required>
-        <option value="">Seleccionar ${labelText.toLowerCase()}</option>
-
-        ${options.map(option => `
-          <option value="${escapeHTML(option)}">
-            ${escapeHTML(option)}
-          </option>
-        `).join("")}
-      </select>
-    </div>
-  `;
-}
-
-function renderProductDetail(product) {
-  selectedProduct = product;
-
-  welcome.hidden = true;
-  categoriesSection.hidden = true;
-  catalogSection.hidden = true;
-  benefitsSection.hidden = true;
-
-  productDetail.hidden = false;
-
-  detailName.textContent = product.name;
-  detailPrice.textContent = formatPrice(product.price);
-  detailDescription.textContent = product.description;
-
-  detailGallery.innerHTML = (product.images || []).map(image => `
-    <img
-      src="${escapeHTML(image)}"
-      alt="${escapeHTML(product.name)}"
-    >
-  `).join("");
-
-  createProductOptions(
-    "detailColors",
-    "selectedColor",
-    "Cor",
-    product.colors
-  );
-
-  createProductOptions(
-    "detailSizes",
-    "selectedSize",
-    "Tamanho",
-    product.sizes
-  );
-
-  detailQuantity.value = 1;
-
-  const isAvailable = product.available !== false;
-
-  detailOrderButton.disabled = !isAvailable;
-  detailOrderButton.textContent = isAvailable
-    ? detailOrderButtonDefaultText
-    : "PRODUTO ESGOTADO";
-
-  detailOrderButton.onclick = isAvailable ? openOrderModal : null;
-}
-
-function openOrderModal() {
-  if (!selectedProduct) return;
-
-  if (selectedProduct.available === false) {
-    alert("Este produto está esgotado neste momento.");
-    return;
-  }
-
-  const colorSelect = document.getElementById("selectedColor");
-  const sizeSelect = document.getElementById("selectedSize");
-
-  selectedColor = colorSelect ? colorSelect.value : "";
-  selectedSize = sizeSelect ? sizeSelect.value : "";
-  selectedQuantity = Number(detailQuantity.value);
-
-  if (colorSelect && !selectedColor) {
-    alert("Por favor, seleccione a cor.");
-    colorSelect.focus();
-    return;
-  }
-
-  if (sizeSelect && !selectedSize) {
-    alert("Por favor, seleccione o tamanho.");
-    sizeSelect.focus();
-    return;
-  }
-
-  if (!Number.isInteger(selectedQuantity) || selectedQuantity < 1) {
-    alert("Introduza uma quantidade válida.");
-    detailQuantity.focus();
-    return;
-  }
-
-  const total = selectedProduct.price * selectedQuantity;
-
-  selectedProductElement.innerHTML = `
-    <strong>${escapeHTML(selectedProduct.name)}</strong>
-    <p>Cor: ${escapeHTML(selectedColor || "Não aplicável")}</p>
-    <p>Tamanho: ${escapeHTML(selectedSize || "Não aplicável")}</p>
-    <p>Quantidade: ${selectedQuantity}</p>
-    <p>Preço unitário: ${formatPrice(selectedProduct.price)}</p>
-    <strong>Total: ${formatPrice(total)}</strong>
-  `;
-
-  orderForm.reset();
-
-  orderSection.hidden = false;
-  orderSection.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
-
-  setMinimumDeliveryDate();
-
-  document.getElementById("name").focus();
-}
-
-function closeOrderWindow() {
-  orderSection.hidden = true;
-  orderSection.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
-}
-
-closeOrderModal.addEventListener("click", closeOrderWindow);
-orderBackdrop.addEventListener("click", closeOrderWindow);
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !orderSection.hidden) {
-    closeOrderWindow();
-  }
-});
-
-function setMinimumDeliveryDate() {
-  const dateInput = document.getElementById("deliveryDate");
-  const today = new Date();
-
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-
-  dateInput.min = `${year}-${month}-${day}`;
-}
-
-
-const deliveryCity = document.getElementById("deliveryCity");
-const deliveryNeighborhood = document.getElementById("deliveryNeighborhood");
+/* =========================================
+   BAIRROS — CIDADE DE MAPUTO E MATOLA
+========================================= */
 
 const neighborhoods = {
   "Cidade de Maputo": {
-    "KaMpfumu": [
+    "Distrito Municipal KaMpfumu": [
       "Alto Maé A",
       "Alto Maé B",
       "Central A",
@@ -320,7 +64,7 @@ const neighborhoods = {
       "Sommerschield"
     ],
 
-    "Nlhamankulu": [
+    "Distrito Municipal Nlhamankulu": [
       "Aeroporto A",
       "Aeroporto B",
       "Chamanculo A",
@@ -334,7 +78,7 @@ const neighborhoods = {
       "Xipamanine"
     ],
 
-    "KaMaxakeni": [
+    "Distrito Municipal KaMaxakeni": [
       "Mafalala",
       "Maxaquene A",
       "Maxaquene B",
@@ -345,7 +89,7 @@ const neighborhoods = {
       "Urbanização"
     ],
 
-    "KaMavota": [
+    "Distrito Municipal KaMavota": [
       "3 de Fevereiro",
       "Albazine",
       "Costa do Sol",
@@ -359,7 +103,7 @@ const neighborhoods = {
       "Mavalane B"
     ],
 
-    "KaMubukwana": [
+    "Distrito Municipal KaMubukwana": [
       "25 de Junho A",
       "25 de Junho B",
       "Bagamoyo",
@@ -376,7 +120,7 @@ const neighborhoods = {
       "Zimpeto"
     ],
 
-    "KaTembe": [
+    "Distrito Municipal KaTembe": [
       "Inguide",
       "Incassane",
       "Guachene",
@@ -384,7 +128,7 @@ const neighborhoods = {
       "Chamissava"
     ],
 
-    "KaNyaka": [
+    "Distrito Municipal KaNyaka": [
       "Ribzwene",
       "Inguane",
       "Nhaquene"
@@ -444,6 +188,261 @@ const neighborhoods = {
   }
 };
 
+
+/* =========================================
+   FORMATAÇÃO E SEGURANÇA
+========================================= */
+
+function formatPrice(price) {
+  return Number(price).toLocaleString("pt-PT") + " MT";
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function (character) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return entities[character];
+  });
+}
+
+
+/* =========================================
+   CATEGORIAS
+========================================= */
+
+function renderCategories() {
+  if (!Array.isArray(window.CATEGORIES)) return;
+
+  categoryList.innerHTML = `
+    <button class="category-button" data-category="todos">
+      Todos
+    </button>
+
+    ${window.CATEGORIES.map(category => `
+      <button
+        class="category-button"
+        data-category="${escapeHTML(category.id)}"
+      >
+        ${escapeHTML(category.name)}
+      </button>
+    `).join("")}
+  `;
+
+  categoryList.querySelectorAll("[data-category]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+
+      categoryList.querySelectorAll(".category-button").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      renderProducts();
+    });
+  });
+
+  const firstButton = categoryList.querySelector('[data-category="todos"]');
+  firstButton?.classList.add("active");
+}
+
+
+/* =========================================
+   PRODUTOS E PESQUISA
+========================================= */
+
+function renderProducts() {
+  if (!Array.isArray(window.PRODUCTS)) return;
+
+  const searchTerm = searchInput.value.toLowerCase().trim();
+
+  const filteredProducts = window.PRODUCTS.filter(product => {
+    const matchesCategory =
+      activeCategory === "todos" ||
+      product.category === activeCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchTerm) ||
+      product.description.toLowerCase().includes(searchTerm);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const category = window.CATEGORIES.find(
+    item => item.id === activeCategory
+  );
+
+  catalogTitle.textContent =
+    activeCategory === "todos"
+      ? "Todos os produtos"
+      : category?.name || "Produtos";
+
+  emptyMessage.hidden = filteredProducts.length > 0;
+
+  productList.innerHTML = filteredProducts.map(product => {
+    const isAvailable = product.available !== false;
+
+    return `
+      <article class="product-card">
+
+        <img
+          class="product-image"
+          src="${escapeHTML(product.images?.[0] || "")}"
+          alt="${escapeHTML(product.name)}"
+        >
+
+        <div class="product-info">
+
+          <span class="product-status ${isAvailable ? "available" : "unavailable"}">
+            ${isAvailable ? "DISPONÍVEL" : "ESGOTADO"}
+          </span>
+
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <p class="product-price">
+            ${formatPrice(product.price)}
+          </p>
+
+          <a
+            class="product-button"
+            href="./?produto=${encodeURIComponent(product.id)}"
+          >
+            VER PRODUTO
+          </a>
+
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+searchInput.addEventListener("input", renderProducts);
+
+
+/* =========================================
+   OPÇÕES DOS PRODUTOS
+========================================= */
+
+function createProductOptions(containerId, fieldId, labelText, options) {
+  const container = document.getElementById(containerId);
+
+  if (!Array.isArray(options) || options.length === 0) {
+    container.innerHTML = "";
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="product-option">
+
+      <label for="${fieldId}">
+        ${labelText}
+      </label>
+
+      <select id="${fieldId}" required>
+
+        <option value="">
+          Seleccionar ${labelText.toLowerCase()}
+        </option>
+
+        ${options.map(option => `
+          <option value="${escapeHTML(option)}">
+            ${escapeHTML(option)}
+          </option>
+        `).join("")}
+
+      </select>
+
+    </div>
+  `;
+}
+
+
+/* =========================================
+   DETALHES DO PRODUTO
+========================================= */
+
+function renderProductDetail(product) {
+  selectedProduct = product;
+
+  welcome.hidden = true;
+  categoriesSection.hidden = true;
+  catalogSection.hidden = true;
+  benefitsSection.hidden = true;
+
+  productDetail.hidden = false;
+
+  detailName.textContent = product.name;
+  detailPrice.textContent = formatPrice(product.price);
+  detailDescription.textContent = product.description;
+
+  detailGallery.innerHTML = (product.images || []).map(image => `
+    <img
+      src="${escapeHTML(image)}"
+      alt="${escapeHTML(product.name)}"
+    >
+  `).join("");
+
+  createProductOptions(
+    "detailColors",
+    "selectedColor",
+    "Cor",
+    product.colors
+  );
+
+  createProductOptions(
+    "detailSizes",
+    "selectedSize",
+    "Tamanho",
+    product.sizes
+  );
+
+  detailQuantity.value = 1;
+
+  const isAvailable = product.available !== false;
+
+  detailOrderButton.disabled = !isAvailable;
+
+  detailOrderButton.textContent = isAvailable
+    ? detailOrderButtonDefaultText
+    : "PRODUTO ESGOTADO";
+
+  detailOrderButton.onclick = isAvailable
+    ? openOrderModal
+    : null;
+}
+
+
+/* =========================================
+   DATA MÍNIMA DE ENTREGA
+========================================= */
+
+function setMinimumDeliveryDate() {
+  const dateInput = document.getElementById("deliveryDate");
+  const today = new Date();
+
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  dateInput.min = `${year}-${month}-${day}`;
+}
+
+
+/* =========================================
+   SELECÇÃO DE CIDADE E BAIRRO
+========================================= */
+
+function resetNeighborhoodSelect() {
+  deliveryNeighborhood.innerHTML =
+    '<option value="">Primeiro seleccione a cidade</option>';
+
+  deliveryNeighborhood.disabled = true;
+}
+
 deliveryCity.addEventListener("change", function () {
   const city = this.value;
   const districts = neighborhoods[city];
@@ -452,18 +451,21 @@ deliveryCity.addEventListener("change", function () {
     '<option value="">Seleccione o bairro</option>';
 
   if (!districts) {
-    deliveryNeighborhood.disabled = true;
+    resetNeighborhoodSelect();
     return;
   }
 
   Object.entries(districts).forEach(([district, areas]) => {
     const group = document.createElement("optgroup");
+
     group.label = district;
 
     areas.forEach(neighborhood => {
       const option = document.createElement("option");
+
       option.value = neighborhood;
       option.textContent = neighborhood;
+
       group.appendChild(option);
     });
 
@@ -473,24 +475,106 @@ deliveryCity.addEventListener("change", function () {
   deliveryNeighborhood.disabled = false;
 });
 
+// Estado inicial do campo de bairro
+resetNeighborhoodSelect();
 
-deliveryCity.addEventListener("change", function () {
-  const city = this.value;
-  const areas = neighborhoods[city] || [];
 
-  deliveryNeighborhood.innerHTML =
-    '<option value="">Seleccione o bairro</option>';
+/* =========================================
+   ABRIR FORMULÁRIO DE ENCOMENDA
+========================================= */
 
-  areas.forEach(neighborhood => {
-    const option = document.createElement("option");
-    option.value = neighborhood;
-    option.textContent = neighborhood;
+function openOrderModal() {
+  if (!selectedProduct) return;
 
-    deliveryNeighborhood.appendChild(option);
-  });
+  if (selectedProduct.available === false) {
+    alert("Este produto está esgotado neste momento.");
+    return;
+  }
 
-  deliveryNeighborhood.disabled = areas.length === 0;
+  const colorSelect = document.getElementById("selectedColor");
+  const sizeSelect = document.getElementById("selectedSize");
+
+  selectedColor = colorSelect ? colorSelect.value : "";
+  selectedSize = sizeSelect ? sizeSelect.value : "";
+
+  selectedQuantity = Number(detailQuantity.value);
+
+  if (colorSelect && !selectedColor) {
+    alert("Por favor, seleccione a cor.");
+    colorSelect.focus();
+    return;
+  }
+
+  if (sizeSelect && !selectedSize) {
+    alert("Por favor, seleccione o tamanho.");
+    sizeSelect.focus();
+    return;
+  }
+
+  if (!Number.isInteger(selectedQuantity) || selectedQuantity < 1) {
+    alert("Introduza uma quantidade válida.");
+    detailQuantity.focus();
+    return;
+  }
+
+  const total = selectedProduct.price * selectedQuantity;
+
+  selectedProductElement.innerHTML = `
+    <strong>${escapeHTML(selectedProduct.name)}</strong>
+
+    <p>Cor: ${escapeHTML(selectedColor || "Não aplicável")}</p>
+
+    <p>Tamanho: ${escapeHTML(selectedSize || "Não aplicável")}</p>
+
+    <p>Quantidade: ${selectedQuantity}</p>
+
+    <p>Preço unitário: ${formatPrice(selectedProduct.price)}</p>
+
+    <strong>Total: ${formatPrice(total)}</strong>
+  `;
+
+  orderForm.reset();
+
+  // Reiniciar a selecção de cidade e bairro
+  resetNeighborhoodSelect();
+
+  orderSection.hidden = false;
+  orderSection.setAttribute("aria-hidden", "false");
+
+  document.body.classList.add("modal-open");
+
+  setMinimumDeliveryDate();
+
+  document.getElementById("name").focus();
+}
+
+
+/* =========================================
+   FECHAR FORMULÁRIO DE ENCOMENDA
+========================================= */
+
+function closeOrderWindow() {
+  orderSection.hidden = true;
+
+  orderSection.setAttribute("aria-hidden", "true");
+
+  document.body.classList.remove("modal-open");
+}
+
+closeOrderModal.addEventListener("click", closeOrderWindow);
+
+orderBackdrop.addEventListener("click", closeOrderWindow);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !orderSection.hidden) {
+    closeOrderWindow();
+  }
 });
+
+
+/* =========================================
+   ENVIAR ENCOMENDA PARA WHATSAPP
+========================================= */
 
 orderForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -499,17 +583,37 @@ orderForm.addEventListener("submit", function (event) {
 
   if (selectedProduct.available === false) {
     alert("Este produto está esgotado. Não é possível efectuar a encomenda.");
+
     closeOrderWindow();
+
     return;
   }
 
-  const customerName = document.getElementById("name").value.trim();
-  const customerPhone = document.getElementById("phone").value.trim();
-  const deliveryDate = document.getElementById("deliveryDate").value;
-  const location = document.getElementById("location").value.trim();
+  const customerName =
+    document.getElementById("name").value.trim();
 
-  if (!customerName || !customerPhone || !deliveryDate || !location) {
-    alert("Por favor, preencha todos os campos.");
+  const customerPhone =
+    document.getElementById("phone").value.trim();
+
+  const deliveryDate =
+    document.getElementById("deliveryDate").value;
+
+  const city = deliveryCity.value;
+
+  const neighborhood = deliveryNeighborhood.value;
+
+  const location =
+    document.getElementById("location").value.trim();
+
+  if (
+    !customerName ||
+    !customerPhone ||
+    !deliveryDate ||
+    !city ||
+    !neighborhood ||
+    !location
+  ) {
+    alert("Por favor, preencha todos os campos da encomenda.");
     return;
   }
 
@@ -529,8 +633,13 @@ orderForm.addEventListener("submit", function (event) {
 
 *Nome:* ${customerName}
 *Telefone:* ${customerPhone}
+
+*DADOS DE ENTREGA*
+
+*Cidade:* ${city}
+*Bairro:* ${neighborhood}
+*Rua e referência:* ${location}
 *Dia preferido:* ${deliveryDate}
-*Endereço:* ${location}
 
 *Entrega:* Grátis em Maputo e Matola
 *Pagamento:* Na entrega
@@ -544,11 +653,18 @@ Encomenda enviada através da loja online COMPLETUDE.
   window.open(whatsappURL, "_blank");
 });
 
+
+/* =========================================
+   INICIALIZAÇÃO DA LOJA
+========================================= */
+
 function initializeStore() {
   renderCategories();
+
   renderProducts();
 
   const params = new URLSearchParams(window.location.search);
+
   const productId = params.get("produto");
 
   if (productId) {
@@ -564,10 +680,14 @@ function initializeStore() {
 
 initializeStore();
 
-/* CARROSSEL DINÂMICO COMPLETUDE */
+
+/* =========================================
+   CARROSSEL DINÂMICO COMPLETUDE
+========================================= */
 
 const heroSlides = document.querySelectorAll(".hero-slide");
 const heroDots = document.querySelectorAll(".hero-dot");
+
 const heroPrev = document.getElementById("heroPrev");
 const heroNext = document.getElementById("heroNext");
 
@@ -616,5 +736,7 @@ if (heroSlides.length) {
   });
 
   showHeroSlide(0);
+
   startHeroTimer();
-}
+      }
+      
