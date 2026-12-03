@@ -877,7 +877,7 @@ productForm.addEventListener("submit",async event=>{
       throw new Error("Preço promocional inválido.");
     }
 
-    const files=Array.from(document.getElementById("productImages").files || []);
+    const files=newImageFiles;
 
     if(files.length+existingImages.length>10){
       throw new Error("O limite é de 10 fotografias.");
@@ -920,8 +920,9 @@ productForm.addEventListener("submit",async event=>{
     showMessage(editingId?"Produto actualizado com sucesso!":"Produto publicado com sucesso!");
 
     productForm.reset();
-    existingImages=[];
-    editingId=null;
+existingImages=[];
+newImageFiles=[];
+editingId=null;
     formSection.style.display="none";
 
     await loadProducts();
