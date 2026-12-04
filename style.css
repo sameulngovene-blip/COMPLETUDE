@@ -1173,43 +1173,61 @@ body.modal-open {
 
 
 /* =========================================
-   COMPLETUDE — GALERIA EM LARGURA TOTAL
+   COMPLETUDE — GALERIA DEFINITIVA
 ========================================= */
 
 @media (max-width: 768px) {
+
+  .product-detail {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
 
   .detail-layout {
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;
+    max-width: 100% !important;
     gap: 25px;
   }
 
+  /* Remover a grelha antiga de duas colunas */
   .detail-gallery {
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    flex: none !important;
+    grid-template-columns: none !important;
     margin: 0 !important;
+    padding: 0 !important;
   }
 
   .product-gallery {
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
+    margin: 0 0 20px !important;
   }
 
+  /* Fotografia grande e preenchida */
   .gallery-main {
     width: 100% !important;
-    height: 430px;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    background: #f3f2ef;
     border-radius: 8px;
   }
 
   .gallery-main-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
   }
 
   .detail-info {
     width: 100% !important;
+    max-width: 100% !important;
+    padding-top: 5px;
   }
-}
+     }
+     
