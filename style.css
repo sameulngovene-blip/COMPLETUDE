@@ -1171,3 +1171,45 @@ body.modal-open {
   }
    }
 
+
+/* =========================================
+   COMPLETUDE — GALERIA EM LARGURA TOTAL
+========================================= */
+
+@media (max-width: 768px) {
+
+  .detail-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 25px;
+  }
+
+  .detail-gallery {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    margin: 0 !important;
+  }
+
+  .product-gallery {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .gallery-main {
+    width: 100% !important;
+    height: 430px;
+    border-radius: 8px;
+  }
+
+  .gallery-main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .detail-info {
+    width: 100% !important;
+  }
+}
