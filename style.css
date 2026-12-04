@@ -999,3 +999,31 @@ body.modal-open {
   }
    }
 
+/* ETIQUETA DE PROMOÇÃO NO CANTO SUPERIOR DIREITO */
+
+.product-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-promo-label {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+
+  display: inline-block;
+  background: #d92332;
+  color: #ffffff;
+
+  padding: 8px 12px;
+  border-radius: 4px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
