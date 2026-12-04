@@ -1341,8 +1341,8 @@ function renderProducts(products) {
     const name = escapeHTML(product.name);
     const category = escapeHTML(product.category);
     const price = formatPrice(product.price);
-    const promoPrice = product.promo_price
-      ? formatPrice(product.promo_price)
+    const promotional_price = product.promotional_price
+      ? formatPrice(product.promotional_price)
       : "";
 
     const available = product.available !== false;
