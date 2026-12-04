@@ -1,1 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | COMPLETUDE</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=1"></script>
 
+  <style>
+    :root {
+      --primary: #172d25;
+      --primary-light: #254638;
+      --gold: #c49a52;
+      --background: #f5f6f4;
+      --white: #ffffff;
+      --text: #252a27;
+      --muted: #747b76;
+      --border: #e4e8e4;
+      --danger: #c0392b;
+      --success: #25834e;
+      --sidebar-width: 245px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: var(--background); color: var(--text); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* LOGIN */
+    #loginPage {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: var(--primary);
+    }
+    .login-card {
+      width: 100%; max-width: 400px; background: white; padding: 32px 25px;
+      border-radius: 14px; box-shadow: 0 15px 40px #0002;
+    }
+    .brand { text-align: center; margin-bottom: 28px; }
+    .brand h1 { color: var(--primary); font-size: 27px; letter-spacing: 3px; }
+    .brand p { color: var(--muted); font-size: 13px; margin-top: 7px; }
+    .field { margin-bottom: 17px; }
+    .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 7px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px; border: 1px solid var(--border);
+      border-radius: 7px; outline: none; background: white;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .primary-button {
+      background: var(--primary); color: white; border: 0; border-radius: 7px;
+      padding: 13px 18px; font-weight: bold;
+    }
+    .primary-button:hover { background: var(--primary-light); }
+    .primary-button:disabled { opacity: .65; cursor: wait; }
+    .full-button { width: 100%; }
+    .message { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--danger); }
+
+    /* ESTRUTURA DO PAINEL */
+    #adminPage { min-height: 100vh; }
+    .topbar {
+      height: 66px; background: var(--primary); color: white; padding: 0 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 13px; }
+    .topbar h2 { font-size: 18px; letter-spacing: 1px; }
+    .menu-toggle {
+      display: none; border: 1px solid #ffffff55; color: white; background: transparent;
+      border-radius: 6px; width: 38px; height: 36px; font-size: 21px;
+    }
+    .logout-button {
+      border: 1px solid #ffffff66; background: transparent; color: white;
+      padding: 9px 13px; border-radius: 6px;
+    }
+    .admin-layout { display: flex; min-height: calc(100vh - 66px); }
+    .sidebar {
+      width: var(--sidebar-width); flex: 0 0 var(--sidebar-width); background: #fff;
+      border-right: 1px solid var(--border); padding: 22px 14px;
+    }
+    .sidebar-label {
+      color: #9aa19c; font-size: 10px; font-weight: bold; letter-spacing: 1.4px;
+      padding: 5px 12px 13px;
+    }
+    .nav-list { display: grid; gap: 6px; }
+    .nav-button {
+      width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+      border: 0; background: transparent; color: #58625c; padding: 12px;
+      border-radius: 7px; font-size: 14px;
+    }
+    .nav-button:hover { background: #f2f5f2; }
+    .nav-button.active { background: #eaf0ec; color: var(--primary); font-weight: bold; }
+    .nav-icon { width: 20px; text-align: center; font-size: 17px; }
+    .main-content { flex: 1; min-width: 0; padding: 28px; max-width: 1500px; }
+    .content-heading {
+      display: flex; justify-content: space-between; align-items: center; gap: 15px;
+      flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .content-heading h1 { font-size: 24px; }
+    .content-heading p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .admin-view { display: none; }
+    .admin-view.active-view { display: block; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .stat-card {
+      background: white; border: 1px solid var(--border); border-radius: 10px;
+      padding: 19px; min-width: 0;
+    }
+    .stat-card span { color: var(--muted); font-size: 13px; }
+    .stat-card strong { display: block; margin-top: 9px; font-size: 28px; color: var(--primary); }
+    .panel {
+      background: white; border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px; margin-bottom: 22px; min-width: 0;
+    }
+    .panel h2 { font-size: 18px; margin-bottom: 17px; }
+    .dashboard-note {
+      padding: 18px; border-radius: 9px; background: #edf2ee; color: var(--primary);
+      line-height: 1.6; font-size: 14px; margin-bottom: 22px;
+    }
+    .recent-list { display: grid; gap: 10px; }
+    .recent-product {
+      display: flex; align-items: center; gap: 12px; border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px; min-width: 0;
+    }
+    .recent-product img {
+      width: 52px; height: 52px; object-fit: contain; background: #f4f4f1;
+      border-radius: 6px; flex-shrink: 0;
+    }
+    .recent-product div { flex: 1; min-width: 0; }
+    .recent-product strong, .recent-product div span { display: block; }
+    .recent-product strong { font-size: 13px; overflow-wrap: anywhere; }
+    .recent-product div span { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .status {
+      display: inline-block; font-size: 11px; padding: 5px 8px;
+      border-radius: 20px; white-space: nowrap;
+    }
+    .status.available { background: #e4f5e9; color: var(--success); }
+    .status.unavailable { background: #fce8e6; color: var(--danger); }
+
+    /* PRODUTOS */
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 17px; }
+    .toolbar input {
+      flex: 1; min-width: 180px; padding: 11px; border: 1px solid var(--border); border-radius: 7px;
+    }
+    .product-list { display: grid; gap: 12px; }
+    .product-row {
+      display: flex; align-items: center; gap: 13px; border: 1px solid var(--border);
+      padding: 12px; border-radius: 9px; min-width: 0;
+    }
+    .product-row img {
+      width: 72px; height: 72px; object-fit: contain; background: #f4f4f1;
+      border-radius: 7px; flex-shrink: 0;
+    }
+    .product-details { flex: 1; min-width: 0; }
+    .product-details h3 { font-size: 15px; margin-bottom: 5px; overflow-wrap: anywhere; }
+    .product-details p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .product-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .small-button {
+      border: 1px solid var(--border); background: white; padding: 7px 10px;
+      border-radius: 5px; font-size: 12px;
+    }
+    .edit-button { color: var(--primary); }
+    .delete-button { color: var(--danger); }
+    #formSection { display: none; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; }
+    .full-field { grid-column: 1 / -1; }
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+    .secondary-button {
+      background: #edf0ed; color: var(--text); border: 0; border-radius: 7px; padding: 13px 18px;
+    }
+    .help-text { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.5; }
+    .availability-check { display: flex; align-items: center; gap: 9px; font-size: 14px; margin: 10px 0; }
+    .availability-check input { width: 17px; height: 17px; }
+    .image-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .image-item {
+      position: relative; border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; background: #f5f5f2;
+    }
+    .image-item img { width: 100%; height: 105px; object-fit: contain; display: block; }
+    .image-label {
+      display: block; padding: 6px; font-size: 10px; text-align: center;
+      overflow-wrap: anywhere; color: var(--muted);
+    }
+    .remove-image {
+      position: absolute; top: 5px; right: 5px; width: 25px; height: 25px;
+      border: 0; border-radius: 50%; background: var(--danger); color: white;
+      font-size: 16px; line-height: 25px;
+    }
+    .empty-state { color: var(--muted); text-align: center; padding: 25px 10px; font-size: 14px; }
+    .coming-soon {
+      background: white; border: 1px solid var(--border); border-radius: 10px;
+      padding: 35px 22px; text-align: center; color: var(--muted);
+    }
+    .coming-soon strong { display: block; color: var(--primary); font-size: 18px; margin-bottom: 9px; }
+    .sidebar-overlay { display: none; }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-content { padding: 22px 18px; }
+    }
+    @media (max-width: 700px) {
+      .topbar { height: 60px; padding: 0 14px; }
+      .topbar h2 { font-size: 16px; }
+      .menu-toggle { display: inline-block; }
+      .admin-layout { min-height: calc(100vh - 60px); }
+      .sidebar {
+        position: fixed; z-index: 50; top: 60px; bottom: 0; left: 0;
+        transform: translateX(-105%); transition: transform .22s ease;
+        box-shadow: 10px 0 25px #00000012;
+      }
+      .sidebar.sidebar-open { transform: translateX(0); }
+      .sidebar-overlay.overlay-visible {
+        display: block; position: fixed; inset: 60px 0 0; z-index: 40;
+        background: #0006;
+      }
+      .main-content { padding: 20px 12px 40px; }
+      .content-heading h1 { font-size: 21px; }
+      .panel { padding: 15px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full-field { grid-column: auto; }
+      .product-row { align-items: flex-start; }
+      .product-row img { width: 62px; height: 62px; }
+      .image-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .stat-card { padding: 13px; }
+      .stat-card span { font-size: 11px; }
+      .stat-card strong { font-size: 23px; }
+      .recent-product .status { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="loginPage">
+    <div class="login-card">
+      <div class="brand">
+        <h1>COMPLETUDE</h1>
+        <p>Painel de administração</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">E-mail</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="O teu e-mail"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Palavra-passe</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="A tua palavra-passe"
+            required
+          >
+        </div>
+
+        <button type="submit" class="primary-button full-button" id="loginButton">
+          ENTRAR NO PAINEL
+        </button>
+
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+
+  <!-- PAINEL ADMINISTRATIVO -->
+  <section id="adminPage" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+        <h2>COMPLETUDE ADMIN</h2>
+      </div>
+      <button type="button" class="logout-button" id="logoutButton">Sair</button>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="sidebar" id="adminSidebar">
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <nav class="nav-list">
+          <button type="button" class="nav-button active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+          <button type="button" class="nav-button" data-view="products"><span class="nav-icon">▣</span>Produtos</button>
+          <button type="button" class="nav-button" data-view="orders"><span class="nav-icon">▤</span>Encomendas</button>
+          <button type="button" class="nav-button" data-view="customers"><span class="nav-icon">♙</span>Clientes</button>
+          <button type="button" class="nav-button" data-view="statistics"><span class="nav-icon">▥</span>Estatísticas</button>
+          <button type="button" class="nav-button" data-view="settings"><span class="nav-icon">⚙</span>Definições</button>
+        </nav>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main-content">
+        <div class="content-heading">
+          <div>
+            <h1 id="contentTitle">Dashboard</h1>
+            <p id="contentSubtitle">Visão geral da tua loja.</p>
+          </div>
+          <button type="button" class="primary-button" id="newProductButton">+ Novo produto</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section class="admin-view active-view" id="view-dashboard">
+          <div class="dashboard-note">
+            Bem-vindo ao painel administrativo da COMPLETUDE. Aqui podes acompanhar
+            os produtos da loja e aceder rapidamente à sua gestão.
+          </div>
+          <div class="stats">
+            <div class="stat-card"><span>Total de produtos</span><strong id="totalProducts">0</strong></div>
+            <div class="stat-card"><span>Produtos disponíveis</span><strong id="availableProducts">0</strong></div>
+            <div class="stat-card"><span>Produtos indisponíveis</span><strong id="unavailableProducts">0</strong></div>
+            <div class="stat-card"><span>Categorias utilizadas</span><strong id="categoryCount">0</strong></div>
+          </div>
+          <section class="panel">
+            <h2>Produtos adicionados recentemente</h2>
+            <div id="recentProducts" class="recent-list">
+              <div class="empty-state">A carregar produtos...</div>
+            </div>
+            <div style="margin-top:16px">
+              <button type="button" class="secondary-button" id="goToProductsButton">Ver todos os produtos</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- GESTÃO DE PRODUTOS -->
+        <section class="admin-view" id="view-products">
+      <!-- FORMULÁRIO DE PRODUTO -->
+      <section class="panel" id="formSection">
+        <h2 id="formTitle">Adicionar produto</h2>
+
+        <form id="productForm">
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="productName">Nome do produto *</label>
+              <input type="text" id="productName" required>
+            </div>
+
+            <div class="field">
+              <label for="productCategory">Categoria *</label>
+              <select id="productCategory" required>
+                <option value="calcados">Calçados</option>
+                <option value="eletronicos">Eletrónicos</option>
+                <option value="acessorios">Acessórios</option>
+              </select>
+            </div>
+
+            <div class="field full-field">
+              <label for="productDescription">Descrição</label>
+              <textarea
+                id="productDescription"
+                placeholder="Escreve uma descrição do produto..."
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="productPrice">Preço normal (Mts) *</label>
+              <input
+                type="number"
+                id="productPrice"
+                min="0"
+                step="0.01"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="productPromoPrice">Preço promocional (Mts)</label>
+              <input
+                type="number"
+                id="productPromoPrice"
+                min="0"
+                step="0.01"
+                placeholder="Opcional"
+              >
+            </div>
+
+            <div class="field">
+              <label for="productColors">Cores</label>
+              <input
+                type="text"
+                id="productColors"
+                placeholder="Preto, Branco, Azul"
+              >
+              <small class="help-text">Separa as cores por vírgulas.</small>
+            </div>
+
+            <div class="field">
+              <label for="productSizes">Tamanhos</label>
+              <input
+                type="text"
+                id="productSizes"
+                placeholder="36, 37, 38, 39"
+              >
+              <small class="help-text">Separa os tamanhos por vírgulas.</small>
+            </div>
+
+            <div class="field full-field">
+              <label for="productImages">Fotografias do produto</label>
+              <input
+                type="file"
+                id="productImages"
+                accept="image/*"
+                multiple
+              >
+
+              <small class="help-text">
+                Podes selecionar várias fotografias. Máximo de 10 imagens
+                por produto. As imagens antigas serão mantidas ao editar,
+                excepto as que removeres.
+              </small>
+
+              <div id="preview" class="image-preview"></div>
+            </div>
+
+          </div>
+
+          <label class="availability-check">
+            <input type="checkbox" id="productAvailable" checked>
+            Produto disponível para venda
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-button" id="saveButton">
+              PUBLICAR PRODUTO
+            </button>
+
+            <button type="button" class="secondary-button" id="cancelButton">
+              Cancelar
+            </button>
+          </div>
+
+          <p id="formMessage" class="message"></p>
+
+        </form>
+      </section>
+
+      <!-- LISTA DE PRODUTOS -->
+      <section class="panel">
+        <h2>Produtos da loja</h2>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="searchProducts"
+            placeholder="Pesquisar produto..."
+          >
+        </div>
+
+        <div id="productList" class="product-list">
+          <div class="empty-state">A carregar produtos...</div>
+        </div>
+
+        <p id="listMessage" class="message"></p>
+      </section>
+        </section>
+
+        <!-- SECÇÕES PARA PRÓXIMAS FASES -->
+        <section class="admin-view" id="view-orders">
+          <div class="coming-soon"><strong>Gestão de encomendas</strong>Esta secção será desenvolvida numa próxima fase.</div>
+        </section>
+        <section class="admin-view" id="view-customers">
+          <div class="coming-soon"><strong>Gestão de clientes</strong>Esta secção será desenvolvida numa próxima fase.</div>
+        </section>
+        <section class="admin-view" id="view-statistics">
+          <div class="coming-soon"><strong>Estatísticas da loja</strong>Esta secção será desenvolvida numa próxima fase.</div>
+        </section>
+        <section class="admin-view" id="view-settings">
+          <div class="coming-soon"><strong>Definições</strong>Esta secção será desenvolvida numa próxima fase.</div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <script>
+    /* CONFIGURAÇÃO */
+
+    const ADMIN_ID = "fa269859-c619-4e98-9106-490594d63aa7";
+    const BUCKET_NAME = "product-images";
+
+    const client = window.supabaseClient;
+    console.log("PAINEL ADMIN: JavaScript carregado");
+console.log("SUPABASE:", window.supabaseClient);
+
+    const loginPage = document.getElementById("loginPage");
+    const adminPage = document.getElementById("adminPage");
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const loginMessage = document.getElementById("l
