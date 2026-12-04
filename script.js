@@ -429,6 +429,7 @@ function createProductOptions(containerId, fieldId, labelText, options) {
    DETALHES DO PRODUTO
 ========================================= */
 
+
 function renderProductDetail(product) {
   selectedProduct = product;
 
@@ -443,12 +444,190 @@ function renderProductDetail(product) {
   detailPrice.innerHTML = getPromotionHTML(product);
   detailDescription.textContent = product.description;
 
-  detailGallery.innerHTML = (product.images || []).map(image => `
-    <img
-      src="${escapeHTML(image)}"
-      alt="${escapeHTML(product.name)}"
-    >
-  `).join("");
+  const images = Array.isArray(product.images)
+    ? product.images.filter(image => image)
+    : [];
+
+  let currentImage = 0;
+
+  detailGallery.innerHTML = `
+    <div class="product-gallery">
+
+      <div class="gallery-main">
+
+        <img
+          class="gallery-main-image"
+          src="${escapeHTML(images[0] || "")}"
+          alt="${escapeHTML(product.name)}"
+        >
+
+        ${images.length > 1 ? `
+          <button type="button" class="gallery-arrow gallery-prev">
+            &#10094;
+          </button>
+
+          <button type="button" class="gallery-arrow gallery-next">
+            &#10095;
+          </button>
+        ` : ""}
+
+        <span class="gallery-counter">
+          ${images.length ? "1 / " + images.length : "Sem fotografia"}
+        </span>
+
+        <span class="gallery-zoom-hint">
+          TOQUE PARA AMPLIAR
+        </span>
+
+      </div>
+
+    </div>
+  `;
+
+  const mainImage = detailGallery.querySelector(".gallery-main-image");
+  const counter = detailGallery.querySelector(".gallery-counter");
+  const prevButton = detailGallery.querySelector(".gallery-prev");
+  const nextButton = detailGallery.querySelector(".gallery-next");
+
+  function updateGallery() {
+    if (!images.length) return;
+
+    mainImage.src = images[currentImage];
+    counter.textContent = `${currentImage + 1} / ${images.length}`;
+  }
+
+  function previousImage() {
+    if (images.length <= 1) return;
+
+    currentImage = (currentImage - 1 + images.length) % images.length;
+    updateGallery();
+  }
+
+  function nextImage() {
+    if (images.length <= 1) return;
+
+    currentImage = (currentImage + 1) % images.length;
+    updateGallery();
+  }
+
+  if (prevButton) {
+    prevButton.addEventListener("click", previousImage);
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener("click", nextImage);
+  }
+
+  function enableSwipe(element, onLeft, onRight) {
+    let startX = 0;
+
+    element.addEventListener("touchstart", function(event) {
+      startX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    element.addEventListener("touchend", function(event) {
+      const endX = event.changedTouches[0].screenX;
+      const distance = endX - startX;
+
+      if (Math.abs(distance) < 45) return;
+
+      if (distance < 0) {
+        onLeft();
+      } else {
+        onRight();
+      }
+    }, { passive: true });
+  }
+
+  enableSwipe(detailGallery, nextImage, previousImage);
+
+  function openFullscreen() {
+    if (!images.length) return;
+
+    const fullscreen = document.createElement("div");
+    fullscreen.className = "gallery-fullscreen";
+
+    fullscreen.innerHTML = `
+      <button type="button" class="fullscreen-close">
+        &times;
+      </button>
+
+      <button type="button" class="fullscreen-prev">
+        &#10094;
+      </button>
+
+      <img class="fullscreen-image" src="${escapeHTML(images[currentImage])}" alt="${escapeHTML(product.name)}">
+
+      <button type="button" class="fullscreen-next">
+        &#10095;
+      </button>
+
+      <span class="fullscreen-counter">
+        ${currentImage + 1} / ${images.length}
+      </span>
+    `;
+
+    document.body.appendChild(fullscreen);
+
+    const fullImage = fullscreen.querySelector(".fullscreen-image");
+    const fullCounter = fullscreen.querySelector(".fullscreen-counter");
+
+    function updateFullscreen() {
+      fullImage.src = images[currentImage];
+      fullCounter.textContent = `${currentImage + 1} / ${images.length}`;
+      updateGallery();
+    }
+
+    function closeFullscreen() {
+      document.removeEventListener("keydown", keyboardNavigation);
+      fullscreen.remove();
+    }
+
+    function keyboardNavigation(event) {
+      if (event.key === "Escape") closeFullscreen();
+      if (event.key === "ArrowRight") {
+        nextImage();
+        updateFullscreen();
+      }
+      if (event.key === "ArrowLeft") {
+        previousImage();
+        updateFullscreen();
+      }
+    }
+
+    fullscreen.querySelector(".fullscreen-close")
+      .addEventListener("click", closeFullscreen);
+
+    fullscreen.querySelector(".fullscreen-prev")
+      .addEventListener("click", function() {
+        previousImage();
+        updateFullscreen();
+      });
+
+    fullscreen.querySelector(".fullscreen-next")
+      .addEventListener("click", function() {
+        nextImage();
+        updateFullscreen();
+      });
+
+    fullscreen.addEventListener("click", function(event) {
+      if (event.target === fullscreen) closeFullscreen();
+    });
+
+    enableSwipe(fullscreen, function() {
+      nextImage();
+      updateFullscreen();
+    }, function() {
+      previousImage();
+      updateFullscreen();
+    });
+
+    document.addEventListener("keydown", keyboardNavigation);
+  }
+
+  if (mainImage) {
+    mainImage.addEventListener("click", openFullscreen);
+  }
 
   createProductOptions(
     "detailColors",
@@ -477,7 +656,8 @@ function renderProductDetail(product) {
   detailOrderButton.onclick = isAvailable
     ? openOrderModal
     : null;
-}
+     }
+     
 
 
 /* =========================================
