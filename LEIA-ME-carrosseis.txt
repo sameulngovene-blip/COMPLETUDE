@@ -1,0 +1,20 @@
+COMPLETUDE — instalação dos carrosséis
+
+Ficheiros:
+- category-carousel.css
+- category-carousel.js
+
+IMPORTANTE:
+Estes são ficheiros complementares. Não substituem style.css nem script.js.
+A instalação requer adicionar duas referências no index.html.
+
+1) Dentro de <head>, depois da referência actual ao style.css, adicionar:
+<link rel="stylesheet" href="category-carousel.css?v=1">
+
+2) No fim do index.html, depois da referência actual ao script.js, adicionar:
+<script src="category-carousel.js?v=1"></script>
+
+A ordem é importante: o CSS complementar vem depois do style.css e o JavaScript
+complementar vem depois do script.js.
+
+Não alterar admin.html nem qualquer tabela/política do Supabase.

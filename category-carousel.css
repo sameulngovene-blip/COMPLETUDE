@@ -1,0 +1,144 @@
+/* COMPLETUDE — CARROSSÉIS DE PRODUTOS
+   Este ficheiro é complementar ao style.css actual.
+   Não substitui nem apaga os estilos existentes.
+*/
+
+.category-carousel-section {
+  margin: 0 0 42px;
+  min-width: 0;
+}
+
+.category-carousel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+.category-carousel-heading h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 400;
+  color: var(--black, #171717);
+}
+
+.category-carousel-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+
+.category-see-all {
+  border: 0;
+  background: transparent;
+  color: var(--black, #171717);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 4px;
+}
+
+.category-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border, #e8e8e5);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--black, #171717);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.category-arrow:hover {
+  background: var(--black, #171717);
+  color: #fff;
+}
+
+.category-carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 3px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #c9c5bc transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-carousel-track .product-card {
+  flex: 0 0 calc((100% - 48px) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.category-carousel-track .product-image {
+  width: 100%;
+}
+
+.category-carousel-track .product-info {
+  min-width: 0;
+}
+
+.category-carousel-empty {
+  color: var(--gray, #777);
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+@media (max-width: 900px) {
+  .category-carousel-track .product-card {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 600px) {
+  .category-carousel-section {
+    margin-bottom: 32px;
+  }
+
+  .category-carousel-heading {
+    margin-bottom: 12px;
+  }
+
+  .category-carousel-heading h3 {
+    font-size: 21px;
+  }
+
+  .category-carousel-track {
+    gap: 11px;
+    margin-right: -4vw;
+    padding-right: 4vw;
+    scrollbar-width: none;
+  }
+
+  .category-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-carousel-track .product-card {
+    flex: 0 0 44%;
+  }
+
+  .category-arrow {
+    display: none;
+  }
+
+  .category-see-all {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .category-carousel-track .product-card {
+    flex-basis: 55%;
+  }
+}
