@@ -11,13 +11,14 @@
 
   <title>COMPLETUDE. | Loja Online</title>
 
- <link rel="stylesheet" href="category-carousel.css?v=1">
+  <!-- CSS ORIGINAL DA LOJA -->
+  <link rel="stylesheet" href="style.css?v=20">
 
-<style>
-  [hidden] {
-    display: none !important;
-  }
-</style>
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -42,7 +43,6 @@
     </div>
 
   </header>
-
 
   <main>
 
@@ -88,28 +88,13 @@
 
       <div class="hero-dots">
 
-        <button
-          class="hero-dot active"
-          data-slide="0"
-          aria-label="Banner 1"
-        ></button>
-
-        <button
-          class="hero-dot"
-          data-slide="1"
-          aria-label="Banner 2"
-        ></button>
-
-        <button
-          class="hero-dot"
-          data-slide="2"
-          aria-label="Banner 3"
-        ></button>
+        <button class="hero-dot active" data-slide="0" aria-label="Banner 1"></button>
+        <button class="hero-dot" data-slide="1" aria-label="Banner 2"></button>
+        <button class="hero-dot" data-slide="2" aria-label="Banner 3"></button>
 
       </div>
 
     </section>
-
 
     <!-- CATEGORIAS -->
     <section class="categories" id="categorias">
@@ -123,13 +108,8 @@
 
     </section>
 
-
     <!-- DETALHES DO PRODUTO -->
-    <section
-      class="product-detail"
-      id="productDetail"
-      hidden
-    >
+    <section class="product-detail" id="productDetail" hidden>
 
       <a href="./#catalogo" class="back-button">
         ← Voltar aos produtos
@@ -137,10 +117,7 @@
 
       <div class="detail-layout">
 
-        <div
-          class="detail-gallery"
-          id="detailGallery"
-        ></div>
+        <div class="detail-gallery" id="detailGallery"></div>
 
         <div class="detail-info">
 
@@ -148,10 +125,7 @@
 
           <h1 id="detailName"></h1>
 
-          <p
-            class="detail-price"
-            id="detailPrice"
-          ></p>
+          <p class="detail-price" id="detailPrice"></p>
 
           <p id="detailDescription"></p>
 
@@ -160,9 +134,7 @@
             <div id="detailSizes"></div>
           </div>
 
-          <label for="detailQuantity">
-            Quantidade
-          </label>
+          <label for="detailQuantity">Quantidade</label>
 
           <input
             type="number"
@@ -171,10 +143,7 @@
             value="1"
           >
 
-          <button
-            type="button"
-            id="detailOrderButton"
-          >
+          <button type="button" id="detailOrderButton">
             FAZER O PEDIDO
           </button>
 
@@ -190,23 +159,17 @@
 
     </section>
 
-
     <!-- CATÁLOGO -->
     <section class="catalog" id="catalogo">
 
       <div class="catalog-heading">
-
         <div>
           <p class="tag">DESCUBRA A NOSSA COLECÇÃO</p>
-          <h2 id="catalogTitle">
-            Todos os produtos
-          </h2>
+          <h2 id="catalogTitle">Todos os produtos</h2>
         </div>
-
       </div>
 
       <div class="catalog-toolbar">
-
         <div class="search-box">
           <input
             type="search"
@@ -215,24 +178,15 @@
             aria-label="Pesquisar produtos"
           >
         </div>
-
       </div>
 
-      <div
-        id="productList"
-        class="product-grid"
-      ></div>
+      <div id="productList" class="product-grid"></div>
 
-      <p
-        id="emptyMessage"
-        class="empty-message"
-        hidden
-      >
+      <p class="empty-message" id="emptyMessage" hidden>
         Não encontramos produtos nesta categoria.
       </p>
 
     </section>
-
 
     <!-- VANTAGENS -->
     <section class="benefits">
@@ -268,7 +222,6 @@
 
   </main>
 
-
   <!-- POP-UP DE ENCOMENDA -->
   <section
     class="order-overlay"
@@ -277,10 +230,7 @@
     aria-hidden="true"
   >
 
-    <div
-      class="order-backdrop"
-      id="orderBackdrop"
-    ></div>
+    <div class="order-backdrop" id="orderBackdrop"></div>
 
     <div
       class="order-modal"
@@ -298,67 +248,43 @@
 
       <p class="tag">QUASE CONCLUÍDO</p>
 
-      <h2 id="orderModalTitle">
-        Finalize o seu pedido
-      </h2>
+      <h2 id="orderModalTitle">Finalize o seu pedido</h2>
 
       <p>
         Preencha os seus dados para confirmar a encomenda pelo WhatsApp.
       </p>
 
-      <div
-        class="selected-product"
-        id="selectedProduct"
-      ></div>
+      <div class="selected-product" id="selectedProduct"></div>
 
       <form id="orderForm">
 
         <label for="name">Nome completo</label>
-        <input
-          type="text"
-          id="name"
-          required
-          placeholder="O seu nome"
-        >
+        <input type="text" id="name" required placeholder="O seu nome">
 
         <label for="phone">Número de telefone</label>
-        <input
-          type="tel"
-          id="phone"
+        <input type="tel" id="phone" required placeholder="Ex.: 84xxxxxxx">
+
+        <label for="deliveryDate">Dia preferido para receber</label>
+        <input type="date" id="deliveryDate" required>
+
+        <label for="deliveryCity">Cidade de entrega</label>
+        <select id="deliveryCity" required>
+          <option value="">Seleccione a cidade</option>
+          <option value="Cidade de Maputo">Cidade de Maputo</option>
+          <option value="Cidade da Matola">Cidade da Matola</option>
+        </select>
+
+        <label for="deliveryNeighborhood">Bairro</label>
+        <select id="deliveryNeighborhood" required disabled>
+          <option value="">Primeiro seleccione a cidade</option>
+        </select>
+
+        <label for="location">Rua e ponto de referência</label>
+        <textarea
+          id="location"
           required
-          placeholder="Ex.: 84xxxxxxx"
-        >
-
-        <label for="deliveryDate">
-          Dia preferido para receber
-        </label>
-
-        <input
-          type="date"
-          id="deliveryDate"
-          required
-        >
-
-        
-<label for="deliveryCity">Cidade de entrega</label>
-<select id="deliveryCity" required>
-  <option value="">Seleccione a cidade</option>
-  <option value="Cidade de Maputo">Cidade de Maputo</option>
-  <option value="Cidade da Matola">Cidade da Matola</option>
-</select>
-
-<label for="deliveryNeighborhood">Bairro</label>
-<select id="deliveryNeighborhood" required disabled>
-  <option value="">Primeiro seleccione a cidade</option>
-</select>
-
-<label for="location">Rua e ponto de referência</label>
-<textarea
-  id="location"
-  required
-  placeholder="Ex.: Rua, quarteirão, perto da escola ou outro ponto de referência"
-></textarea>
-
+          placeholder="Ex.: Rua, quarteirão, perto da escola ou outro ponto de referência"
+        ></textarea>
 
         <button type="submit">
           ENVIAR PEDIDO PELO WHATSAPP
@@ -369,7 +295,6 @@
     </div>
 
   </section>
-
 
   <!-- RODAPÉ -->
   <footer class="footer">
@@ -393,13 +318,11 @@
 
   </footer>
 
-
   <!-- FICHEIROS JAVASCRIPT -->
-  
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=1"></script>
-<script src="products.js?v=3"></script>
-<script src="script.js?v=9"></script>
-  <script src="category-carousel.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=1"></script>
+  <script src="products.js?v=3"></script>
+  <script src="script.js?v=9"></script>
+
 </body>
 </html>
