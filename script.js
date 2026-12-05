@@ -1165,6 +1165,50 @@ Encomenda enviada através da loja online ${STORE_NAME}.
    DEFINIÇÕES DA LOJA (editadas no painel admin)
 ========================================= */
 
+function renderStoreBanners(banners) {
+  const carousel = document.querySelector(".hero-carousel");
+  if (!carousel) return;
+  const validBanners = banners.filter(item => item && typeof item.url === "string" && item.url.trim());
+  if (!validBanners.length) return;
+
+  const slides = carousel.querySelector(".hero-slides");
+  const dots = carousel.querySelector(".hero-dots");
+  if (!slides || !dots) return;
+
+  slides.innerHTML = validBanners.map((banner, index) => `
+    <div class="hero-slide ${index === 0 ? "active" : ""}">
+      <img src="${escapeHTML(banner.url)}" alt="${escapeHTML(banner.alt || ("Banner " + (index + 1)))}">
+    </div>
+  `).join("");
+  dots.innerHTML = validBanners.map((_, index) => `
+    <button class="hero-dot ${index === 0 ? "active" : ""}" data-slide="${index}" aria-label="Banner ${index + 1}"></button>
+  `).join("");
+
+  const newSlides = carousel.querySelectorAll(".hero-slide");
+  const newDots = carousel.querySelectorAll(".hero-dot");
+  const previous = document.getElementById("heroPrev");
+  const next = document.getElementById("heroNext");
+  let active = 0;
+  let timer;
+  const show = index => {
+    active = (index + newSlides.length) % newSlides.length;
+    newSlides.forEach((slide, i) => slide.classList.toggle("active", i === active));
+    newDots.forEach((dot, i) => dot.classList.toggle("active", i === active));
+  };
+  const restart = () => {
+    clearInterval(timer);
+    if (newSlides.length > 1) timer = setInterval(() => show(active + 1), 5000);
+  };
+  previous.onclick = () => { show(active - 1); restart(); };
+  next.onclick = () => { show(active + 1); restart(); };
+  newDots.forEach((dot, index) => dot.addEventListener("click", () => { show(index); restart(); }));
+  previous.hidden = newSlides.length < 2;
+  next.hidden = newSlides.length < 2;
+  dots.hidden = newSlides.length < 2;
+  show(0);
+  restart();
+}
+
 async function loadStoreSettings() {
   try {
     const { data, error } = await window.supabaseClient
@@ -1189,6 +1233,32 @@ async function loadStoreSettings() {
 
     const highlight = document.querySelector(".highlight-bar span");
     if (highlight) highlight.textContent = DELIVERY_MESSAGE;
+
+    // Identidade visual configurada no painel administrativo
+    const logoHeader = document.getElementById("storeLogoHeader");
+    const logoFooter = document.getElementById("storeLogoFooter");
+    if (settings.logo_url) {
+      if (logoHeader) logoHeader.src = settings.logo_url;
+      if (logoFooter) logoFooter.src = settings.logo_url;
+    }
+    const brandName = document.getElementById("storeBrandName");
+    if (brandName) brandName.textContent = (STORE_NAME || "COMPLETUDE").toUpperCase();
+
+    if (/^#[0-9a-f]{6}$/i.test(settings.order_button_color || "")) {
+      document.documentElement.style.setProperty("--order-button-color", settings.order_button_color);
+    }
+    if (/^#[0-9a-f]{6}$/i.test(settings.accent_color || "")) {
+      document.documentElement.style.setProperty("--accent-color", settings.accent_color);
+    }
+
+    if (settings.banners_json) {
+      try {
+        const banners = JSON.parse(settings.banners_json);
+        if (Array.isArray(banners) && banners.length) renderStoreBanners(banners);
+      } catch (bannerError) {
+        console.warn("Lista de banners inválida:", bannerError);
+      }
+    }
 
   } catch (error) {
     console.warn("Definições da loja não carregadas:", error);

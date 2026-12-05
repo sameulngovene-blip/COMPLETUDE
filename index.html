@@ -10,7 +10,7 @@
   <title>COMPLETUDE. | Loja Online</title>
 
   <!-- CSS DA LOJA (estrutura estilo Shein) -->
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 
   <!-- Estilos extra: banner, logótipo e faixa de entrega.
        Ficam aqui para não precisar de mexer no style.css -->
@@ -19,18 +19,24 @@
 
     .brand-row {
       display: flex;
-      justify-content: center;
-      padding: 8px 12px;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
       background: #fff;
+      text-decoration: none;
+      color: #171717;
     }
 
     .brand-row img {
       height: 38px;
       width: auto;
-      max-width: 180px;
+      max-width: 90px;
       object-fit: contain;
       display: block;
     }
+
+    #storeBrandName { font-size: 19px; font-weight: 800; letter-spacing: 1.5px; }
 
     .hero-carousel {
       position: relative;
@@ -158,8 +164,9 @@
     <!-- LOGÓTIPO, FAIXA DE ENTREGA E BANNERS (escondidos na página do produto) -->
     <section id="welcome">
 
-      <a href="./" class="brand-row">
-        <img src="assets/logo.png" alt="COMPLETUDE">
+      <a href="./" class="brand-row" aria-label="Página inicial COMPLETUDE">
+        <img src="assets/logo.png" alt="Logótipo COMPLETUDE" id="storeLogoHeader">
+        <span id="storeBrandName">COMPLETUDE</span>
       </a>
 
       <div class="welcome-strip">
@@ -377,7 +384,7 @@
   <!-- RODAPÉ -->
   <footer class="footer">
 
-    <img src="assets/logo.png" alt="COMPLETUDE" class="footer-logo">
+    <img src="assets/logo.png" alt="Logótipo COMPLETUDE" class="footer-logo" id="storeLogoFooter">
 
     <p>Estilo, qualidade e confiança.</p>
 
@@ -392,9 +399,9 @@
 
   <!-- FICHEIROS JAVASCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=1"></script>
+  <script src="supabase-config.js?v=2"></script>
   <script src="products.js?v=3"></script>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Painel Administrativo | COMPLETUDE</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=1"></script>
+  <script src="supabase-config.js?v=2"></script>
 
   <style>
     :root {
@@ -26,6 +26,20 @@
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .hidden { display: none !important; }
+
+
+    /* PERSONALIZAÇÃO DA LOJA */
+    .custom-preview { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; }
+    .custom-preview img { width:110px; height:64px; object-fit:contain; border:1px solid var(--border); border-radius:7px; background:#f7f7f7; padding:5px; }
+    .banner-admin-list { display:grid; gap:10px; margin-top:14px; }
+    .banner-admin-item { display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:8px; padding:9px; min-width:0; }
+    .banner-admin-item img { width:105px; height:62px; object-fit:cover; border-radius:5px; background:#eee; flex-shrink:0; }
+    .banner-admin-item .banner-admin-actions { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+    .banner-admin-item button, .small-outline-button { border:1px solid var(--border); background:#fff; border-radius:6px; padding:7px 9px; }
+    .color-field { display:flex; align-items:center; gap:10px; }
+    .color-field input[type=color] { width:58px; height:42px; padding:3px; border:1px solid var(--border); border-radius:7px; background:#fff; }
+    .help-success { color:var(--success); }
+    @media(max-width:600px) { .banner-admin-item { align-items:flex-start; flex-wrap:wrap; } .banner-admin-item .banner-admin-actions { margin-left:0; width:100%; } }
 
     /* LOGIN */
     #loginPage {
@@ -689,6 +703,42 @@
               </div>
               <p id="settingsMessage" class="message"></p>
             </form>
+          </section>
+
+          <section class="panel">
+            <h2>Logótipo e identidade visual</h2>
+            <form id="visualIdentityForm">
+              <div class="form-grid">
+                <div class="field full-field">
+                  <label for="settingLogoFile">Logótipo da COMPLETUDE</label>
+                  <input type="file" id="settingLogoFile" accept="image/*">
+                  <small class="help-text">Imagem que aparece no cabeçalho e no rodapé da loja.</small>
+                  <div class="custom-preview"><img id="settingLogoPreview" alt="Pré-visualização do logótipo" src="assets/logo.png"><span id="settingLogoStatus">Logótipo actual</span></div>
+                </div>
+                <div class="field">
+                  <label for="settingOrderColor">Cor do botão de encomenda / WhatsApp</label>
+                  <div class="color-field"><input type="color" id="settingOrderColor" value="#25D366"><span id="settingOrderColorText">#25D366</span></div>
+                </div>
+                <div class="field">
+                  <label for="settingAccentColor">Cor de destaque da loja</label>
+                  <div class="color-field"><input type="color" id="settingAccentColor" value="#172d25"><span id="settingAccentColorText">#172D25</span></div>
+                </div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-button" id="visualIdentitySave">Guardar identidade e cores</button></div>
+              <p id="visualIdentityMessage" class="message"></p>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2>Banners da página inicial</h2>
+            <p class="help-text">Adiciona imagens ao carrossel, altera a ordem ou remove banners. Recomenda-se imagens horizontais.</p>
+            <div class="field" style="margin-top:14px">
+              <label for="settingBannerFiles">Adicionar banners</label>
+              <input type="file" id="settingBannerFiles" accept="image/*" multiple>
+            </div>
+            <button type="button" class="primary-button" id="uploadBannersButton">Adicionar banners seleccionados</button>
+            <p id="bannersMessage" class="message"></p>
+            <div id="bannerAdminList" class="banner-admin-list"><p class="help-text">A carregar banners...</p></div>
           </section>
 
           <section class="panel">
@@ -2276,6 +2326,148 @@ console.log("SUPABASE:", window.supabaseClient);
       message.className = "message ok-message";
       message.textContent = "Definições guardadas. A loja já usa os novos dados.";
     });
+
+    /* ---------- Identidade visual, banners e cores ---------- */
+
+    const STORE_ASSETS_BUCKET = "store-assets";
+    let adminBanners = [];
+    let adminLogoUrl = "";
+
+    function showVisualMessage(text, isError = false) {
+      const node = el("visualIdentityMessage");
+      node.className = isError ? "message" : "message ok-message";
+      node.textContent = text;
+    }
+
+    function showBannersMessage(text, isError = false) {
+      const node = el("bannersMessage");
+      node.className = isError ? "message" : "message ok-message";
+      node.textContent = text;
+    }
+
+    async function readStoreVisualSettings() {
+      const { data, error } = await client.from(SETTINGS_TABLE).select("key,value");
+      if (error) throw error;
+      const values = Object.fromEntries((data || []).map(row => [row.key, row.value]));
+      adminLogoUrl = values.logo_url || "";
+      if (adminLogoUrl) el("settingLogoPreview").src = adminLogoUrl;
+      el("settingOrderColor").value = /^#[0-9a-f]{6}$/i.test(values.order_button_color || "") ? values.order_button_color : "#25D366";
+      el("settingAccentColor").value = /^#[0-9a-f]{6}$/i.test(values.accent_color || "") ? values.accent_color : "#172d25";
+      el("settingOrderColorText").textContent = el("settingOrderColor").value.toUpperCase();
+      el("settingAccentColorText").textContent = el("settingAccentColor").value.toUpperCase();
+      try { adminBanners = values.banners_json ? JSON.parse(values.banners_json) : []; } catch (_) { adminBanners = []; }
+      if (!Array.isArray(adminBanners)) adminBanners = [];
+      renderAdminBanners();
+    }
+
+    async function saveSettingRows(rows) {
+      const { error } = await client.from(SETTINGS_TABLE).upsert(
+        rows.map(([key, value]) => ({ key, value: String(value ?? ""), updated_at: new Date().toISOString() })),
+        { onConflict: "key" }
+      );
+      if (error) throw error;
+    }
+
+    async function uploadStoreAsset(file, prefix) {
+      const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, "-");
+      const path = `${prefix}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
+      const { error } = await client.storage.from(STORE_ASSETS_BUCKET).upload(path, file, {
+        cacheControl: "3600", upsert: false, contentType: file.type || "image/jpeg"
+      });
+      if (error) throw error;
+      const { data } = client.storage.from(STORE_ASSETS_BUCKET).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    function renderAdminBanners() {
+      const container = el("bannerAdminList");
+      if (!adminBanners.length) {
+        container.innerHTML = '<p class="help-text">Ainda não existem banners personalizados. A loja continuará a mostrar os banners actuais até adicionares novos.</p>';
+        return;
+      }
+      container.innerHTML = adminBanners.map((banner, index) => `
+        <div class="banner-admin-item" data-banner-index="${index}">
+          <img src="${escapeHTML(banner.url)}" alt="Banner ${index + 1}">
+          <strong>Banner ${index + 1}</strong>
+          <div class="banner-admin-actions">
+            <button type="button" data-banner-up="${index}" ${index === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" data-banner-down="${index}" ${index === adminBanners.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" data-banner-remove="${index}">Remover</button>
+          </div>
+        </div>`).join("");
+      container.querySelectorAll("[data-banner-up]").forEach(button => button.addEventListener("click", async () => {
+        const n = Number(button.dataset.bannerUp); [adminBanners[n - 1], adminBanners[n]] = [adminBanners[n], adminBanners[n - 1]]; await persistBanners();
+      }));
+      container.querySelectorAll("[data-banner-down]").forEach(button => button.addEventListener("click", async () => {
+        const n = Number(button.dataset.bannerDown); [adminBanners[n + 1], adminBanners[n]] = [adminBanners[n], adminBanners[n + 1]]; await persistBanners();
+      }));
+      container.querySelectorAll("[data-banner-remove]").forEach(button => button.addEventListener("click", async () => {
+        const n = Number(button.dataset.bannerRemove); adminBanners.splice(n, 1); await persistBanners();
+      }));
+    }
+
+    async function persistBanners() {
+      try {
+        await saveSettingRows([["banners_json", JSON.stringify(adminBanners)]]);
+        renderAdminBanners();
+        showBannersMessage("Lista de banners guardada.");
+      } catch (error) { showBannersMessage("Erro ao guardar banners: " + error.message, true); }
+    }
+
+    ["settingOrderColor", "settingAccentColor"].forEach(id => {
+      el(id).addEventListener("input", () => {
+        el(id === "settingOrderColor" ? "settingOrderColorText" : "settingAccentColorText").textContent = el(id).value.toUpperCase();
+      });
+    });
+
+    el("settingLogoFile").addEventListener("change", () => {
+      const file = el("settingLogoFile").files[0];
+      if (!file) return;
+      el("settingLogoPreview").src = URL.createObjectURL(file);
+      el("settingLogoStatus").textContent = file.name;
+    });
+
+    el("visualIdentityForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = el("visualIdentitySave");
+      button.disabled = true;
+      showVisualMessage("A guardar identidade visual...");
+      try {
+        const file = el("settingLogoFile").files[0];
+        if (file) adminLogoUrl = await uploadStoreAsset(file, "logo");
+        await saveSettingRows([
+          ["logo_url", adminLogoUrl],
+          ["order_button_color", el("settingOrderColor").value],
+          ["accent_color", el("settingAccentColor").value]
+        ]);
+        showVisualMessage("Identidade visual guardada. Actualiza a loja para veres as alterações.");
+        el("settingLogoFile").value = "";
+      } catch (error) { showVisualMessage("Não foi possível guardar: " + error.message, true); }
+      finally { button.disabled = false; }
+    });
+
+    el("uploadBannersButton").addEventListener("click", async () => {
+      const files = Array.from(el("settingBannerFiles").files || []);
+      if (!files.length) { showBannersMessage("Selecciona pelo menos uma imagem.", true); return; }
+      const button = el("uploadBannersButton"); button.disabled = true;
+      showBannersMessage("A carregar imagens...");
+      try {
+        for (const file of files) {
+          const url = await uploadStoreAsset(file, "banners");
+          adminBanners.push({ url, alt: file.name.replace(/\.[^.]+$/, "") });
+        }
+        await persistBanners();
+        el("settingBannerFiles").value = "";
+      } catch (error) { showBannersMessage("Erro ao carregar banners: " + error.message, true); }
+      finally { button.disabled = false; }
+    });
+
+    const originalLoadSettingsForm = loadSettingsForm;
+    loadSettingsForm = async function() {
+      await originalLoadSettingsForm();
+      try { await readStoreVisualSettings(); }
+      catch (error) { showVisualMessage("Não foi possível carregar a personalização: " + error.message, true); }
+    };
 
     /* ---------- Palavra-passe ---------- */
 

@@ -1,0 +1,21 @@
+COMPLETUDE — ACTUALIZAÇÃO DE PERSONALIZAÇÃO
+
+Ficheiros incluídos:
+- admin.html
+- index.html
+- style.css
+- script.js
+- products.js (mantido sem alterações)
+- supabase-config.js (mantido sem alterações)
+- supabase-personalizacao.sql
+
+Ordem de instalação:
+1. Fazer backup/download dos ficheiros actuais do GitHub.
+2. No Supabase SQL Editor, executar supabase-personalizacao.sql.
+3. Substituir no repositório os seis ficheiros pelos correspondentes desta pasta.
+4. Publicar/aguardar GitHub Pages.
+5. Entrar em admin.html > Definições.
+6. Testar primeiro guardar Dados da loja, depois logótipo/cores e por fim banners.
+7. Abrir a loja em janela anónima ou actualizar limpando cache.
+
+Nota: a chave publishable do Supabase é a mesma já fornecida no ficheiro original. Nunca adicionar service_role ao navegador.
