@@ -871,7 +871,7 @@ orderForm.addEventListener("submit", async function (event) {
 
   // ABRIR UMA JANELA PARA O WHATSAPP
   // ANTES DA OPERAÇÃO ASSÍNCRONA
-  const whatsappWindow = window.open("about:blank", "_blank");
+
 
   const submitButton = orderForm.querySelector(
     'button[type="submit"]'
