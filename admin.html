@@ -231,6 +231,84 @@
       .stat-card strong { font-size: 23px; }
       .recent-product .status { display: none; }
     }
+
+    /* =========================================
+       ENCOMENDAS, CLIENTES, ESTATÍSTICAS, DEFINIÇÕES
+    ========================================= */
+    .nav-badge {
+      margin-left: auto; min-width: 20px; padding: 2px 7px; border-radius: 20px;
+      background: var(--danger); color: white; font-size: 11px; font-weight: bold; text-align: center;
+    }
+    .status.pending { background: #fff3dc; color: #9a6400; }
+    .status.confirmed { background: #e3eefc; color: #1d5fb4; }
+    .status.delivered { background: #e4f5e9; color: var(--success); }
+    .status.cancelled { background: #fce8e6; color: var(--danger); }
+
+    .ord-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ord-toolbar input[type="search"] {
+      flex: 1; min-width: 200px; padding: 11px; border: 1px solid var(--border); border-radius: 7px;
+    }
+    .ord-toolbar select {
+      padding: 11px; border: 1px solid var(--border); border-radius: 7px; background: white;
+    }
+    .ord-toolbar .secondary-button { padding: 11px 15px; }
+
+    .orders-list { display: grid; gap: 12px; }
+    .order-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: white; min-width: 0; }
+    .order-card.is-pending { border-left: 4px solid #e0a020; }
+    .order-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .order-id { font-size: 14px; font-weight: bold; }
+    .order-date { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+    .order-block { min-width: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+    .order-block small { display: block; color: var(--muted); font-size: 11px; letter-spacing: .6px; margin-bottom: 3px; font-weight: bold; }
+    .order-block a { color: var(--primary); text-decoration: underline; }
+    .order-total { font-size: 18px; font-weight: bold; color: var(--primary); }
+    .order-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .order-actions select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: white; font-size: 13px; }
+    .order-actions .small-button { text-decoration: none; display: inline-block; }
+    .wa-button { color: #1b7f4b; }
+
+    .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel-grid .panel { margin-bottom: 0; }
+
+    .chart { display: flex; align-items: flex-end; gap: 6px; height: 205px; overflow-x: auto; padding-bottom: 4px; }
+    .chart-col { flex: 1 0 22px; min-width: 22px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+    .chart-val { font-size: 10px; color: var(--muted); margin-bottom: 3px; white-space: nowrap; }
+    .chart-bar { width: 100%; max-width: 34px; background: var(--primary); border-radius: 4px 4px 0 0; min-height: 0; }
+    .chart-bar.is-empty { background: #e4e8e4; min-height: 2px; }
+    .chart-label { font-size: 10px; color: var(--muted); margin-top: 6px; height: 13px; white-space: nowrap; }
+
+    .hbars { display: grid; gap: 11px; }
+    .hbar-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 5px; }
+    .hbar-top span:first-child { overflow-wrap: anywhere; }
+    .hbar-top span:last-child { color: var(--muted); white-space: nowrap; }
+    .hbar-track { height: 8px; background: #edf0ed; border-radius: 10px; overflow: hidden; }
+    .hbar-fill { height: 100%; background: var(--gold); border-radius: 10px; }
+
+    .customer-row { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 9px; padding: 12px; min-width: 0; }
+    .customer-avatar { width: 40px; height: 40px; border-radius: 50%; background: #eaf0ec; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+    .customer-info { flex: 1; min-width: 0; }
+    .customer-info strong { display: block; font-size: 14px; overflow-wrap: anywhere; }
+    .customer-info span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .customer-total { text-align: right; font-size: 13px; white-space: nowrap; }
+    .customer-total strong { display: block; color: var(--primary); font-size: 15px; }
+
+    .diag-list { display: grid; gap: 8px; }
+    .diag-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; padding: 10px 12px; border-radius: 7px; background: #f5f6f4; line-height: 1.5; }
+    .diag-item.ok b { color: var(--success); }
+    .diag-item.fail { background: #fdf1f0; }
+    .diag-item.fail b { color: var(--danger); }
+    .message.ok-message { color: var(--success); }
+    .inline-link { border: 0; background: transparent; color: var(--primary); text-decoration: underline; font-size: 13px; padding: 0; }
+
+    @media (max-width: 900px) {
+      .panel-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .order-grid { grid-template-columns: 1fr; }
+      .ord-toolbar select, .ord-toolbar .secondary-button { flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -291,7 +369,7 @@
         <nav class="nav-list">
           <button type="button" class="nav-button active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
           <button type="button" class="nav-button" data-view="products"><span class="nav-icon">▣</span>Produtos</button>
-          <button type="button" class="nav-button" data-view="orders"><span class="nav-icon">▤</span>Encomendas</button>
+          <button type="button" class="nav-button" data-view="orders"><span class="nav-icon">▤</span>Encomendas<span class="nav-badge" id="ordersBadge" hidden>0</span></button>
           <button type="button" class="nav-button" data-view="customers"><span class="nav-icon">♙</span>Clientes</button>
           <button type="button" class="nav-button" data-view="statistics"><span class="nav-icon">▥</span>Estatísticas</button>
           <button type="button" class="nav-button" data-view="settings"><span class="nav-icon">⚙</span>Definições</button>
@@ -320,6 +398,21 @@
             <div class="stat-card"><span>Produtos indisponíveis</span><strong id="unavailableProducts">0</strong></div>
             <div class="stat-card"><span>Categorias utilizadas</span><strong id="categoryCount">0</strong></div>
           </div>
+          <div class="stats">
+            <div class="stat-card"><span>Encomendas pendentes</span><strong id="dashPending">0</strong></div>
+            <div class="stat-card"><span>Encomendas hoje</span><strong id="dashToday">0</strong></div>
+            <div class="stat-card"><span>Receita do mês</span><strong id="dashMonthRevenue">0 Mts</strong></div>
+            <div class="stat-card"><span>Total de encomendas</span><strong id="dashTotalOrders">0</strong></div>
+          </div>
+          <section class="panel">
+            <h2>Encomendas recentes</h2>
+            <div id="recentOrders" class="recent-list">
+              <div class="empty-state">A carregar encomendas...</div>
+            </div>
+            <div style="margin-top:16px">
+              <button type="button" class="secondary-button" id="goToOrdersButton">Ver todas as encomendas</button>
+            </div>
+          </section>
           <section class="panel">
             <h2>Produtos adicionados recentemente</h2>
             <div id="recentProducts" class="recent-list">
@@ -465,18 +558,171 @@
       </section>
         </section>
 
-        <!-- SECÇÕES PARA PRÓXIMAS FASES -->
+        <!-- ENCOMENDAS -->
         <section class="admin-view" id="view-orders">
-          <div class="coming-soon"><strong>Gestão de encomendas</strong>Esta secção será desenvolvida numa próxima fase.</div>
+          <section class="panel">
+            <h2>Encomendas recebidas</h2>
+
+            <div class="ord-toolbar">
+              <input type="search" id="ordersSearch" placeholder="Pesquisar por cliente, telefone ou produto...">
+              <select id="ordersStatusFilter">
+                <option value="all">Todos os estados</option>
+                <option value="pending">Pendentes</option>
+                <option value="confirmed">Confirmadas</option>
+                <option value="delivered">Entregues</option>
+                <option value="cancelled">Canceladas</option>
+              </select>
+              <select id="ordersPeriod">
+                <option value="all">Todo o período</option>
+                <option value="1">Hoje</option>
+                <option value="7">Últimos 7 dias</option>
+                <option value="30">Últimos 30 dias</option>
+              </select>
+              <button type="button" class="secondary-button" id="ordersRefresh">Atualizar</button>
+              <button type="button" class="secondary-button" id="ordersExport">Exportar CSV</button>
+            </div>
+
+            <p class="help-text" id="ordersSummary" style="margin-bottom:14px"></p>
+
+            <div id="ordersList" class="orders-list">
+              <div class="empty-state">A carregar encomendas...</div>
+            </div>
+
+            <p id="ordersMessage" class="message"></p>
+          </section>
         </section>
+
+        <!-- CLIENTES -->
         <section class="admin-view" id="view-customers">
-          <div class="coming-soon"><strong>Gestão de clientes</strong>Esta secção será desenvolvida numa próxima fase.</div>
+          <section class="panel">
+            <h2>Clientes</h2>
+            <div class="toolbar">
+              <input type="search" id="customersSearch" placeholder="Pesquisar cliente ou telefone...">
+            </div>
+            <p class="help-text" style="margin-bottom:14px">
+              Lista criada automaticamente a partir das encomendas. Os clientes são agrupados pelo número de telefone.
+            </p>
+            <div id="customersList" class="orders-list">
+              <div class="empty-state">A carregar clientes...</div>
+            </div>
+          </section>
         </section>
+
+        <!-- ESTATÍSTICAS -->
         <section class="admin-view" id="view-statistics">
-          <div class="coming-soon"><strong>Estatísticas da loja</strong>Esta secção será desenvolvida numa próxima fase.</div>
+          <div class="ord-toolbar">
+            <select id="statsPeriod">
+              <option value="7">Últimos 7 dias</option>
+              <option value="30" selected>Últimos 30 dias</option>
+              <option value="90">Últimos 90 dias</option>
+              <option value="all">Todo o período</option>
+            </select>
+            <select id="statsMetric">
+              <option value="revenue">Gráfico: Receita</option>
+              <option value="orders">Gráfico: Nº de encomendas</option>
+            </select>
+          </div>
+
+          <div class="stats" id="statsKpis"></div>
+
+          <section class="panel">
+            <h2 id="chartTitle">Vendas ao longo do tempo</h2>
+            <div id="statsChart" class="chart"></div>
+            <p class="help-text">A receita não inclui encomendas canceladas.</p>
+          </section>
+
+          <div class="panel-grid">
+            <section class="panel">
+              <h2>Estado das encomendas</h2>
+              <div id="statsStatus" class="hbars"></div>
+            </section>
+
+            <section class="panel">
+              <h2>Produtos mais vendidos</h2>
+              <div id="statsTopProducts" class="hbars"></div>
+            </section>
+
+            <section class="panel">
+              <h2>Vendas por categoria</h2>
+              <div id="statsCategories" class="hbars"></div>
+            </section>
+
+            <section class="panel">
+              <h2>Entregas por cidade</h2>
+              <div id="statsCities" class="hbars"></div>
+            </section>
+          </div>
         </section>
+
+        <!-- DEFINIÇÕES -->
         <section class="admin-view" id="view-settings">
-          <div class="coming-soon"><strong>Definições</strong>Esta secção será desenvolvida numa próxima fase.</div>
+
+          <section class="panel">
+            <h2>Dados da loja</h2>
+
+            <form id="settingsForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="settingStoreName">Nome da loja</label>
+                  <input type="text" id="settingStoreName" placeholder="COMPLETUDE">
+                </div>
+
+                <div class="field">
+                  <label for="settingWhatsapp">WhatsApp para receber encomendas</label>
+                  <input type="tel" id="settingWhatsapp" placeholder="258879895077" inputmode="numeric">
+                  <small class="help-text">Com indicativo do país, sem + nem espaços.</small>
+                </div>
+
+                <div class="field">
+                  <label for="settingDelivery">Mensagem de entrega</label>
+                  <input type="text" id="settingDelivery" placeholder="Entrega grátis em Maputo e Matola">
+                </div>
+
+                <div class="field">
+                  <label for="settingPayment">Mensagem de pagamento</label>
+                  <input type="text" id="settingPayment" placeholder="Pagamento na entrega">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="primary-button" id="settingsSave">Guardar definições</button>
+              </div>
+              <p id="settingsMessage" class="message"></p>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2>Alterar palavra-passe</h2>
+
+            <form id="passwordForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="newPassword">Nova palavra-passe</label>
+                  <input type="password" id="newPassword" minlength="8" autocomplete="new-password">
+                </div>
+
+                <div class="field">
+                  <label for="confirmPassword">Repetir palavra-passe</label>
+                  <input type="password" id="confirmPassword" minlength="8" autocomplete="new-password">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="primary-button">Alterar palavra-passe</button>
+              </div>
+              <p id="passwordMessage" class="message"></p>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2>Estado da ligação à base de dados</h2>
+            <div id="diagnostics" class="diag-list"></div>
+            <div class="form-actions">
+              <button type="button" class="secondary-button" id="diagnosticsRun">Verificar de novo</button>
+              <button type="button" class="secondary-button" id="settingsExport">Exportar todas as encomendas (CSV)</button>
+            </div>
+          </section>
+
         </section>
       </main>
     </div>
@@ -578,10 +824,10 @@ console.log("SUPABASE:", window.supabaseClient);
       const titles = {
         dashboard: ["Dashboard", "Visão geral da tua loja."],
         products: ["Produtos", "Adiciona, atualiza e organiza os produtos da loja."],
-        orders: ["Encomendas", "Gestão de encomendas."],
-        customers: ["Clientes", "Área de gestão de clientes."],
-        statistics: ["Estatísticas", "Indicadores e desempenho da loja."],
-        settings: ["Definições", "Configurações da loja."]
+        orders: ["Encomendas", "Vê e gere os pedidos recebidos da loja."],
+        customers: ["Clientes", "Quem já comprou na tua loja."],
+        statistics: ["Estatísticas", "Vendas e desempenho da loja."],
+        settings: ["Definições", "Dados da loja, segurança e ligação."]
       };
 
       const info = titles[viewName] || titles.dashboard;
@@ -592,6 +838,8 @@ console.log("SUPABASE:", window.supabaseClient);
       const overlay = document.getElementById("sidebarOverlay");
       if (sidebar) sidebar.classList.remove("sidebar-open");
       if (overlay) overlay.classList.remove("overlay-visible");
+
+      if (typeof onViewChange === "function") onViewChange(viewName);
     }
 
     document.querySelectorAll(".nav-button[data-view]").forEach(button => {
@@ -750,6 +998,8 @@ console.log("SUPABASE:", window.supabaseClient);
 
       renderProducts();
       renderRecentProducts();
+
+      if (typeof renderStatistics === "function" && typeof el === "function") renderStatistics();
     }
 
     /* MOSTRAR PRODUTOS */
@@ -1195,6 +1445,929 @@ console.log("SUPABASE:", window.supabaseClient);
         alert("Produto eliminado.");
         await loadProducts();
       }
+    });
+
+    /* =========================================
+       ENCOMENDAS, CLIENTES, ESTATÍSTICAS E DEFINIÇÕES
+    ========================================= */
+
+    /* Nome das tabelas no Supabase */
+    const ORDERS_TABLE = "orders";
+    const SETTINGS_TABLE = "settings";
+
+    const CATEGORY_LABELS = {
+      calcados: "Calçados",
+      eletronicos: "Eletrónicos",
+      acessorios: "Acessórios"
+    };
+
+    /* Nomes de colunas aceites para cada campo da encomenda.
+       Se a tua tabela usar outro nome, acrescenta-o à lista certa. */
+    const ORDER_FIELDS = {
+      created: ["created_at", "date", "data"],
+      name: ["customer_name", "client_name", "name", "nome", "cliente", "customer"],
+      phone: ["customer_phone", "phone", "telefone", "contact", "contacto"],
+      product: ["product_name", "product", "produto", "item"],
+      productId: ["product_id", "product_slug", "slug"],
+      color: ["color", "cor"],
+      size: ["size", "tamanho"],
+      qty: ["quantity", "quantidade", "qty"],
+      unit: ["unit_price", "price", "preco", "preco_unitario"],
+      total: ["total", "total_price", "valor_total", "amount"],
+      status: ["status", "estado"],
+      city: ["city", "cidade"],
+      hood: ["neighborhood", "bairro"],
+      address: ["address", "location", "endereco", "rua", "reference"],
+      date: ["delivery_date", "preferred_date", "dia_entrega", "data_entrega"],
+      notes: ["notes", "observacoes", "obs"]
+    };
+
+    const STATUS_LABELS = {
+      pending: "Pendente",
+      confirmed: "Confirmada",
+      delivered: "Entregue",
+      cancelled: "Cancelada"
+    };
+
+    const STATUS_ALIASES = {
+      pending: ["pending", "pendente", "novo", "nova", "new", "aguardando"],
+      confirmed: ["confirmed", "confirmada", "confirmado"],
+      delivered: ["delivered", "entregue", "concluida", "concluido", "completed"],
+      cancelled: ["cancelled", "canceled", "cancelada", "cancelado"]
+    };
+
+    const STATUS_WRITE = {
+      en: { pending: "pending", confirmed: "confirmed", delivered: "delivered", cancelled: "cancelled" },
+      pt: { pending: "pendente", confirmed: "confirmada", delivered: "entregue", cancelled: "cancelada" }
+    };
+
+    let orders = [];
+    let ordersLoading = false;
+    let ordersLoadedAt = 0;
+    let ordersError = "";
+    let statusColumn = "status";
+
+    const el = id => document.getElementById(id);
+
+    function plain(value) {
+      return String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function pick(row, keys) {
+      for (const key of keys) {
+        if (row[key] !== undefined && row[key] !== null && row[key] !== "") return row[key];
+      }
+      return "";
+    }
+
+    function normalizeStatus(value) {
+      const text = plain(value);
+
+      for (const [status, aliases] of Object.entries(STATUS_ALIASES)) {
+        if (aliases.includes(text)) return status;
+      }
+
+      return "pending";
+    }
+
+    function statusValueToWrite(status) {
+      const portugueseValues = ["pendente", "confirmada", "entregue", "cancelada"];
+
+      const usesPortuguese = orders.some(order =>
+        portugueseValues.includes(plain(order.statusRaw))
+      );
+
+      return (usesPortuguese ? STATUS_WRITE.pt : STATUS_WRITE.en)[status];
+    }
+
+    function shortId(id) {
+      const text = String(id ?? "");
+      return "#" + (text.length > 8 ? text.slice(0, 6) : text).toUpperCase();
+    }
+
+    function normalizeOrder(row) {
+      const F = ORDER_FIELDS;
+
+      const qty = Number(pick(row, F.qty)) || 1;
+      const unit = Number(pick(row, F.unit)) || 0;
+      let total = Number(pick(row, F.total));
+
+      if (!Number.isFinite(total) || total <= 0) total = unit * qty;
+
+      const created = new Date(pick(row, F.created));
+      const statusRaw = pick(row, F.status);
+
+      return {
+        id: row.id,
+        shortId: shortId(row.id),
+        created: isNaN(created) ? null : created,
+        name: String(pick(row, F.name) || "Sem nome"),
+        phone: String(pick(row, F.phone)),
+        product: String(pick(row, F.product) || "Produto"),
+        productId: String(pick(row, F.productId)),
+        color: String(pick(row, F.color)),
+        size: String(pick(row, F.size)),
+        qty,
+        unit,
+        total,
+        statusRaw,
+        status: normalizeStatus(statusRaw),
+        city: String(pick(row, F.city)),
+        hood: String(pick(row, F.hood)),
+        address: String(pick(row, F.address)),
+        date: String(pick(row, F.date)),
+        notes: String(pick(row, F.notes))
+      };
+    }
+
+    /* ---------- Datas e números ---------- */
+
+    function startOfDay(date) {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function addDays(date, days) {
+      const d = new Date(date);
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function formatDateTime(date) {
+      if (!date) return "—";
+      return date.toLocaleString("pt-PT", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function compactNumber(value) {
+      if (value >= 1000000) return (value / 1000000).toFixed(1).replace(".0", "") + "M";
+      if (value >= 1000) return (value / 1000).toFixed(1).replace(".0", "") + "k";
+      return String(Math.round(value));
+    }
+
+    function inPeriod(order, period) {
+      if (period === "all") return true;
+      if (!order.created) return false;
+
+      const days = Number(period);
+      const start = startOfDay(addDays(new Date(), -(days - 1)));
+
+      return order.created >= start;
+    }
+
+    function countsAsSale(order) {
+      return order.status !== "cancelled";
+    }
+
+    function whatsappLink(phone) {
+      let digits = String(phone).replace(/\D/g, "");
+
+      if (digits.length === 9) digits = "258" + digits;
+
+      return digits ? "https://wa.me/" + digits : "";
+    }
+
+    /* ---------- Carregar encomendas ---------- */
+
+    async function loadOrders() {
+      if (!client || ordersLoading) return;
+
+      ordersLoading = true;
+
+      let result = await client.from(ORDERS_TABLE).select("*").order("created_at", { ascending: false });
+
+      if (result.error) {
+        result = await client.from(ORDERS_TABLE).select("*");
+      }
+
+      ordersLoading = false;
+
+      if (result.error) {
+        ordersError =
+          'Não foi possível ler a tabela "' + ORDERS_TABLE + '": ' + result.error.message;
+        orders = [];
+      } else {
+        ordersError = "";
+
+        const rows = result.data || [];
+
+        if (rows.length) {
+          const key = ORDER_FIELDS.status.find(name => name in rows[0]);
+          if (key) statusColumn = key;
+        }
+
+        orders = rows.map(normalizeOrder);
+
+        orders.sort((a, b) => (b.created || 0) - (a.created || 0));
+      }
+
+      ordersLoadedAt = Date.now();
+      renderAllOrderViews();
+    }
+
+    function renderAllOrderViews() {
+      renderOrders();
+      renderDashboardOrders();
+      renderCustomers();
+      renderStatistics();
+      updateOrdersBadge();
+    }
+
+    function updateOrdersBadge() {
+      const badge = el("ordersBadge");
+      const pending = orders.filter(order => order.status === "pending").length;
+
+      badge.textContent = pending;
+      badge.hidden = pending === 0;
+    }
+
+    /* ---------- Lista de encomendas ---------- */
+
+    function getFilteredOrders() {
+      const query = plain(el("ordersSearch").value);
+      const status = el("ordersStatusFilter").value;
+      const period = el("ordersPeriod").value;
+
+      return orders.filter(order => {
+        if (status !== "all" && order.status !== status) return false;
+        if (!inPeriod(order, period)) return false;
+
+        if (!query) return true;
+
+        return plain([
+          order.name, order.phone, order.product, order.city, order.hood, order.shortId
+        ].join(" ")).includes(query);
+      });
+    }
+
+    function renderOrders() {
+      const list = el("ordersList");
+      const summary = el("ordersSummary");
+      const message = el("ordersMessage");
+
+      message.textContent = ordersError;
+
+      if (ordersError) {
+        list.innerHTML = '<div class="empty-state">Sem dados para mostrar.</div>';
+        summary.textContent = "";
+        return;
+      }
+
+      const filtered = getFilteredOrders();
+      const total = filtered.filter(countsAsSale).reduce((sum, order) => sum + order.total, 0);
+
+      summary.textContent =
+        filtered.length + " encomenda(s) · Total (sem canceladas): " + formatPrice(total);
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty-state">Nenhuma encomenda encontrada.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(order => {
+        const wa = whatsappLink(order.phone);
+
+        const options = Object.entries(STATUS_LABELS).map(([value, label]) =>
+          `<option value="${value}" ${order.status === value ? "selected" : ""}>${label}</option>`
+        ).join("");
+
+        const details = [
+          order.color ? "Cor: " + escapeHTML(order.color) : "",
+          order.size ? "Tamanho: " + escapeHTML(order.size) : "",
+          "Qtd.: " + order.qty
+        ].filter(Boolean).join(" · ");
+
+        const place = [order.city, order.hood].filter(Boolean).map(escapeHTML).join(", ");
+
+        return `
+          <article class="order-card ${order.status === "pending" ? "is-pending" : ""}">
+
+            <div class="order-head">
+              <div>
+                <span class="order-id">${escapeHTML(order.shortId)}</span>
+                <span class="order-date">${formatDateTime(order.created)}</span>
+              </div>
+              <span class="status ${order.status}">${STATUS_LABELS[order.status]}</span>
+            </div>
+
+            <div class="order-grid">
+
+              <div class="order-block">
+                <small>CLIENTE</small>
+                <strong>${escapeHTML(order.name)}</strong><br>
+                ${order.phone ? `<a href="tel:${escapeHTML(order.phone)}">${escapeHTML(order.phone)}</a>` : "Sem telefone"}
+              </div>
+
+              <div class="order-block">
+                <small>PRODUTO</small>
+                <strong>${escapeHTML(order.product)}</strong><br>
+                ${details}
+              </div>
+
+              <div class="order-block">
+                <small>ENTREGA</small>
+                ${place || "—"}<br>
+                ${order.address ? escapeHTML(order.address) + "<br>" : ""}
+                ${order.date ? "Dia preferido: " + escapeHTML(order.date) : ""}
+              </div>
+
+              <div class="order-block">
+                <small>TOTAL</small>
+                <span class="order-total">${formatPrice(order.total)}</span>
+              </div>
+
+            </div>
+
+            <div class="order-actions">
+              <select data-status-for="${escapeHTML(order.id)}" aria-label="Estado da encomenda">
+                ${options}
+              </select>
+
+              ${wa ? `<a class="small-button wa-button" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+
+              <button type="button" class="small-button delete-button" data-delete-order="${escapeHTML(order.id)}">
+                Eliminar
+              </button>
+            </div>
+
+          </article>
+        `;
+      }).join("");
+    }
+
+    el("ordersList").addEventListener("change", async function(event) {
+      const select = event.target.closest("[data-status-for]");
+      if (!select) return;
+
+      const id = select.dataset.statusFor;
+      const order = orders.find(item => String(item.id) === id);
+      if (!order) return;
+
+      const newStatus = select.value;
+      const writeValue = statusValueToWrite(newStatus);
+
+      select.disabled = true;
+
+      const { error } = await client
+        .from(ORDERS_TABLE)
+        .update({ [statusColumn]: writeValue })
+        .eq("id", order.id);
+
+      select.disabled = false;
+
+      if (error) {
+        alert("Erro ao atualizar o estado: " + error.message);
+        select.value = order.status;
+        return;
+      }
+
+      order.status = newStatus;
+      order.statusRaw = writeValue;
+
+      renderAllOrderViews();
+    });
+
+    el("ordersList").addEventListener("click", async function(event) {
+      const button = event.target.closest("[data-delete-order]");
+      if (!button) return;
+
+      const order = orders.find(item => String(item.id) === button.dataset.deleteOrder);
+      if (!order) return;
+
+      if (!confirm("Eliminar a encomenda " + order.shortId + " de " + order.name + "?")) return;
+
+      const { error } = await client.from(ORDERS_TABLE).delete().eq("id", order.id);
+
+      if (error) {
+        alert("Erro ao eliminar a encomenda: " + error.message);
+        return;
+      }
+
+      orders = orders.filter(item => item !== order);
+      renderAllOrderViews();
+    });
+
+    ["ordersSearch", "ordersStatusFilter", "ordersPeriod"].forEach(id => {
+      el(id).addEventListener("input", renderOrders);
+    });
+
+    el("ordersRefresh").addEventListener("click", loadOrders);
+
+    /* ---------- Exportar CSV ---------- */
+
+    function exportOrdersCSV(list) {
+      const header = [
+        "Número", "Data", "Cliente", "Telefone", "Produto", "Cor", "Tamanho",
+        "Quantidade", "Preço unitário", "Total", "Estado", "Cidade", "Bairro",
+        "Endereço", "Dia preferido"
+      ];
+
+      const rows = list.map(order => [
+        order.shortId, formatDateTime(order.created), order.name, order.phone,
+        order.product, order.color, order.size, order.qty, order.unit, order.total,
+        STATUS_LABELS[order.status], order.city, order.hood, order.address, order.date
+      ]);
+
+      const csv = [header, ...rows]
+        .map(row => row.map(cell => '"' + String(cell ?? "").replace(/"/g, '""') + '"').join(";"))
+        .join("\r\n");
+
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+
+      link.href = URL.createObjectURL(blob);
+      link.download = "encomendas-completude-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(link.href);
+    }
+
+    el("ordersExport").addEventListener("click", () => exportOrdersCSV(getFilteredOrders()));
+    el("settingsExport").addEventListener("click", () => exportOrdersCSV(orders));
+
+    /* ---------- Dashboard ---------- */
+
+    function renderDashboardOrders() {
+      const today = startOfDay(new Date());
+      const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+
+      el("dashPending").textContent = orders.filter(o => o.status === "pending").length;
+      el("dashToday").textContent = orders.filter(o => o.created && o.created >= today).length;
+      el("dashTotalOrders").textContent = orders.length;
+
+      el("dashMonthRevenue").textContent = formatPrice(
+        orders
+          .filter(o => countsAsSale(o) && o.created && o.created >= monthStart)
+          .reduce((sum, o) => sum + o.total, 0)
+      );
+
+      const container = el("recentOrders");
+
+      if (ordersError) {
+        container.innerHTML = '<div class="empty-state">' + escapeHTML(ordersError) + "</div>";
+        return;
+      }
+
+      if (!orders.length) {
+        container.innerHTML = '<div class="empty-state">Ainda não existem encomendas.</div>';
+        return;
+      }
+
+      container.innerHTML = orders.slice(0, 5).map(order => `
+        <div class="recent-product">
+          <div>
+            <strong>${escapeHTML(order.name)} — ${escapeHTML(order.product)}</strong>
+            <span>${formatDateTime(order.created)} · ${formatPrice(order.total)}</span>
+          </div>
+          <span class="status ${order.status}">${STATUS_LABELS[order.status]}</span>
+        </div>
+      `).join("");
+    }
+
+    el("goToOrdersButton").addEventListener("click", () => setActiveView("orders"));
+
+    /* ---------- Clientes ---------- */
+
+    function getCustomers() {
+      const map = new Map();
+
+      orders.forEach(order => {
+        const digits = order.phone.replace(/\D/g, "");
+        const key = digits || plain(order.name);
+
+        if (!map.has(key)) {
+          map.set(key, { name: order.name, phone: order.phone, count: 0, spent: 0, last: null });
+        }
+
+        const customer = map.get(key);
+
+        customer.count += 1;
+        if (countsAsSale(order)) customer.spent += order.total;
+        if (order.created && (!customer.last || order.created > customer.last)) {
+          customer.last = order.created;
+          customer.name = order.name;
+        }
+      });
+
+      return [...map.values()].sort((a, b) => b.spent - a.spent);
+    }
+
+    function renderCustomers() {
+      const list = el("customersList");
+
+      if (ordersError) {
+        list.innerHTML = '<div class="empty-state">' + escapeHTML(ordersError) + "</div>";
+        return;
+      }
+
+      const query = plain(el("customersSearch").value);
+
+      const customers = getCustomers().filter(customer =>
+        !query || plain(customer.name + " " + customer.phone).includes(query)
+      );
+
+      if (!customers.length) {
+        list.innerHTML = '<div class="empty-state">Nenhum cliente encontrado.</div>';
+        return;
+      }
+
+      list.innerHTML = customers.map(customer => {
+        const wa = whatsappLink(customer.phone);
+
+        return `
+          <div class="customer-row">
+            <div class="customer-avatar">${escapeHTML(customer.name.charAt(0).toUpperCase())}</div>
+
+            <div class="customer-info">
+              <strong>${escapeHTML(customer.name)}</strong>
+              <span>${escapeHTML(customer.phone || "Sem telefone")}</span>
+              <span>${customer.count} encomenda(s) · última: ${customer.last ? customer.last.toLocaleDateString("pt-PT") : "—"}</span>
+              ${wa ? `<a class="inline-link" href="${wa}" target="_blank" rel="noopener">Abrir WhatsApp</a>` : ""}
+            </div>
+
+            <div class="customer-total">
+              <strong>${formatPrice(customer.spent)}</strong>
+              gasto
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    el("customersSearch").addEventListener("input", renderCustomers);
+
+    /* ---------- Estatísticas ---------- */
+
+    function buildBuckets(period) {
+      const now = new Date();
+      const buckets = [];
+
+      if (period === "7" || period === "30") {
+        for (let i = Number(period) - 1; i >= 0; i--) {
+          const start = startOfDay(addDays(now, -i));
+          buckets.push({
+            start,
+            end: addDays(start, 1),
+            label: String(start.getDate()).padStart(2, "0") + "/" + String(start.getMonth() + 1).padStart(2, "0")
+          });
+        }
+      } else if (period === "90") {
+        const first = startOfDay(addDays(now, -(13 * 7 - 1)));
+
+        for (let i = 0; i < 13; i++) {
+          const start = addDays(first, i * 7);
+          buckets.push({
+            start,
+            end: addDays(start, 7),
+            label: String(start.getDate()).padStart(2, "0") + "/" + String(start.getMonth() + 1).padStart(2, "0")
+          });
+        }
+      } else {
+        for (let i = 11; i >= 0; i--) {
+          const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const end = new Date(start.getFullYear(), start.getMonth() + 1, 1);
+
+          buckets.push({
+            start,
+            end,
+            label: String(start.getMonth() + 1).padStart(2, "0") + "/" + String(start.getFullYear()).slice(2)
+          });
+        }
+      }
+
+      return buckets;
+    }
+
+    function hbarsHTML(items, emptyText) {
+      if (!items.length) return '<div class="empty-state">' + emptyText + "</div>";
+
+      const max = Math.max(...items.map(item => item.value), 1);
+
+      return items.map(item => `
+        <div>
+          <div class="hbar-top">
+            <span>${escapeHTML(item.label)}</span>
+            <span>${escapeHTML(item.text)}</span>
+          </div>
+          <div class="hbar-track">
+            <div class="hbar-fill" style="width:${Math.max(3, (item.value / max) * 100)}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function findProductForOrder(order) {
+      return products.find(product =>
+        (order.productId && (product.slug === order.productId || String(product.id) === order.productId)) ||
+        plain(product.name) === plain(order.product)
+      );
+    }
+
+    function renderStatistics() {
+      const kpis = el("statsKpis");
+
+      if (ordersError) {
+        kpis.innerHTML = "";
+        el("statsChart").innerHTML = '<div class="empty-state">' + escapeHTML(ordersError) + "</div>";
+        ["statsStatus", "statsTopProducts", "statsCategories", "statsCities"].forEach(id => {
+          el(id).innerHTML = "";
+        });
+        return;
+      }
+
+      const period = el("statsPeriod").value;
+      const metric = el("statsMetric").value;
+
+      const inRange = orders.filter(order => inPeriod(order, period));
+      const sales = inRange.filter(countsAsSale);
+
+      const revenue = sales.reduce((sum, order) => sum + order.total, 0);
+      const units = sales.reduce((sum, order) => sum + order.qty, 0);
+      const average = sales.length ? Math.round(revenue / sales.length) : 0;
+
+      kpis.innerHTML = `
+        <div class="stat-card"><span>Encomendas</span><strong>${inRange.length}</strong></div>
+        <div class="stat-card"><span>Receita</span><strong>${formatPrice(revenue)}</strong></div>
+        <div class="stat-card"><span>Valor médio por encomenda</span><strong>${formatPrice(average)}</strong></div>
+        <div class="stat-card"><span>Unidades vendidas</span><strong>${units}</strong></div>
+      `;
+
+      /* gráfico */
+      const buckets = buildBuckets(period).map(bucket => {
+        const items = sales.filter(order => order.created && order.created >= bucket.start && order.created < bucket.end);
+
+        return {
+          ...bucket,
+          count: items.length,
+          revenue: items.reduce((sum, order) => sum + order.total, 0)
+        };
+      });
+
+      const values = buckets.map(bucket => metric === "revenue" ? bucket.revenue : bucket.count);
+      const max = Math.max(...values, 0);
+      const step = buckets.length > 14 ? Math.ceil(buckets.length / 7) : 1;
+      const showValues = buckets.length <= 13;
+
+      const unitLabel = period === "90" ? "por semana" : period === "all" ? "por mês" : "por dia";
+
+      el("chartTitle").textContent =
+        (metric === "revenue" ? "Receita " : "Encomendas ") + unitLabel;
+
+      el("statsChart").innerHTML = buckets.map((bucket, index) => {
+        const value = values[index];
+        const height = max ? Math.round((value / max) * 140) : 0;
+
+        const tip = `${bucket.label}: ${bucket.count} encomenda(s), ${formatPrice(bucket.revenue)}`;
+
+        return `
+          <div class="chart-col" title="${escapeHTML(tip)}">
+            <span class="chart-val">${showValues && value ? (metric === "revenue" ? compactNumber(value) : value) : ""}</span>
+            <div class="chart-bar ${value ? "" : "is-empty"}" style="height:${value ? Math.max(height, 3) : 2}px"></div>
+            <span class="chart-label">${index % step === 0 ? bucket.label : ""}</span>
+          </div>
+        `;
+      }).join("");
+
+      /* estado das encomendas */
+      el("statsStatus").innerHTML = hbarsHTML(
+        Object.entries(STATUS_LABELS).map(([status, label]) => {
+          const count = inRange.filter(order => order.status === status).length;
+          const percent = inRange.length ? Math.round((count / inRange.length) * 100) : 0;
+
+          return { label, value: count, text: count + " (" + percent + "%)" };
+        }),
+        "Sem encomendas."
+      );
+
+      /* produtos mais vendidos */
+      const byProduct = new Map();
+
+      sales.forEach(order => {
+        const key = plain(order.product);
+        const entry = byProduct.get(key) || { label: order.product, qty: 0, revenue: 0 };
+
+        entry.qty += order.qty;
+        entry.revenue += order.total;
+        byProduct.set(key, entry);
+      });
+
+      el("statsTopProducts").innerHTML = hbarsHTML(
+        [...byProduct.values()]
+          .sort((a, b) => b.qty - a.qty)
+          .slice(0, 6)
+          .map(entry => ({ label: entry.label, value: entry.qty, text: entry.qty + " un. · " + formatPrice(entry.revenue) })),
+        "Ainda não há vendas neste período."
+      );
+
+      /* categorias */
+      const byCategory = new Map();
+
+      sales.forEach(order => {
+        const product = findProductForOrder(order);
+        const label = product ? (CATEGORY_LABELS[product.category] || product.category || "Sem categoria") : "Sem categoria";
+        const entry = byCategory.get(label) || { label, revenue: 0, qty: 0 };
+
+        entry.revenue += order.total;
+        entry.qty += order.qty;
+        byCategory.set(label, entry);
+      });
+
+      el("statsCategories").innerHTML = hbarsHTML(
+        [...byCategory.values()]
+          .sort((a, b) => b.revenue - a.revenue)
+          .map(entry => ({ label: entry.label, value: entry.revenue, text: formatPrice(entry.revenue) })),
+        "Ainda não há vendas neste período."
+      );
+
+      /* cidades */
+      const byCity = new Map();
+
+      sales.forEach(order => {
+        const label = order.city || "Sem cidade";
+        const entry = byCity.get(label) || { label, count: 0, revenue: 0 };
+
+        entry.count += 1;
+        entry.revenue += order.total;
+        byCity.set(label, entry);
+      });
+
+      el("statsCities").innerHTML = hbarsHTML(
+        [...byCity.values()]
+          .sort((a, b) => b.count - a.count)
+          .map(entry => ({ label: entry.label, value: entry.count, text: entry.count + " enc. · " + formatPrice(entry.revenue) })),
+        "Ainda não há vendas neste período."
+      );
+    }
+
+    el("statsPeriod").addEventListener("change", renderStatistics);
+    el("statsMetric").addEventListener("change", renderStatistics);
+
+    /* ---------- Definições da loja ---------- */
+
+    const SETTING_FIELDS = {
+      store_name: "settingStoreName",
+      whatsapp_number: "settingWhatsapp",
+      delivery_message: "settingDelivery",
+      payment_message: "settingPayment"
+    };
+
+    async function loadSettingsForm() {
+      const message = el("settingsMessage");
+      message.className = "message";
+      message.textContent = "";
+
+      const { data, error } = await client.from(SETTINGS_TABLE).select("*");
+
+      if (error) {
+        message.textContent =
+          'Não foi possível ler a tabela "' + SETTINGS_TABLE + '": ' + error.message;
+        return;
+      }
+
+      (data || []).forEach(row => {
+        const fieldId = SETTING_FIELDS[row.key];
+        if (fieldId) el(fieldId).value = row.value ?? "";
+      });
+    }
+
+    el("settingsForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const message = el("settingsMessage");
+      const button = el("settingsSave");
+
+      const whatsapp = el("settingWhatsapp").value.replace(/\D/g, "");
+
+      if (el("settingWhatsapp").value.trim() && whatsapp.length < 9) {
+        message.className = "message";
+        message.textContent = "O número de WhatsApp parece incompleto.";
+        return;
+      }
+
+      el("settingWhatsapp").value = whatsapp;
+
+      const rows = Object.entries(SETTING_FIELDS).map(([key, fieldId]) => ({
+        key,
+        value: el(fieldId).value.trim(),
+        updated_at: new Date().toISOString()
+      }));
+
+      button.disabled = true;
+      message.className = "message";
+      message.textContent = "A guardar...";
+
+      const { error } = await client.from(SETTINGS_TABLE).upsert(rows, { onConflict: "key" });
+
+      button.disabled = false;
+
+      if (error) {
+        message.textContent = "Erro ao guardar: " + error.message;
+        return;
+      }
+
+      message.className = "message ok-message";
+      message.textContent = "Definições guardadas. A loja já usa os novos dados.";
+    });
+
+    /* ---------- Palavra-passe ---------- */
+
+    el("passwordForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const message = el("passwordMessage");
+      const password = el("newPassword").value;
+
+      message.className = "message";
+
+      if (password.length < 8) {
+        message.textContent = "A palavra-passe deve ter pelo menos 8 caracteres.";
+        return;
+      }
+
+      if (password !== el("confirmPassword").value) {
+        message.textContent = "As palavras-passe não coincidem.";
+        return;
+      }
+
+      const { error } = await client.auth.updateUser({ password });
+
+      if (error) {
+        message.textContent = "Erro ao alterar: " + error.message;
+        return;
+      }
+
+      el("passwordForm").reset();
+      message.className = "message ok-message";
+      message.textContent = "Palavra-passe alterada com sucesso.";
+    });
+
+    /* ---------- Estado da ligação ---------- */
+
+    async function runDiagnostics() {
+      const box = el("diagnostics");
+      box.innerHTML = '<div class="diag-item">A verificar...</div>';
+
+      const checks = [
+        [ORDERS_TABLE, "Encomendas"],
+        [SETTINGS_TABLE, "Definições"],
+        ["products", "Produtos"]
+      ];
+
+      const html = [];
+
+      for (const [table, label] of checks) {
+        const { count, error } = await client
+          .from(table)
+          .select("*", { count: "exact", head: true });
+
+        html.push(error
+          ? `<div class="diag-item fail"><b>✗</b><span><strong>${label}</strong> (${escapeHTML(table)}): ${escapeHTML(error.message)}</span></div>`
+          : `<div class="diag-item ok"><b>✓</b><span><strong>${label}</strong> (${escapeHTML(table)}): ligação certa, ${count ?? 0} registo(s).</span></div>`
+        );
+      }
+
+      box.innerHTML = html.join("");
+    }
+
+    el("diagnosticsRun").addEventListener("click", runDiagnostics);
+
+    /* ---------- Ao mudar de secção ---------- */
+
+    function onViewChange(viewName) {
+      const newProductBtn = document.getElementById("newProductButton");
+
+      if (newProductBtn) {
+        newProductBtn.style.display =
+          ["dashboard", "products"].includes(viewName) ? "" : "none";
+      }
+
+      if (!client) return;
+
+      if (["dashboard", "orders", "customers", "statistics"].includes(viewName)) {
+        renderAllOrderViews();
+
+        if (Date.now() - ordersLoadedAt > 20000) loadOrders();
+      }
+
+      if (viewName === "settings") {
+        loadSettingsForm();
+        runDiagnostics();
+      }
+    }
+
+    el("logoutButton").addEventListener("click", function() {
+      orders = [];
+      ordersLoadedAt = 0;
+      ordersError = "";
+      renderAllOrderViews();
     });
 
     /* INICIAR PAINEL */
