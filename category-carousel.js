@@ -1,11 +1,14 @@
 
 /* =========================================
-   COMPLETUDE — CARROSSÉIS POR CATEGORIA
-   Integração com o script.js original
+   COMPLETUDE — CARROSSEIS POR CATEGORIA
 ========================================= */
 
 (function () {
   "use strict";
+
+  /* =====================================
+     CARTÃO DE PRODUTO
+  ===================================== */
 
   function createProductCard(product) {
     const isAvailable = product.available !== false;
@@ -58,8 +61,16 @@
   }
 
 
+  /* =====================================
+     CRIAR CARROSSEL DE UMA CATEGORIA
+  ===================================== */
+
   function createCategoryCarousel(category, products) {
-    const safeId = String(category.id).replace(/[^a-zA-Z0-9_-]/g, "");
+    const safeId = String(category.id).replace(
+      /[^a-zA-Z0-9_-]/g,
+      ""
+    );
+
     const trackId = "category-track-" + safeId;
 
     return `
@@ -115,10 +126,17 @@
   }
 
 
+  /* =====================================
+     MOSTRAR PRODUTOS E CARROSSEIS
+  ===================================== */
+
   function renderCarouselProducts() {
+
     if (!Array.isArray(window.PRODUCTS)) return;
 
-    const searchTerm = searchInput.value.toLowerCase().trim();
+    const searchTerm = searchInput.value
+      .toLowerCase()
+      .trim();
 
     const filteredProducts = window.PRODUCTS.filter(product => {
 
@@ -127,13 +145,25 @@
         product.category === activeCategory;
 
       const matchesSearch =
-        String(product.name || "").toLowerCase().includes(searchTerm) ||
-        String(product.description || "").toLowerCase().includes(searchTerm);
+        String(product.name || "")
+          .toLowerCase()
+          .includes(searchTerm) ||
+
+        String(product.description || "")
+          .toLowerCase()
+          .includes(searchTerm);
 
       return matchesCategory && matchesSearch;
     });
 
-    const selectedCategory = (window.CATEGORIES || []).find(
+
+    /* TÍTULO DO CATÁLOGO */
+
+    const categories = Array.isArray(window.CATEGORIES)
+      ? window.CATEGORIES
+      : [];
+
+    const selectedCategory = categories.find(
       category => category.id === activeCategory
     );
 
@@ -142,6 +172,9 @@
         ? "Todos os produtos"
         : selectedCategory?.name || "Produtos";
 
+
+    /* MENSAGEM DE CATÁLOGO VAZIO */
+
     emptyMessage.hidden = filteredProducts.length > 0;
 
     productList.innerHTML = "";
@@ -149,10 +182,8 @@
     if (!filteredProducts.length) return;
 
 
-    /*
-      Quando o cliente escolhe uma categoria específica
-      ou pesquisa um produto, mostramos a grelha normal.
-    */
+    /* FILTRO DE CATEGORIA OU PESQUISA:
+       MOSTRAR GRELHA NORMAL */
 
     if (activeCategory !== "todos" || searchTerm) {
 
@@ -164,14 +195,7 @@
     }
 
 
-    /*
-      Na página inicial, mostramos uma fila horizontal
-      para cada categoria.
-    */
-
-    const categories = Array.isArray(window.CATEGORIES)
-      ? window.CATEGORIES
-      : [];
+    /* MOSTRAR UM CARROSSEL POR CATEGORIA */
 
     let sections = categories.map(category => {
 
@@ -181,106 +205,118 @@
 
       if (!categoryProducts.length) return "";
 
-      return createCategoryCarousel(category, categoryProducts);
+      return createCategoryCarousel(
+        category,
+        categoryProducts
+      );
 
     }).join("");
 
 
-    /*
-      Produtos sem categoria aparecem numa secção própria.
-    */
+    /* PRODUTOS SEM CATEGORIA RECONHECIDA */
 
-    const uncategorized = filteredProducts.filter(product =>
-      !categories.some(category => category.id === product.category)
-    );
+    const uncategorized = filteredProducts.filter(product => {
+
+      return !categories.some(
+        category => category.id === product.category
+      );
+
+    });
 
     if (uncategorized.length) {
+
       sections += createCategoryCarousel(
-        { id: "outros", name: "Outros produtos" },
+        {
+          id: "outros",
+          name: "Outros produtos"
+        },
         uncategorized
       );
+
     }
+
 
     productList.innerHTML = sections;
 
 
-    /*
-      Botão VER TODOS
-    */
+    /* =================================
+       BOTÃO VER TODOS
+    ================================= */
 
-    productList.querySelectorAll("[data-see-category]").forEach(button => {
+    productList
+      .querySelectorAll("[data-see-category]")
+      .forEach(button => {
 
-      button.addEventListener("click", function () {
+        button.addEventListener("click", function () {
 
-        const categoryId = button.dataset.seeCategory;
+          const categoryId = button.dataset.seeCategory;
 
-        const categoryButton = Array.from(
-          categoryList.querySelectorAll("[data-category]")
-        ).find(item => item.dataset.category === categoryId);
-
-        if (categoryButton) {
-          categoryButton.click();
-
-          catalogSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
+          const categoryButton = Array.from(
+            categoryList.querySelectorAll("[data-category]")
+          ).find(item => {
+            return item.dataset.category === categoryId;
           });
-        }
 
-      });
+          if (categoryButton) {
 
-    });
+            categoryButton.click();
 
+            catalogSection.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
 
-    /*
-      Setas de navegação dos carrosséis
-    */
+          }
 
-    productList.querySelectorAll("[data-scroll-track]").forEach(button => {
-
-      button.addEventListener("click", function () {
-
-        const track = document.getElementById(
-          button.dataset.scrollTrack
-        );
-
-        if (!track) return;
-
-        const direction =
-          Number(button.dataset.scrollDirection) || 1;
-
-        track.scrollBy({
-          left: direction * Math.max(track.clientWidth * 0.8, 240),
-          behavior: "smooth"
         });
 
       });
 
-    });
+
+    /* =================================
+       SETAS DE NAVEGAÇÃO
+    ================================= */
+
+    productList
+      .querySelectorAll("[data-scroll-track]")
+      .forEach(button => {
+
+        button.addEventListener("click", function () {
+
+          const track = document.getElementById(
+            button.dataset.scrollTrack
+          );
+
+          if (!track) return;
+
+          const direction =
+            Number(button.dataset.scrollDirection) || 1;
+
+          track.scrollBy({
+            left: direction * Math.max(
+              track.clientWidth * 0.8,
+              240
+            ),
+            behavior: "smooth"
+          });
+
+        });
+
+      });
 
   }
 
 
-  /*
-    Substitui a função original mantendo os mesmos filtros,
-    a pesquisa e os eventos das categorias.
-  */
+  /* =====================================
+     ACTIVAR O NOVO SISTEMA
+  ===================================== */
 
   renderProducts = renderCarouselProducts;
 
-
-  /*
-    A função antiga continua ligada ao campo de pesquisa.
-    Este novo evento garante que o resultado final seja
-    apresentado com a nova renderização.
-  */
-
-  searchInput.addEventListener("input", renderCarouselProducts);
-
-
-  /*
-    Primeira apresentação
-  */
+  searchInput.addEventListener(
+    "input",
+    renderCarouselProducts
+  );
 
   renderCarouselProducts();
 
