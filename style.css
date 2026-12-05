@@ -840,3 +840,451 @@ body.detail-open .footer { padding-bottom: 90px; }
 @media (min-width: 1000px) {
   .related { padding-left: 0; padding-right: 0; }
 }
+
+
+/* =========================================
+   12. AJUSTE DE ESCALA — VISUAL MAIS COMPACTO
+   Mantém a estrutura original e melhora o
+   aproveitamento do espaço em telemóveis e PC.
+========================================= */
+
+:root {
+  --bar-height: 50px;
+}
+
+/* Cabeçalho e pesquisa */
+.top-bar {
+  gap: 3px;
+  padding: 6px 8px;
+}
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+}
+
+.search-box {
+  height: 36px;
+  border-width: 1px;
+}
+
+.search-box input {
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.search-submit {
+  flex-basis: 42px;
+}
+
+/* Faixa informativa e categorias */
+.welcome-strip {
+  gap: 12px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.categories {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.category-list {
+  gap: 7px;
+}
+
+.category-button {
+  gap: 6px;
+  padding: 3px 8px 3px 3px;
+  font-size: 13px;
+}
+
+.category-button img,
+.category-thumb {
+  width: 38px;
+  height: 46px;
+  border-radius: 6px;
+}
+
+/* Catálogo e cartões */
+.catalog {
+  padding: 8px 7px 24px;
+}
+
+.catalog-title {
+  padding: 3px 4px 8px;
+  font-size: 15px;
+}
+
+.product-grid {
+  gap: 10px 7px;
+}
+
+.product-card {
+  border-radius: 5px;
+}
+
+.product-image-container {
+  aspect-ratio: 4 / 5;
+}
+
+.color-count {
+  right: 6px;
+  bottom: 6px;
+  min-width: 23px;
+  padding: 3px 5px;
+  font-size: 10px;
+}
+
+.product-promo-label {
+  padding: 3px 6px;
+  font-size: 10px;
+}
+
+.product-info {
+  padding: 8px 8px 9px;
+}
+
+.product-info h3 {
+  font-size: 13px;
+}
+
+.product-tag {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.product-status {
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+.price-row {
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.cart-btn {
+  width: 34px;
+  height: 32px;
+}
+
+.cart-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.price-int {
+  font-size: 22px;
+}
+
+.price-unit {
+  font-size: 13px;
+}
+
+.old-price {
+  font-size: 11px;
+}
+
+.discount-chip {
+  padding: 2px 4px;
+  font-size: 10px;
+}
+
+/* Página de detalhes do produto */
+.product-detail {
+  padding-bottom: 76px;
+}
+
+.gallery-arrow {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+.gallery-counter {
+  right: 9px;
+  bottom: 9px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.detail-info {
+  padding: 12px 10px 17px;
+}
+
+.detail-price .price-int {
+  font-size: 28px;
+}
+
+.detail-price .price-unit {
+  font-size: 15px;
+}
+
+.detail-title {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.highlight-bar {
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px 10px;
+  font-size: 12px;
+}
+
+.highlight-bar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.detail-options {
+  margin-top: 15px;
+}
+
+.option-block {
+  margin-top: 15px;
+}
+
+.option-title {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.option-chips {
+  gap: 6px;
+}
+
+.option-chip {
+  min-width: 48px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.quantity-stepper button {
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
+}
+
+#detailQuantity {
+  width: 50px;
+  height: 38px;
+  font-size: 14px;
+}
+
+.info-row {
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.info-row strong {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.description-block {
+  padding-top: 13px;
+}
+
+.description-block p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Barra fixa de compra */
+.buy-bar {
+  gap: 6px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+}
+
+.buy-icon {
+  flex-basis: 40px;
+  height: 40px;
+}
+
+.buy-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+#detailOrderButton {
+  height: 44px;
+  font-size: 15px;
+}
+
+/* Vantagens */
+.benefits {
+  padding: 4px 7px 20px;
+}
+
+.benefit-list {
+  gap: 7px;
+}
+
+.benefit-list > div {
+  padding: 11px 6px;
+  border-radius: 5px;
+}
+
+.benefit-list strong {
+  font-size: 11px;
+}
+
+.benefit-list p {
+  font-size: 10px;
+}
+
+/* Janela de encomenda */
+.order-modal {
+  max-height: 90vh;
+  padding: 20px 15px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 12px 12px 0 0;
+}
+
+.close-modal {
+  width: 34px;
+  height: 34px;
+  font-size: 24px;
+}
+
+.order-modal h2 {
+  font-size: 18px;
+}
+
+.order-modal > p {
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+.selected-product {
+  padding: 11px;
+  margin-bottom: 11px;
+  font-size: 13px;
+}
+
+.selected-product p {
+  font-size: 12px;
+}
+
+.order-modal form label {
+  margin: 11px 0 5px;
+  font-size: 12px;
+}
+
+.order-modal form input,
+.order-modal form select,
+.order-modal form textarea {
+  min-height: 42px;
+  padding: 9px;
+  font-size: 14px;
+}
+
+.order-modal form textarea {
+  min-height: 70px;
+}
+
+.order-modal form button {
+  min-height: 44px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+/* Rodapé */
+.footer {
+  padding: 23px 14px 20px;
+}
+
+.footer-name {
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.footer p {
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+.footer small {
+  padding-top: 12px;
+  font-size: 10px;
+}
+
+/* Secções horizontais por categoria */
+.back-link {
+  padding: 5px 0 7px;
+  font-size: 12px;
+}
+
+.category-section {
+  margin-bottom: 18px;
+}
+
+.category-section-head {
+  gap: 8px;
+  padding: 0 4px 8px;
+}
+
+.category-section-head h2 {
+  font-size: 17px;
+}
+
+.see-all {
+  font-size: 12px;
+}
+
+.product-row {
+  gap: 7px;
+  padding-bottom: 5px;
+}
+
+.product-row .product-card {
+  flex-basis: 43%;
+  max-width: 210px;
+}
+
+.related {
+  padding: 15px 7px 7px;
+}
+
+.related-title {
+  padding: 0 4px 8px;
+  font-size: 15px;
+}
+
+/* Ecrãs maiores: cartões compactos sem perder legibilidade */
+@media (min-width: 700px) {
+  .product-grid {
+    gap: 13px 10px;
+  }
+
+  .product-row .product-card {
+    flex-basis: 205px;
+  }
+
+  .category-button {
+    font-size: 13px;
+  }
+
+  .category-button img,
+  .category-thumb {
+    width: 40px;
+    height: 48px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .product-grid {
+    gap: 14px 11px;
+  }
+
+  .product-row .product-card {
+    flex-basis: 210px;
+  }
+
+  .product-detail {
+    gap: 32px;
+    padding-top: 20px;
+  }
+}
