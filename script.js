@@ -821,16 +821,15 @@ document.addEventListener("keydown", event => {
    ENVIAR ENCOMENDA PARA WHATSAPP
 ========================================= */
 
-orderForm.addEventListener("submit", function (event) {
+
+orderForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   if (!selectedProduct) return;
 
   if (selectedProduct.available === false) {
     alert("Este produto está esgotado. Não é possível efectuar a encomenda.");
-
     closeOrderWindow();
-
     return;
   }
 
@@ -844,7 +843,6 @@ orderForm.addEventListener("submit", function (event) {
     document.getElementById("deliveryDate").value;
 
   const city = deliveryCity.value;
-
   const neighborhood = deliveryNeighborhood.value;
 
   const location =
@@ -862,11 +860,79 @@ orderForm.addEventListener("submit", function (event) {
     return;
   }
 
+  // VERIFICAR LIGAÇÃO AO SUPABASE
+  if (!window.supabaseClient) {
+    alert("Não foi possível ligar ao sistema. Tente novamente.");
+    return;
+  }
+
   const unitPrice = getEffectivePrice(selectedProduct);
   const total = unitPrice * selectedQuantity;
 
-  const message = `
+  // ABRIR UMA JANELA PARA O WHATSAPP
+  // ANTES DA OPERAÇÃO ASSÍNCRONA
+  const whatsappWindow = window.open("about:blank", "_blank");
+
+  const submitButton = orderForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "A GUARDAR ENCOMENDA...";
+  }
+
+  try {
+
+    // GUARDAR ENCOMENDA NO SUPABASE
+    const { data: savedOrder, error } =
+      await window.supabaseClient
+        .from("orders")
+        .insert({
+          customer_name: customerName,
+          customer_phone: customerPhone,
+
+          product_id: selectedProduct.id,
+          product_name: selectedProduct.name,
+
+          product_color: selectedColor || null,
+          product_size: selectedSize || null,
+
+          quantity: selectedQuantity,
+          unit_price: unitPrice,
+          total: total,
+
+          delivery_date: deliveryDate,
+          delivery_city: city,
+          delivery_neighborhood: neighborhood,
+          delivery_location: location
+        })
+        .select("order_number")
+        .single();
+
+    if (error) {
+      console.error("Erro ao guardar encomenda:", error);
+
+      if (whatsappWindow) {
+        whatsappWindow.close();
+      }
+
+      alert(
+        "Não foi possível registar a encomenda. " +
+        "Verifique a ligação e tente novamente."
+      );
+
+      return;
+    }
+
+    // NÚMERO GERADO PELA BASE DE DADOS
+    const orderNumber = savedOrder.order_number;
+
+    // MONTAR MENSAGEM DO WHATSAPP
+    const message = `
 *NOVA ENCOMENDA - COMPLETUDE*
+
+*Número da encomenda:* #${orderNumber}
 
 *Produto:* ${selectedProduct.name}
 *Cor:* ${selectedColor || "Não aplicável"}
@@ -890,14 +956,45 @@ orderForm.addEventListener("submit", function (event) {
 *Entrega:* Grátis em Maputo e Matola
 *Pagamento:* Na entrega
 
-Encomenda enviada através da loja online COMPLETUDE.
-  `.trim();
+Encomenda registada na loja online COMPLETUDE.
+    `.trim();
 
-  const whatsappURL =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-  window.open(whatsappURL, "_blank");
+    // ENCAMINHAR PARA O WHATSAPP
+    if (whatsappWindow) {
+      whatsappWindow.location.href = whatsappURL;
+    } else {
+      window.location.href = whatsappURL;
+    }
+
+    closeOrderWindow();
+
+  } catch (error) {
+
+    console.error("Erro inesperado:", error);
+
+    if (whatsappWindow) {
+      whatsappWindow.close();
+    }
+
+    alert(
+      "Ocorreu um erro ao processar a encomenda. " +
+      "Tente novamente."
+    );
+
+  } finally {
+
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "ENVIAR PEDIDO PELO WHATSAPP";
+    }
+
+  }
+
 });
+
 
 
 /* =========================================
