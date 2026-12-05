@@ -3,7 +3,32 @@
    COMPLETUDE — CONFIGURAÇÕES
 ========================================= */
 
-const WHATSAPP_NUMBER = "258879895077";
+let WHATSAPP_NUMBER = "258879895077";
+let STORE_NAME = "COMPLETUDE";
+let DELIVERY_MESSAGE = "Entrega grátis em Maputo e Matola";
+let PAYMENT_MESSAGE = "Pagamento na entrega";
+
+/* Tabela onde ficam guardadas as encomendas (ver o ficheiro supabase-tabelas.sql).
+   Se a tua tabela usar outros nomes de colunas, muda só a coluna à direita. */
+const ORDERS_TABLE = "orders";
+const SETTINGS_TABLE = "settings";
+
+const ORDER_COLUMNS = {
+  customer_name: "customer_name",
+  customer_phone: "customer_phone",
+  product_id: "product_id",
+  product_name: "product_name",
+  color: "color",
+  size: "size",
+  quantity: "quantity",
+  unit_price: "unit_price",
+  total: "total",
+  city: "city",
+  neighborhood: "neighborhood",
+  address: "address",
+  delivery_date: "delivery_date",
+  status: "status"
+};
 
 const DEFAULT_CATEGORIES = [
   { id: "calcados", name: "Calçados" },
@@ -407,7 +432,7 @@ function productCardHTML(product) {
         <div class="product-info">
           <h3>${escapeHTML(product.name)}</h3>
 
-          <p class="product-tag">Entrega grátis em Maputo e Matola</p>
+          <p class="product-tag">${escapeHTML(DELIVERY_MESSAGE)}</p>
 
           <span class="product-status ${isAvailable ? "available" : "unavailable"}">
             ${isAvailable ? "Disponível" : "Esgotado"}
@@ -1084,7 +1109,7 @@ orderForm.addEventListener("submit", function (event) {
   const total = unitPrice * selectedQuantity;
 
   const message = `
-*NOVA ENCOMENDA - COMPLETUDE*
+*NOVA ENCOMENDA - ${STORE_NAME}*
 
 *Produto:* ${selectedProduct.name}
 *Cor:* ${selectedColor || "Não aplicável"}
@@ -1108,11 +1133,28 @@ orderForm.addEventListener("submit", function (event) {
 *Entrega:* Grátis em Maputo e Matola
 *Pagamento:* Na entrega
 
-Encomenda enviada através da loja online COMPLETUDE.
+Encomenda enviada através da loja online ${STORE_NAME}.
   `.trim();
 
   const whatsappURL =
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  /* Guarda no painel admin sem esperar, para o WhatsApp abrir logo */
+  saveOrderToDatabase({
+    customerName,
+    customerPhone,
+    productId: selectedProduct.id,
+    productName: selectedProduct.name,
+    color: selectedColor || null,
+    size: selectedSize || null,
+    quantity: selectedQuantity,
+    unitPrice,
+    total,
+    city,
+    neighborhood,
+    address: location,
+    deliveryDate
+  });
 
   window.open(whatsappURL, "_blank");
 });
@@ -1120,10 +1162,83 @@ Encomenda enviada através da loja online COMPLETUDE.
 
 
 /* =========================================
+   DEFINIÇÕES DA LOJA (editadas no painel admin)
+========================================= */
+
+async function loadStoreSettings() {
+  try {
+    const { data, error } = await window.supabaseClient
+      .from(SETTINGS_TABLE)
+      .select("key, value");
+
+    if (error || !Array.isArray(data)) return;
+
+    const settings = {};
+    data.forEach(row => { if (row.value) settings[row.key] = row.value; });
+
+    if (settings.whatsapp_number) WHATSAPP_NUMBER = settings.whatsapp_number.replace(/\D/g, "");
+    if (settings.store_name) STORE_NAME = settings.store_name;
+    if (settings.delivery_message) DELIVERY_MESSAGE = settings.delivery_message;
+    if (settings.payment_message) PAYMENT_MESSAGE = settings.payment_message;
+
+    whatsappButton.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+    const strip = document.querySelectorAll(".welcome-strip span");
+    if (strip[0]) strip[0].textContent = DELIVERY_MESSAGE;
+    if (strip[1]) strip[1].textContent = PAYMENT_MESSAGE;
+
+    const highlight = document.querySelector(".highlight-bar span");
+    if (highlight) highlight.textContent = DELIVERY_MESSAGE;
+
+  } catch (error) {
+    console.warn("Definições da loja não carregadas:", error);
+  }
+}
+
+
+/* =========================================
+   GUARDAR A ENCOMENDA NO PAINEL ADMIN
+========================================= */
+
+async function saveOrderToDatabase(order) {
+  try {
+    const C = ORDER_COLUMNS;
+
+    const { error } = await window.supabaseClient
+      .from(ORDERS_TABLE)
+      .insert({
+        [C.customer_name]: order.customerName,
+        [C.customer_phone]: order.customerPhone,
+        [C.product_id]: order.productId,
+        [C.product_name]: order.productName,
+        [C.color]: order.color,
+        [C.size]: order.size,
+        [C.quantity]: order.quantity,
+        [C.unit_price]: order.unitPrice,
+        [C.total]: order.total,
+        [C.city]: order.city,
+        [C.neighborhood]: order.neighborhood,
+        [C.address]: order.address,
+        [C.delivery_date]: order.deliveryDate,
+        [C.status]: "pending"
+      });
+
+    if (error) throw error;
+
+  } catch (error) {
+    /* Não bloqueia o cliente: o pedido segue sempre pelo WhatsApp */
+    console.warn("Encomenda não guardada na base de dados:", error);
+  }
+}
+
+
+/* =========================================
    INICIALIZAÇÃO DA LOJA COM SUPABASE
 ========================================= */
 
 async function initializeStore() {
+  await loadStoreSettings();
+
   try {
     const { data, error } = await window.supabaseClient
       .from("products")
