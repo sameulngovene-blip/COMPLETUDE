@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="COMPLETUDE — Descubra calçados, electrónicos e acessórios. Compre facilmente em Maputo e Matola.">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>COMPLETUDE. | Loja Online</title>
+
+  <!-- CSS DA LOJA (estrutura estilo Shein) -->
+  <link rel="stylesheet" href="style.css?v=21">
+
+  <!-- Estilos extra: banner, logótipo e faixa de entrega.
+       Ficam aqui para não precisar de mexer no style.css -->
+  <style>
+    [hidden] { display: none !important; }
+
+    .brand-row {
+      display: flex;
+      justify-content: center;
+      padding: 8px 12px;
+      background: #fff;
+    }
+
+    .brand-row img {
+      height: 38px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-carousel {
+      position: relative;
+      width: 100%;
+      height: clamp(170px, 42vw, 480px);
+      overflow: hidden;
+      background: #f2f2f2;
+    }
+
+    .hero-slides,
+    .hero-slide { width: 100%; height: 100%; }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .6s ease;
+    }
+
+    .hero-slide.active { opacity: 1; visibility: visible; z-index: 1; }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-arrow {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      color: #111;
+      font-size: 13px;
+    }
+
+    .hero-prev { left: 10px; }
+    .hero-next { right: 10px; }
+
+    .hero-dots {
+      position: absolute;
+      z-index: 4;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,.6);
+    }
+
+    .hero-dot.active { background: #fff; outline: 1px solid rgba(0,0,0,.3); }
+
+    .footer-logo {
+      width: 140px;
+      max-height: 50px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .footer-links { display: flex; justify-content: center; gap: 22px; margin-bottom: 18px; }
+    .footer-links a { font-size: 13px; color: #ddd; }
+
+    @media (min-width: 1000px) {
+      .hero-arrow { width: 42px; height: 42px; font-size: 17px; }
+      .hero-prev { left: 24px; }
+      .hero-next { right: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRA SUPERIOR (igual à da Shein) -->
+  <header class="top-bar">
+
+    <button type="button" class="icon-button" id="backButton" aria-label="Voltar">
+      <svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg>
+    </button>
+
+    <button type="button" class="icon-button" id="menuButton" aria-label="Categorias">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+    </button>
+
+    <form class="search-box" id="searchForm" role="search">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Pesquisar produtos"
+        autocomplete="off"
+        aria-label="Pesquisar produtos"
+      >
+      <button type="submit" class="search-submit" aria-label="Pesquisar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+      </button>
+    </form>
+
+    <button type="button" class="icon-button" id="favoritesButton" aria-label="Favoritos" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.8-8 10.6-8 10.6Z" /></svg>
+    </button>
+
+    <a class="icon-button" id="whatsappButton" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M2.5 3.5h3l2.2 11h11l2-8H6.5" /><circle cx="9" cy="19.5" r="1.2" /><circle cx="17" cy="19.5" r="1.2" /></svg>
+    </a>
+
+  </header>
+
+  <main>
+
+    <!-- LOGÓTIPO, FAIXA DE ENTREGA E BANNERS (escondidos na página do produto) -->
+    <section id="welcome">
+
+      <a href="./" class="brand-row">
+        <img src="assets/logo.png" alt="COMPLETUDE">
+      </a>
+
+      <div class="welcome-strip">
+        <span>Entrega grátis em Maputo e Matola</span>
+        <span>Pagamento na entrega</span>
+      </div>
+
+      <div class="hero-carousel">
+
+        <div class="hero-slides">
+
+          <div class="hero-slide active">
+            <img src="assets/banner-mocassim.png" alt="Mocassim masculino COMPLETUDE">
+          </div>
+
+          <div class="hero-slide">
+            <img src="assets/banner-novidades.png" alt="Novidades COMPLETUDE">
+          </div>
+
+          <div class="hero-slide">
+            <img src="assets/banner-promocoes.png" alt="Promoções COMPLETUDE">
+          </div>
+
+        </div>
+
+        <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Banner anterior">&#10094;</button>
+        <button class="hero-arrow hero-next" id="heroNext" aria-label="Próximo banner">&#10095;</button>
+
+        <div class="hero-dots">
+          <button class="hero-dot active" data-slide="0" aria-label="Banner 1"></button>
+          <button class="hero-dot" data-slide="1" aria-label="Banner 2"></button>
+          <button class="hero-dot" data-slide="2" aria-label="Banner 3"></button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CATEGORIAS (fichas com miniatura) -->
+    <section class="categories" id="categorias">
+      <div id="categoryList" class="category-list"></div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalog" id="catalogo">
+
+      <h1 id="catalogTitle" class="catalog-title">Todos os produtos</h1>
+
+      <div id="productList" class="product-grid"></div>
+
+      <p class="empty-message" id="emptyMessage" hidden>
+        Não encontramos produtos nesta categoria.
+      </p>
+
+    </section>
+
+    <!-- DETALHES DO PRODUTO -->
+    <section class="product-detail" id="productDetail" hidden>
+
+      <div class="detail-gallery" id="detailGallery"></div>
+
+      <div class="detail-info">
+
+        <div class="detail-price" id="detailPrice"></div>
+
+        <h2 id="detailName" class="detail-title"></h2>
+
+        <div class="highlight-bar">
+          <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg>
+          <span>Entrega grátis em Maputo e Matola</span>
+        </div>
+
+        <div id="detailColors" class="detail-options"></div>
+        <div id="detailSizes" class="detail-options"></div>
+
+        <div class="option-block">
+          <div class="option-title">Quantidade</div>
+          <div class="quantity-stepper">
+            <button type="button" id="quantityMinus" aria-label="Diminuir">−</button>
+            <input type="number" id="detailQuantity" min="1" value="1" inputmode="numeric">
+            <button type="button" id="quantityPlus" aria-label="Aumentar">+</button>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span>Entrega para</span>
+          <strong>Maputo e Matola</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Pagamento</span>
+          <strong>Na entrega</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Atendimento</span>
+          <strong>Pelo WhatsApp</strong>
+        </div>
+
+        <div class="description-block">
+          <div class="option-title">Descrição</div>
+          <p id="detailDescription"></p>
+        </div>
+
+      </div>
+
+      <!-- BARRA INFERIOR FIXA: loja, favorito, fazer o pedido -->
+      <div class="buy-bar">
+
+        <a class="buy-icon" href="./#catalogo" aria-label="Loja">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5V20h16V9.5M9 20v-5h6v5" /></svg>
+        </a>
+
+        <button type="button" class="buy-icon" id="detailFavorite" aria-label="Favorito" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.8-8 10.6-8 10.6Z" /></svg>
+        </button>
+
+        <button type="button" id="detailOrderButton">Fazer o pedido</button>
+
+      </div>
+
+    </section>
+
+    <!-- VANTAGENS -->
+    <section class="benefits">
+
+      <div class="benefit-list">
+
+        <div>
+          <strong>Entrega grátis</strong>
+          <p>Em Maputo e Matola.</p>
+        </div>
+
+        <div>
+          <strong>Pagamento na entrega</strong>
+          <p>Pague quando receber.</p>
+        </div>
+
+        <div>
+          <strong>Encomenda fácil</strong>
+          <p>Pedido pelo WhatsApp.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- POP-UP DE ENCOMENDA -->
+  <section class="order-overlay" id="pedido" hidden aria-hidden="true">
+
+    <div class="order-backdrop" id="orderBackdrop"></div>
+
+    <div class="order-modal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+
+      <button type="button" id="closeOrderModal" class="close-modal" aria-label="Fechar">×</button>
+
+      <h2 id="orderModalTitle">Finalize o seu pedido</h2>
+
+      <p>Preencha os seus dados para confirmar a encomenda pelo WhatsApp.</p>
+
+      <div class="selected-product" id="selectedProduct"></div>
+
+      <form id="orderForm">
+
+        <label for="name">Nome completo</label>
+        <input type="text" id="name" required placeholder="O seu nome" autocomplete="name">
+
+        <label for="phone">Número de telefone</label>
+        <input type="tel" id="phone" required placeholder="Ex.: 84xxxxxxx" autocomplete="tel">
+
+        <label for="deliveryDate">Dia preferido para receber</label>
+        <input type="date" id="deliveryDate" required>
+
+        <label for="deliveryCity">Cidade de entrega</label>
+        <select id="deliveryCity" required>
+          <option value="">Seleccione a cidade</option>
+          <option value="Cidade de Maputo">Cidade de Maputo</option>
+          <option value="Cidade da Matola">Cidade da Matola</option>
+        </select>
+
+        <label for="deliveryNeighborhood">Bairro</label>
+        <select id="deliveryNeighborhood" required disabled>
+          <option value="">Primeiro seleccione a cidade</option>
+        </select>
+
+        <label for="location">Rua e ponto de referência</label>
+        <textarea
+          id="location"
+          required
+          placeholder="Ex.: Rua, quarteirão, perto da escola ou outro ponto de referência"
+        ></textarea>
+
+        <button type="submit">Enviar pedido pelo WhatsApp</button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <img src="assets/logo.png" alt="COMPLETUDE" class="footer-logo">
+
+    <p>Estilo, qualidade e confiança.</p>
+
+    <div class="footer-links">
+      <a href="./#categorias">Categorias</a>
+      <a href="./#catalogo">Produtos</a>
+    </div>
+
+    <small>© 2026 COMPLETUDE. Todos os direitos reservados.</small>
+
+  </footer>
+
+  <!-- FICHEIROS JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=1"></script>
+  <script src="products.js?v=3"></script>
+  <script src="script.js?v=10"></script>
+
+</body>
+</html>
