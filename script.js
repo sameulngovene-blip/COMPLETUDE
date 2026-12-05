@@ -963,11 +963,7 @@ Encomenda registada na loja online COMPLETUDE.
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
     // ENCAMINHAR PARA O WHATSAPP
-    if (whatsappWindow) {
-      whatsappWindow.location.href = whatsappURL;
-    } else {
-      window.location.href = whatsappURL;
-    }
+    window.location.assign(whatsappURL);
 
     closeOrderWindow();
 
