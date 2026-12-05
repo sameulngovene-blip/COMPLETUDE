@@ -648,8 +648,47 @@ favoritesButton.addEventListener("click", () => {
 
 
 /* =========================================
-   OPÇÕES DOS PRODUTOS (botões, como na Shein)
+   OPÇÕES DOS PRODUTOS — TAMANHOS E CORES
 ========================================= */
+
+function getColorSwatch(value) {
+  const raw = String(value || "").trim();
+  const normalized = raw.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ");
+
+  const colorMap = {
+    "preto": "#171717", "black": "#171717",
+    "branco": "#ffffff", "white": "#ffffff",
+    "azul": "#2563eb", "azul claro": "#60a5fa",
+    "azul escuro": "#1e3a8a", "azul marinho": "#172554",
+    "navy": "#172554", "blue": "#2563eb",
+    "vermelho": "#dc2626", "red": "#dc2626",
+    "verde": "#16a34a", "verde escuro": "#166534",
+    "green": "#16a34a",
+    "amarelo": "#facc15", "yellow": "#facc15",
+    "laranja": "#f97316", "orange": "#f97316",
+    "rosa": "#ec4899", "pink": "#ec4899",
+    "roxo": "#9333ea", "purple": "#9333ea",
+    "lilas": "#c4b5fd", "lilás": "#c4b5fd",
+    "castanho": "#8b5e3c", "marrom": "#8b5e3c",
+    "brown": "#8b5e3c", "bege": "#d6c3a5", "beige": "#d6c3a5",
+    "cinzento": "#9ca3af", "cinza": "#9ca3af", "gray": "#9ca3af",
+    "prateado": "#c0c0c0", "silver": "#c0c0c0",
+    "dourado": "#d4af37", "gold": "#d4af37",
+    "creme": "#f5f0df", "nude": "#d8b69a",
+    "vinho": "#722f37", "bordo": "#800020",
+    "turquesa": "#40e0d0", "multicolor": "conic-gradient(#ef4444,#eab308,#22c55e,#3b82f6,#a855f7,#ef4444)"
+  };
+
+  if (/^#[0-9a-f]{3,8}$/i.test(raw) ||
+      /^(rgb|hsl)a?\(/i.test(raw) ||
+      /^var\(--[a-z0-9-]+\)$/i.test(raw)) return raw;
+
+  return colorMap[normalized] || raw;
+}
 
 function createProductOptions(containerId, labelText, options, onSelect) {
   const container = document.getElementById(containerId);
@@ -660,19 +699,34 @@ function createProductOptions(containerId, labelText, options, onSelect) {
     return;
   }
 
+  const isColor = containerId === "detailColors";
   container.hidden = false;
+  container.classList.toggle("color-options", isColor);
+  container.classList.toggle("size-options", !isColor);
 
   container.innerHTML = `
     <div class="option-title">
-      ${labelText}:<span class="option-current"></span>
+      ${labelText}: <span class="option-current">Seleccione</span>
     </div>
-
-    <div class="option-chips">
-      ${options.map(option => `
-        <button type="button" class="option-chip" data-value="${escapeHTML(option)}">
-          ${escapeHTML(option)}
-        </button>
-      `).join("")}
+    <div class="option-chips ${isColor ? "color-chips" : "size-chips"}">
+      ${options.map(option => {
+        const value = String(option);
+        const safeValue = escapeHTML(value);
+        if (isColor) {
+          return `
+            <button type="button" class="option-chip color-chip"
+              data-value="${safeValue}" aria-label="Cor ${safeValue}"
+              title="${safeValue}">
+              <span class="color-swatch" style="--swatch-color:${escapeHTML(getColorSwatch(value))}"></span>
+              <span class="color-name">${safeValue}</span>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" class="option-chip size-chip"
+            data-value="${safeValue}">${safeValue}</button>
+        `;
+      }).join("")}
     </div>
   `;
 
@@ -682,8 +736,8 @@ function createProductOptions(containerId, labelText, options, onSelect) {
     chip.addEventListener("click", () => {
       container.querySelectorAll(".option-chip").forEach(item => {
         item.classList.toggle("selected", item === chip);
+        item.setAttribute("aria-pressed", String(item === chip));
       });
-
       current.textContent = chip.dataset.value;
       onSelect(chip.dataset.value);
     });
