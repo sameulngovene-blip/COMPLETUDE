@@ -1,11 +1,13 @@
-/* COMPLETUDE — CARROSSÉIS DE PRODUTOS
-   Este ficheiro é complementar ao style.css actual.
-   Não substitui nem apaga os estilos existentes.
-*/
+
+/* =========================================
+   COMPLETUDE — CARROSSEIS POR CATEGORIA
+========================================= */
 
 .category-carousel-section {
-  margin: 0 0 42px;
+  grid-column: 1 / -1;
+  width: 100%;
   min-width: 0;
+  margin: 0 0 42px;
 }
 
 .category-carousel-heading {
@@ -17,6 +19,7 @@
 }
 
 .category-carousel-heading h3 {
+  margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(20px, 2.2vw, 27px);
   font-weight: 400;
@@ -39,6 +42,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   padding: 8px 4px;
+  cursor: pointer;
 }
 
 .category-arrow {
@@ -64,6 +68,8 @@
 .category-carousel-track {
   display: flex;
   gap: 16px;
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
@@ -94,12 +100,14 @@
   padding: 10px 0;
 }
 
+/* TABLETS */
 @media (max-width: 900px) {
   .category-carousel-track .product-card {
     flex-basis: calc((100% - 32px) / 3);
   }
 }
 
+/* TELEMÓVEIS */
 @media (max-width: 600px) {
   .category-carousel-section {
     margin-bottom: 32px;
@@ -137,6 +145,7 @@
   }
 }
 
+/* TELEMÓVEIS PEQUENOS */
 @media (max-width: 380px) {
   .category-carousel-track .product-card {
     flex-basis: 55%;
