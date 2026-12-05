@@ -19,24 +19,18 @@
 
     .brand-row {
       display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
+      justify-content: center;
+      padding: 8px 12px;
       background: #fff;
-      text-decoration: none;
-      color: #171717;
     }
 
     .brand-row img {
       height: 38px;
       width: auto;
-      max-width: 90px;
+      max-width: 180px;
       object-fit: contain;
       display: block;
     }
-
-    #storeBrandName { font-size: 19px; font-weight: 800; letter-spacing: 1.5px; }
 
     .hero-carousel {
       position: relative;
@@ -153,8 +147,13 @@
       <svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.8-8 10.6-8 10.6Z" /></svg>
     </button>
 
+    <button type="button" class="icon-button cart-header-button" id="cartButton" aria-label="Abrir carrinho">
+      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+      <span id="cartCount" class="cart-count" hidden>0</span>
+    </button>
+
     <a class="icon-button" id="whatsappButton" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M2.5 3.5h3l2.2 11h11l2-8H6.5" /><circle cx="9" cy="19.5" r="1.2" /><circle cx="17" cy="19.5" r="1.2" /></svg>
+      <svg viewBox="0 0 24 24"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l1-4.8a8.4 8.4 0 1 1 16.5-3.5Z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1-.1-2.3-.7-3.7-1.9-1.2-1-2.1-2.4-2.4-3.4-.3-1 .1-1.9.6-2.6Z"/></svg>
     </a>
 
   </header>
@@ -164,9 +163,8 @@
     <!-- LOGÓTIPO, FAIXA DE ENTREGA E BANNERS (escondidos na página do produto) -->
     <section id="welcome">
 
-      <a href="./" class="brand-row" aria-label="Página inicial COMPLETUDE">
-        <img src="assets/logo.png" alt="Logótipo COMPLETUDE" id="storeLogoHeader">
-        <span id="storeBrandName">COMPLETUDE</span>
+      <a href="./" class="brand-row">
+        <img id="storeLogoHeader" src="assets/logo.png" alt="COMPLETUDE"><span id="storeBrandName">COMPLETUDE</span>
       </a>
 
       <div class="welcome-strip">
@@ -296,6 +294,7 @@
           <svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.8-8 10.6-8 10.6Z" /></svg>
         </button>
 
+        <button type="button" id="detailAddCartButton" class="detail-add-cart-button">Adicionar ao carrinho</button>
         <button type="button" id="detailOrderButton">Fazer o pedido</button>
 
       </div>
@@ -381,10 +380,27 @@
 
   </section>
 
+  <!-- CARRINHO DE COMPRAS -->
+  <section class="cart-overlay" id="cartOverlay" hidden aria-hidden="true">
+    <button type="button" class="cart-backdrop" id="cartBackdrop" aria-label="Fechar carrinho"></button>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-drawer-head">
+        <div><h2 id="cartTitle">O meu carrinho</h2><p id="cartSubtitle">Os teus produtos seleccionados</p></div>
+        <button type="button" id="closeCart" class="cart-close" aria-label="Fechar">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-drawer-foot">
+        <div class="cart-total-row"><span>Total</span><strong id="cartTotal">0 Mts</strong></div>
+        <button type="button" id="cartCheckoutButton" class="cart-checkout-button">Finalizar encomenda</button>
+        <p>Pagamento na entrega · Encomenda pelo WhatsApp</p>
+      </div>
+    </aside>
+  </section>
+
   <!-- RODAPÉ -->
   <footer class="footer">
 
-    <img src="assets/logo.png" alt="Logótipo COMPLETUDE" class="footer-logo" id="storeLogoFooter">
+    <img id="storeLogoFooter" src="assets/logo.png" alt="COMPLETUDE" class="footer-logo">
 
     <p>Estilo, qualidade e confiança.</p>
 
@@ -399,7 +415,7 @@
 
   <!-- FICHEIROS JAVASCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=2"></script>
+  <script src="supabase-config.js?v=1"></script>
   <script src="products.js?v=3"></script>
   <script src="script.js?v=12"></script>
 

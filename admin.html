@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Painel Administrativo | COMPLETUDE</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=2"></script>
+  <script src="supabase-config.js?v=1"></script>
 
   <style>
     :root {
@@ -26,20 +26,6 @@
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .hidden { display: none !important; }
-
-
-    /* PERSONALIZAÇÃO DA LOJA */
-    .custom-preview { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; }
-    .custom-preview img { width:110px; height:64px; object-fit:contain; border:1px solid var(--border); border-radius:7px; background:#f7f7f7; padding:5px; }
-    .banner-admin-list { display:grid; gap:10px; margin-top:14px; }
-    .banner-admin-item { display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:8px; padding:9px; min-width:0; }
-    .banner-admin-item img { width:105px; height:62px; object-fit:cover; border-radius:5px; background:#eee; flex-shrink:0; }
-    .banner-admin-item .banner-admin-actions { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
-    .banner-admin-item button, .small-outline-button { border:1px solid var(--border); background:#fff; border-radius:6px; padding:7px 9px; }
-    .color-field { display:flex; align-items:center; gap:10px; }
-    .color-field input[type=color] { width:58px; height:42px; padding:3px; border:1px solid var(--border); border-radius:7px; background:#fff; }
-    .help-success { color:var(--success); }
-    @media(max-width:600px) { .banner-admin-item { align-items:flex-start; flex-wrap:wrap; } .banner-admin-item .banner-admin-actions { margin-left:0; width:100%; } }
 
     /* LOGIN */
     #loginPage {
@@ -323,6 +309,81 @@
       .order-grid { grid-template-columns: 1fr; }
       .ord-toolbar select, .ord-toolbar .secondary-button { flex: 1; }
     }
+
+
+    /* =========================================
+       DASHBOARD — REORGANIZAÇÃO VISUAL
+    ========================================= */
+    #view-dashboard.active-view { display: block; }
+    #view-dashboard .dashboard-note {
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      min-height: 142px; padding: 25px 30px; margin: 0 0 25px; overflow: hidden;
+      border: 1px solid #dce7df; border-radius: 14px;
+      background: linear-gradient(115deg, #eef5f0 0%, #f8faf8 70%, #e8f0eb 100%);
+      color: #20372a;
+    }
+    #view-dashboard .dashboard-note > div { position: relative; z-index: 1; max-width: 620px; }
+    .dashboard-eyebrow { display: block; margin-bottom: 8px; color: #8b754d; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+    #view-dashboard .dashboard-note h2 { margin: 0 0 7px; font-size: clamp(21px, 2.4vw, 29px); letter-spacing: -.6px; }
+    #view-dashboard .dashboard-note p { margin: 0; color: #64736a; font-size: 13px; line-height: 1.6; }
+    .dashboard-note-mark { position: absolute; right: 32px; top: 50%; transform: translateY(-56%); color: rgba(31,62,44,.07); font-family: Georgia,serif; font-size: 145px; line-height: 1; font-weight: bold; }
+    .dashboard-section-title { margin: 22px 0 12px; color: #68736c; font-size: 11px; font-weight: 800; letter-spacing: 1.25px; text-transform: uppercase; }
+    #view-dashboard .stats { gap: 13px; margin-bottom: 20px; }
+    #view-dashboard .stat-card {
+      position: relative; min-height: 104px; padding: 18px 18px 16px 20px; overflow: hidden;
+      border: 1px solid #e7ebe7; border-radius: 11px; background: #fff;
+      box-shadow: 0 3px 12px rgba(25,45,32,.035); transition: transform .18s ease, box-shadow .18s ease;
+    }
+    #view-dashboard .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(25,45,32,.07); }
+    #view-dashboard .stat-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #9aaf9f; }
+    #view-dashboard .stats:first-of-type .stat-card:nth-child(2)::before { background: #3b9464; }
+    #view-dashboard .stats:first-of-type .stat-card:nth-child(3)::before { background: #d18a7c; }
+    #view-dashboard .stats:first-of-type .stat-card:nth-child(4)::before { background: #c5a05d; }
+    #view-dashboard .stat-card span { display: block; color: #778078; font-size: 11px; font-weight: 600; line-height: 1.4; }
+    #view-dashboard .stat-card strong { margin-top: 12px; color: #23372b; font-size: clamp(22px, 2vw, 28px); font-weight: 750; letter-spacing: -.6px; }
+    #view-dashboard > .panel { padding: 21px; border: 1px solid #e7ebe7; border-radius: 12px; box-shadow: 0 3px 12px rgba(25,45,32,.03); }
+    #view-dashboard > .panel h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 15px; color: #2d3931; font-size: 15px; }
+    #view-dashboard > .panel h2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c49a52; }
+    #view-dashboard .recent-product { padding: 12px; border-color: #edf0ed; border-radius: 8px; }
+    #view-dashboard .secondary-button { padding: 10px 14px; border: 1px solid #e1e7e1; background: #f7f9f7; color: #34483a; font-size: 12px; font-weight: 700; }
+    #view-statistics .panel { border-radius: 12px; box-shadow: 0 3px 12px rgba(25,45,32,.03); }
+    #view-statistics .stat-card { border-radius: 11px; box-shadow: 0 3px 12px rgba(25,45,32,.035); }
+    #view-statistics .chart { min-height: 220px; padding: 14px 8px 5px; border-radius: 9px; background: linear-gradient(180deg,#fbfcfb,#fff); }
+    #view-statistics .chart-bar { background: linear-gradient(180deg,#73947d,#294b37); border-radius: 5px 5px 2px 2px; }
+    #view-statistics .hbar-track { height: 9px; background: #edf1ed; }
+    #view-statistics .hbar-fill { background: linear-gradient(90deg,#c6a46b,#8d744b); }
+    @media (min-width: 1100px) {
+      #view-dashboard.active-view { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 18px; align-items: start; }
+      #view-dashboard .dashboard-note, #view-dashboard .dashboard-section-title, #view-dashboard .stats { grid-column: 1 / -1; }
+      #view-dashboard > .panel { min-width: 0; }
+    }
+    @media (max-width: 700px) {
+      #view-dashboard .dashboard-note { min-height: 126px; padding: 20px 17px; border-radius: 11px; }
+      .dashboard-note-mark { right: 8px; font-size: 105px; }
+      #view-dashboard .dashboard-note h2 { font-size: 21px; }
+      #view-dashboard .dashboard-note p { max-width: 250px; font-size: 12px; }
+      #view-dashboard .stats { gap: 9px; }
+      #view-dashboard .stat-card { min-height: 91px; padding: 13px 11px 12px 14px; }
+      #view-dashboard .stat-card span { font-size: 10px; }
+      #view-dashboard .stat-card strong { margin-top: 9px; font-size: 21px; }
+      #view-dashboard > .panel { padding: 15px; }
+    }
+
+    .settings-extra-grid { display:grid; grid-template-columns: minmax(0,2fr) minmax(130px,1fr) minmax(130px,1fr); gap:14px; margin:18px 0; }
+    .settings-extra-grid input[type="color"] { width:100%; height:43px; padding:4px; border:1px solid var(--border); border-radius:7px; background:#fff; }
+    .settings-logo-preview { display:block; max-width:190px; max-height:76px; object-fit:contain; margin-top:10px; padding:8px; border:1px solid var(--border); border-radius:7px; background:#fff; }
+    .settings-banner-manager { margin:20px 0; padding:16px; border:1px solid var(--border); border-radius:10px; background:#fbfcfb; }
+    .settings-banner-heading h3 { font-size:15px; margin-bottom:5px; }
+    .settings-banner-heading p { color:var(--muted); font-size:12px; line-height:1.5; margin-bottom:12px; }
+    .settings-banner-list { display:grid; gap:9px; }
+    .settings-banner-item { display:flex; align-items:center; gap:10px; padding:9px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+    .settings-banner-item img { width:82px; height:48px; object-fit:cover; border-radius:5px; background:#f1f3f1; }
+    .settings-banner-meta { flex:1; min-width:0; font-size:12px; }
+    .settings-banner-meta strong { display:block; overflow-wrap:anywhere; }
+    .settings-banner-meta label { display:flex; align-items:center; gap:6px; margin-top:5px; color:var(--muted); font-size:11px; }
+    .settings-banner-actions { display:flex; gap:4px; flex-wrap:wrap; }
+    .settings-banner-actions button { border:1px solid var(--border); background:#fff; border-radius:5px; padding:6px 8px; font-size:11px; }
+    @media(max-width:700px) { .settings-extra-grid { grid-template-columns:1fr 1fr; } .settings-extra-grid .field:first-child { grid-column:1/-1; } .settings-banner-item { align-items:flex-start; flex-wrap:wrap; } .settings-banner-actions { margin-left:auto; } }
   </style>
 </head>
 <body>
@@ -403,15 +464,17 @@
         <!-- DASHBOARD -->
         <section class="admin-view active-view" id="view-dashboard">
           <div class="dashboard-note">
-            Bem-vindo ao painel administrativo da COMPLETUDE. Aqui podes acompanhar
-            os produtos da loja e aceder rapidamente à sua gestão.
+            <div><span class="dashboard-eyebrow">CENTRO DE CONTROLO</span><h2>Bem-vindo à COMPLETUDE</h2><p>Acompanha o desempenho da tua loja e gere as operações num só lugar.</p></div>
+            <span class="dashboard-note-mark">C</span>
           </div>
+          <h3 class="dashboard-section-title">Resumo dos produtos</h3>
           <div class="stats">
             <div class="stat-card"><span>Total de produtos</span><strong id="totalProducts">0</strong></div>
             <div class="stat-card"><span>Produtos disponíveis</span><strong id="availableProducts">0</strong></div>
             <div class="stat-card"><span>Produtos indisponíveis</span><strong id="unavailableProducts">0</strong></div>
             <div class="stat-card"><span>Categorias utilizadas</span><strong id="categoryCount">0</strong></div>
           </div>
+          <h3 class="dashboard-section-title">Resumo das encomendas</h3>
           <div class="stats">
             <div class="stat-card"><span>Encomendas pendentes</span><strong id="dashPending">0</strong></div>
             <div class="stat-card"><span>Encomendas hoje</span><strong id="dashToday">0</strong></div>
@@ -698,47 +761,34 @@
                 </div>
               </div>
 
+              <div class="settings-extra-grid">
+                <div class="field">
+                  <label for="settingLogoFile">Logótipo da loja</label>
+                  <input type="file" id="settingLogoFile" accept="image/*">
+                  <small class="help-text">A imagem será apresentada no cabeçalho e no rodapé da loja.</small>
+                  <img id="settingLogoPreview" class="settings-logo-preview" alt="Pré-visualização do logótipo" hidden>
+                </div>
+                <div class="field">
+                  <label for="settingOrderColor">Cor dos botões de encomenda</label>
+                  <input type="color" id="settingOrderColor" value="#198754">
+                </div>
+                <div class="field">
+                  <label for="settingAccentColor">Cor de destaque</label>
+                  <input type="color" id="settingAccentColor" value="#c49a52">
+                </div>
+              </div>
+
+              <div class="settings-banner-manager">
+                <div class="settings-banner-heading"><div><h3>Banners da página inicial</h3><p>Adiciona imagens, activa, desactiva ou altera a ordem de apresentação.</p></div></div>
+                <div class="field"><label for="settingBannerFiles">Adicionar banners</label><input type="file" id="settingBannerFiles" accept="image/*" multiple></div>
+                <div id="settingsBannerList" class="settings-banner-list"><p class="help-text">Ainda não existem banners personalizados.</p></div>
+              </div>
+
               <div class="form-actions">
                 <button type="submit" class="primary-button" id="settingsSave">Guardar definições</button>
               </div>
               <p id="settingsMessage" class="message"></p>
             </form>
-          </section>
-
-          <section class="panel">
-            <h2>Logótipo e identidade visual</h2>
-            <form id="visualIdentityForm">
-              <div class="form-grid">
-                <div class="field full-field">
-                  <label for="settingLogoFile">Logótipo da COMPLETUDE</label>
-                  <input type="file" id="settingLogoFile" accept="image/*">
-                  <small class="help-text">Imagem que aparece no cabeçalho e no rodapé da loja.</small>
-                  <div class="custom-preview"><img id="settingLogoPreview" alt="Pré-visualização do logótipo" src="assets/logo.png"><span id="settingLogoStatus">Logótipo actual</span></div>
-                </div>
-                <div class="field">
-                  <label for="settingOrderColor">Cor do botão de encomenda / WhatsApp</label>
-                  <div class="color-field"><input type="color" id="settingOrderColor" value="#25D366"><span id="settingOrderColorText">#25D366</span></div>
-                </div>
-                <div class="field">
-                  <label for="settingAccentColor">Cor de destaque da loja</label>
-                  <div class="color-field"><input type="color" id="settingAccentColor" value="#172d25"><span id="settingAccentColorText">#172D25</span></div>
-                </div>
-              </div>
-              <div class="form-actions"><button type="submit" class="primary-button" id="visualIdentitySave">Guardar identidade e cores</button></div>
-              <p id="visualIdentityMessage" class="message"></p>
-            </form>
-          </section>
-
-          <section class="panel">
-            <h2>Banners da página inicial</h2>
-            <p class="help-text">Adiciona imagens ao carrossel, altera a ordem ou remove banners. Recomenda-se imagens horizontais.</p>
-            <div class="field" style="margin-top:14px">
-              <label for="settingBannerFiles">Adicionar banners</label>
-              <input type="file" id="settingBannerFiles" accept="image/*" multiple>
-            </div>
-            <button type="button" class="primary-button" id="uploadBannersButton">Adicionar banners seleccionados</button>
-            <p id="bannersMessage" class="message"></p>
-            <div id="bannerAdminList" class="banner-admin-list"><p class="help-text">A carregar banners...</p></div>
           </section>
 
           <section class="panel">
@@ -2268,206 +2318,127 @@ console.log("SUPABASE:", window.supabaseClient);
       delivery_message: "settingDelivery",
       payment_message: "settingPayment"
     };
+    let settingsLogoUrl = "";
+    let settingsBanners = [];
+
+    function renderSettingsBanners() {
+      const box = el("settingsBannerList");
+      if (!settingsBanners.length) {
+        box.innerHTML = '<p class="help-text">Ainda não existem banners personalizados.</p>';
+        return;
+      }
+      box.innerHTML = settingsBanners.map((banner, index) => `
+        <div class="settings-banner-item" data-banner-index="${index}">
+          <img src="${escapeHTML(banner.url)}" alt="${escapeHTML(banner.alt || "Banner")}">
+          <div class="settings-banner-meta"><strong>${escapeHTML(banner.alt || "Banner " + (index + 1))}</strong><label><input type="checkbox" data-banner-active ${banner.active !== false ? "checked" : ""}> Mostrar na loja</label></div>
+          <div class="settings-banner-actions"><button type="button" data-banner-action="up">↑</button><button type="button" data-banner-action="down">↓</button><button type="button" data-banner-action="delete">Remover</button></div>
+        </div>
+      `).join("");
+    }
+
+    async function uploadStoreImage(file, folder) {
+      const cleanName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
+      const path = `store-assets/${folder}-${Date.now()}-${cleanName}`;
+      const { error } = await client.storage.from(BUCKET_NAME).upload(path, file, {
+        upsert: true,
+        contentType: file.type || "image/jpeg",
+        cacheControl: "3600"
+      });
+      if (error) throw error;
+      return client.storage.from(BUCKET_NAME).getPublicUrl(path).data.publicUrl;
+    }
+
+    el("settingLogoFile").addEventListener("change", function() {
+      const file = this.files && this.files[0];
+      const preview = el("settingLogoPreview");
+      if (!file) return;
+      preview.src = URL.createObjectURL(file);
+      preview.hidden = false;
+    });
+
+    el("settingsBannerList").addEventListener("click", function(event) {
+      const button = event.target.closest("[data-banner-action]");
+      if (!button) return;
+      const row = button.closest("[data-banner-index]");
+      const index = Number(row.dataset.bannerIndex);
+      const action = button.dataset.bannerAction;
+      if (action === "delete") settingsBanners.splice(index, 1);
+      if (action === "up" && index > 0) [settingsBanners[index - 1], settingsBanners[index]] = [settingsBanners[index], settingsBanners[index - 1]];
+      if (action === "down" && index < settingsBanners.length - 1) [settingsBanners[index + 1], settingsBanners[index]] = [settingsBanners[index], settingsBanners[index + 1]];
+      renderSettingsBanners();
+    });
+
+    el("settingsBannerList").addEventListener("change", function(event) {
+      if (!event.target.matches("[data-banner-active]")) return;
+      const row = event.target.closest("[data-banner-index]");
+      const banner = settingsBanners[Number(row.dataset.bannerIndex)];
+      if (banner) banner.active = event.target.checked;
+    });
 
     async function loadSettingsForm() {
       const message = el("settingsMessage");
       message.className = "message";
       message.textContent = "";
-
       const { data, error } = await client.from(SETTINGS_TABLE).select("*");
-
       if (error) {
-        message.textContent =
-          'Não foi possível ler a tabela "' + SETTINGS_TABLE + '": ' + error.message;
+        message.textContent = 'Não foi possível ler a tabela "' + SETTINGS_TABLE + '": ' + error.message;
         return;
       }
-
-      (data || []).forEach(row => {
-        const fieldId = SETTING_FIELDS[row.key];
-        if (fieldId) el(fieldId).value = row.value ?? "";
-      });
+      const values = {};
+      (data || []).forEach(row => { values[row.key] = row.value; });
+      Object.entries(SETTING_FIELDS).forEach(([key, fieldId]) => { el(fieldId).value = values[key] ?? ""; });
+      settingsLogoUrl = values.logo_url || "";
+      if (settingsLogoUrl) { el("settingLogoPreview").src = settingsLogoUrl; el("settingLogoPreview").hidden = false; }
+      el("settingOrderColor").value = /^#[0-9a-f]{6}$/i.test(values.order_button_color || "") ? values.order_button_color : "#198754";
+      el("settingAccentColor").value = /^#[0-9a-f]{6}$/i.test(values.accent_color || "") ? values.accent_color : "#c49a52";
+      try { settingsBanners = values.banners_json ? JSON.parse(values.banners_json) : []; } catch (_) { settingsBanners = []; }
+      if (!Array.isArray(settingsBanners)) settingsBanners = [];
+      renderSettingsBanners();
     }
 
     el("settingsForm").addEventListener("submit", async function(event) {
       event.preventDefault();
-
       const message = el("settingsMessage");
       const button = el("settingsSave");
-
       const whatsapp = el("settingWhatsapp").value.replace(/\D/g, "");
-
       if (el("settingWhatsapp").value.trim() && whatsapp.length < 9) {
         message.className = "message";
         message.textContent = "O número de WhatsApp parece incompleto.";
         return;
       }
-
       el("settingWhatsapp").value = whatsapp;
-
-      const rows = Object.entries(SETTING_FIELDS).map(([key, fieldId]) => ({
-        key,
-        value: el(fieldId).value.trim(),
-        updated_at: new Date().toISOString()
-      }));
-
       button.disabled = true;
       message.className = "message";
-      message.textContent = "A guardar...";
-
-      const { error } = await client.from(SETTINGS_TABLE).upsert(rows, { onConflict: "key" });
-
-      button.disabled = false;
-
-      if (error) {
-        message.textContent = "Erro ao guardar: " + error.message;
-        return;
-      }
-
-      message.className = "message ok-message";
-      message.textContent = "Definições guardadas. A loja já usa os novos dados.";
-    });
-
-    /* ---------- Identidade visual, banners e cores ---------- */
-
-    const STORE_ASSETS_BUCKET = "store-assets";
-    let adminBanners = [];
-    let adminLogoUrl = "";
-
-    function showVisualMessage(text, isError = false) {
-      const node = el("visualIdentityMessage");
-      node.className = isError ? "message" : "message ok-message";
-      node.textContent = text;
-    }
-
-    function showBannersMessage(text, isError = false) {
-      const node = el("bannersMessage");
-      node.className = isError ? "message" : "message ok-message";
-      node.textContent = text;
-    }
-
-    async function readStoreVisualSettings() {
-      const { data, error } = await client.from(SETTINGS_TABLE).select("key,value");
-      if (error) throw error;
-      const values = Object.fromEntries((data || []).map(row => [row.key, row.value]));
-      adminLogoUrl = values.logo_url || "";
-      if (adminLogoUrl) el("settingLogoPreview").src = adminLogoUrl;
-      el("settingOrderColor").value = /^#[0-9a-f]{6}$/i.test(values.order_button_color || "") ? values.order_button_color : "#25D366";
-      el("settingAccentColor").value = /^#[0-9a-f]{6}$/i.test(values.accent_color || "") ? values.accent_color : "#172d25";
-      el("settingOrderColorText").textContent = el("settingOrderColor").value.toUpperCase();
-      el("settingAccentColorText").textContent = el("settingAccentColor").value.toUpperCase();
-      try { adminBanners = values.banners_json ? JSON.parse(values.banners_json) : []; } catch (_) { adminBanners = []; }
-      if (!Array.isArray(adminBanners)) adminBanners = [];
-      renderAdminBanners();
-    }
-
-    async function saveSettingRows(rows) {
-      const { error } = await client.from(SETTINGS_TABLE).upsert(
-        rows.map(([key, value]) => ({ key, value: String(value ?? ""), updated_at: new Date().toISOString() })),
-        { onConflict: "key" }
-      );
-      if (error) throw error;
-    }
-
-    async function uploadStoreAsset(file, prefix) {
-      const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, "-");
-      const path = `${prefix}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
-      const { error } = await client.storage.from(STORE_ASSETS_BUCKET).upload(path, file, {
-        cacheControl: "3600", upsert: false, contentType: file.type || "image/jpeg"
-      });
-      if (error) throw error;
-      const { data } = client.storage.from(STORE_ASSETS_BUCKET).getPublicUrl(path);
-      return data.publicUrl;
-    }
-
-    function renderAdminBanners() {
-      const container = el("bannerAdminList");
-      if (!adminBanners.length) {
-        container.innerHTML = '<p class="help-text">Ainda não existem banners personalizados. A loja continuará a mostrar os banners actuais até adicionares novos.</p>';
-        return;
-      }
-      container.innerHTML = adminBanners.map((banner, index) => `
-        <div class="banner-admin-item" data-banner-index="${index}">
-          <img src="${escapeHTML(banner.url)}" alt="Banner ${index + 1}">
-          <strong>Banner ${index + 1}</strong>
-          <div class="banner-admin-actions">
-            <button type="button" data-banner-up="${index}" ${index === 0 ? "disabled" : ""}>↑</button>
-            <button type="button" data-banner-down="${index}" ${index === adminBanners.length - 1 ? "disabled" : ""}>↓</button>
-            <button type="button" data-banner-remove="${index}">Remover</button>
-          </div>
-        </div>`).join("");
-      container.querySelectorAll("[data-banner-up]").forEach(button => button.addEventListener("click", async () => {
-        const n = Number(button.dataset.bannerUp); [adminBanners[n - 1], adminBanners[n]] = [adminBanners[n], adminBanners[n - 1]]; await persistBanners();
-      }));
-      container.querySelectorAll("[data-banner-down]").forEach(button => button.addEventListener("click", async () => {
-        const n = Number(button.dataset.bannerDown); [adminBanners[n + 1], adminBanners[n]] = [adminBanners[n], adminBanners[n + 1]]; await persistBanners();
-      }));
-      container.querySelectorAll("[data-banner-remove]").forEach(button => button.addEventListener("click", async () => {
-        const n = Number(button.dataset.bannerRemove); adminBanners.splice(n, 1); await persistBanners();
-      }));
-    }
-
-    async function persistBanners() {
+      message.textContent = "A guardar definições e imagens...";
       try {
-        await saveSettingRows([["banners_json", JSON.stringify(adminBanners)]]);
-        renderAdminBanners();
-        showBannersMessage("Lista de banners guardada.");
-      } catch (error) { showBannersMessage("Erro ao guardar banners: " + error.message, true); }
-    }
-
-    ["settingOrderColor", "settingAccentColor"].forEach(id => {
-      el(id).addEventListener("input", () => {
-        el(id === "settingOrderColor" ? "settingOrderColorText" : "settingAccentColorText").textContent = el(id).value.toUpperCase();
-      });
-    });
-
-    el("settingLogoFile").addEventListener("change", () => {
-      const file = el("settingLogoFile").files[0];
-      if (!file) return;
-      el("settingLogoPreview").src = URL.createObjectURL(file);
-      el("settingLogoStatus").textContent = file.name;
-    });
-
-    el("visualIdentityForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const button = el("visualIdentitySave");
-      button.disabled = true;
-      showVisualMessage("A guardar identidade visual...");
-      try {
-        const file = el("settingLogoFile").files[0];
-        if (file) adminLogoUrl = await uploadStoreAsset(file, "logo");
-        await saveSettingRows([
-          ["logo_url", adminLogoUrl],
-          ["order_button_color", el("settingOrderColor").value],
-          ["accent_color", el("settingAccentColor").value]
-        ]);
-        showVisualMessage("Identidade visual guardada. Actualiza a loja para veres as alterações.");
-        el("settingLogoFile").value = "";
-      } catch (error) { showVisualMessage("Não foi possível guardar: " + error.message, true); }
-      finally { button.disabled = false; }
-    });
-
-    el("uploadBannersButton").addEventListener("click", async () => {
-      const files = Array.from(el("settingBannerFiles").files || []);
-      if (!files.length) { showBannersMessage("Selecciona pelo menos uma imagem.", true); return; }
-      const button = el("uploadBannersButton"); button.disabled = true;
-      showBannersMessage("A carregar imagens...");
-      try {
-        for (const file of files) {
-          const url = await uploadStoreAsset(file, "banners");
-          adminBanners.push({ url, alt: file.name.replace(/\.[^.]+$/, "") });
+        const logoFile = el("settingLogoFile").files[0];
+        if (logoFile) settingsLogoUrl = await uploadStoreImage(logoFile, "logo");
+        const bannerFiles = Array.from(el("settingBannerFiles").files || []);
+        for (const file of bannerFiles) {
+          const url = await uploadStoreImage(file, "banner");
+          settingsBanners.push({ url, alt: file.name.replace(/\.[^.]+$/, ""), active: true });
         }
-        await persistBanners();
+        settingsBanners = settingsBanners.map((banner, index) => ({ ...banner, sort_order: index }));
+        const rows = Object.entries(SETTING_FIELDS).map(([key, fieldId]) => ({ key, value: el(fieldId).value.trim(), updated_at: new Date().toISOString() }));
+        rows.push(
+          { key: "logo_url", value: settingsLogoUrl, updated_at: new Date().toISOString() },
+          { key: "order_button_color", value: el("settingOrderColor").value, updated_at: new Date().toISOString() },
+          { key: "accent_color", value: el("settingAccentColor").value, updated_at: new Date().toISOString() },
+          { key: "banners_json", value: JSON.stringify(settingsBanners), updated_at: new Date().toISOString() }
+        );
+        const { error } = await client.from(SETTINGS_TABLE).upsert(rows, { onConflict: "key" });
+        if (error) throw error;
+        el("settingLogoFile").value = "";
         el("settingBannerFiles").value = "";
-      } catch (error) { showBannersMessage("Erro ao carregar banners: " + error.message, true); }
-      finally { button.disabled = false; }
+        renderSettingsBanners();
+        message.className = "message ok-message";
+        message.textContent = "Definições guardadas. A loja já usa as novas personalizações.";
+      } catch (error) {
+        message.textContent = "Erro ao guardar: " + error.message;
+      } finally {
+        button.disabled = false;
+      }
     });
-
-    const originalLoadSettingsForm = loadSettingsForm;
-    loadSettingsForm = async function() {
-      await originalLoadSettingsForm();
-      try { await readStoreVisualSettings(); }
-      catch (error) { showVisualMessage("Não foi possível carregar a personalização: " + error.message, true); }
-    };
 
     /* ---------- Palavra-passe ---------- */
 

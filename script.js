@@ -69,6 +69,15 @@ const detailColors = document.getElementById("detailColors");
 const detailSizes = document.getElementById("detailSizes");
 const detailQuantity = document.getElementById("detailQuantity");
 const detailOrderButton = document.getElementById("detailOrderButton");
+const detailAddCartButton = document.getElementById("detailAddCartButton");
+const cartButton = document.getElementById("cartButton");
+const cartCountElement = document.getElementById("cartCount");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartBackdrop = document.getElementById("cartBackdrop");
+const closeCartButton = document.getElementById("closeCart");
+const cartItemsElement = document.getElementById("cartItems");
+const cartTotalElement = document.getElementById("cartTotal");
+const cartCheckoutButton = document.getElementById("cartCheckoutButton");
 
 const orderSection = document.getElementById("pedido");
 const orderBackdrop = document.getElementById("orderBackdrop");
@@ -85,6 +94,16 @@ let selectedProduct = null;
 let selectedColor = "";
 let selectedSize = "";
 let selectedQuantity = 1;
+let isCartCheckout = false;
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("completude_cart") || "[]");
+    return Array.isArray(saved) ? saved.filter(item => item && item.productId && Number(item.quantity) > 0) : [];
+  } catch (error) { return []; }
+}
+
+let cart = loadCart();
 let activeCategory = "todos";
 let showOnlyFavorites = false;
 
@@ -768,6 +787,125 @@ document.getElementById("quantityPlus").addEventListener("click", () => {
 
 
 /* =========================================
+   CARRINHO DE COMPRAS
+========================================= */
+
+function saveCart() {
+  try { localStorage.setItem("completude_cart", JSON.stringify(cart)); } catch (error) {}
+}
+
+function cartTotal() {
+  return cart.reduce((sum, item) => sum + Number(item.unitPrice || 0) * Number(item.quantity || 0), 0);
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  if (cartCountElement) {
+    cartCountElement.textContent = count > 99 ? "99+" : String(count);
+    cartCountElement.hidden = count === 0;
+  }
+}
+
+function renderCart() {
+  if (!cartItemsElement) return;
+  if (!cart.length) {
+    cartItemsElement.innerHTML = '<div class="cart-empty"><span>🛒</span><strong>O teu carrinho está vazio</strong><p>Explora a loja e adiciona os produtos de que gostas.</p></div>';
+  } else {
+    cartItemsElement.innerHTML = cart.map((item, index) => `
+      <article class="cart-item" data-cart-index="${index}">
+        <img src="${escapeHTML(item.image || "")}" alt="${escapeHTML(item.name)}" onerror="this.style.visibility='hidden'">
+        <div class="cart-item-info">
+          <strong>${escapeHTML(item.name)}</strong>
+          <small>${item.color ? "Cor: " + escapeHTML(item.color) : ""}${item.color && item.size ? " · " : ""}${item.size ? "Tamanho: " + escapeHTML(item.size) : ""}</small>
+          <b>${formatPrice(item.unitPrice)}</b>
+          <div class="cart-item-actions">
+            <div class="cart-qty"><button type="button" data-cart-action="minus" aria-label="Diminuir">−</button><span>${item.quantity}</span><button type="button" data-cart-action="plus" aria-label="Aumentar">+</button></div>
+            <button type="button" class="cart-remove" data-cart-action="remove">Remover</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+  if (cartTotalElement) cartTotalElement.textContent = formatPrice(cartTotal());
+  if (cartCheckoutButton) cartCheckoutButton.disabled = cart.length === 0;
+  const subtitle = document.getElementById("cartSubtitle");
+  if (subtitle) subtitle.textContent = `${cart.reduce((n, item) => n + Number(item.quantity || 0), 0)} produto(s) no carrinho`;
+  updateCartCount();
+}
+
+function openCart() {
+  renderCart();
+  cartOverlay.hidden = false;
+  cartOverlay.setAttribute("aria-hidden", "false");
+  document.body.classList.add("cart-open");
+}
+
+function closeCart() {
+  cartOverlay.hidden = true;
+  cartOverlay.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("cart-open");
+}
+
+function addSelectedProductToCart() {
+  if (!selectedProduct || selectedProduct.available === false) return;
+  const quantity = Number(detailQuantity.value || 1);
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    alert("Introduza uma quantidade válida.");
+    detailQuantity.focus();
+    return;
+  }
+  if (selectedProduct.colors.length && !selectedColor) {
+    alert("Por favor, seleccione a cor.");
+    detailColors.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (selectedProduct.sizes.length && !selectedSize) {
+    alert("Por favor, seleccione o tamanho.");
+    detailSizes.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const unitPrice = getEffectivePrice(selectedProduct);
+  const key = `${selectedProduct.id}::${selectedColor}::${selectedSize}`;
+  const existing = cart.find(item => item.key === key);
+  if (existing) existing.quantity += quantity;
+  else cart.push({
+    key,
+    productId: selectedProduct.id,
+    name: selectedProduct.name,
+    color: selectedColor || "",
+    size: selectedSize || "",
+    quantity,
+    unitPrice,
+    image: (selectedProduct.images || [])[0] || ""
+  });
+  saveCart();
+  renderCart();
+  const original = detailAddCartButton.textContent;
+  detailAddCartButton.textContent = "Adicionado ✓";
+  setTimeout(() => { if (detailAddCartButton) detailAddCartButton.textContent = original; }, 1400);
+}
+
+cartButton?.addEventListener("click", openCart);
+closeCartButton?.addEventListener("click", closeCart);
+cartBackdrop?.addEventListener("click", closeCart);
+cartItemsElement?.addEventListener("click", event => {
+  const button = event.target.closest("[data-cart-action]");
+  if (!button) return;
+  const row = button.closest("[data-cart-index]");
+  const index = Number(row?.dataset.cartIndex);
+  if (!Number.isInteger(index) || !cart[index]) return;
+  const action = button.dataset.cartAction;
+  if (action === "plus") cart[index].quantity += 1;
+  if (action === "minus") cart[index].quantity = Math.max(1, cart[index].quantity - 1);
+  if (action === "remove") cart.splice(index, 1);
+  saveCart();
+  renderCart();
+});
+
+detailAddCartButton?.addEventListener("click", addSelectedProductToCart);
+updateCartCount();
+
+/* =========================================
    DETALHES DO PRODUTO
 ========================================= */
 
@@ -960,6 +1098,11 @@ function renderProductDetail(product) {
   detailOrderButton.onclick = isAvailable
     ? openOrderModal
     : null;
+
+  if (detailAddCartButton) {
+    detailAddCartButton.disabled = !isAvailable;
+    detailAddCartButton.textContent = isAvailable ? "Adicionar ao carrinho" : "Produto esgotado";
+  }
 }
 
 
@@ -1031,6 +1174,7 @@ resetNeighborhoodSelect();
 ========================================= */
 
 function openOrderModal() {
+  isCartCheckout = false;
   if (!selectedProduct) return;
 
   if (selectedProduct.available === false) {
@@ -1091,12 +1235,40 @@ function openOrderModal() {
 }
 
 
+function openCartOrderModal() {
+  if (!cart.length) return;
+  isCartCheckout = true;
+  const lines = cart.map(item => `
+    <div class="order-cart-line">
+      <strong>${escapeHTML(item.name)}</strong>
+      <span>${item.color ? "Cor: " + escapeHTML(item.color) : ""}${item.color && item.size ? " · " : ""}${item.size ? "Tamanho: " + escapeHTML(item.size) : ""}</span>
+      <span>${item.quantity} × ${formatPrice(item.unitPrice)} = <b>${formatPrice(item.quantity * item.unitPrice)}</b></span>
+    </div>
+  `).join("");
+  selectedProductElement.innerHTML = `
+    <strong>Resumo da encomenda (${cart.length} artigo(s))</strong>
+    <div class="order-cart-lines">${lines}</div>
+    <strong class="order-cart-total">Total: ${formatPrice(cartTotal())}</strong>
+  `;
+  orderForm.reset();
+  resetNeighborhoodSelect();
+  closeCart();
+  orderSection.hidden = false;
+  orderSection.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  setMinimumDeliveryDate();
+  document.getElementById("name").focus();
+}
+
+cartCheckoutButton?.addEventListener("click", openCartOrderModal);
+
 /* =========================================
    FECHAR FORMULÁRIO DE ENCOMENDA
 ========================================= */
 
 function closeOrderWindow() {
   orderSection.hidden = true;
+  isCartCheckout = false;
 
   orderSection.setAttribute("aria-hidden", "true");
 
@@ -1108,9 +1280,8 @@ closeOrderModal.addEventListener("click", closeOrderWindow);
 orderBackdrop.addEventListener("click", closeOrderWindow);
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !orderSection.hidden) {
-    closeOrderWindow();
-  }
+  if (event.key === "Escape" && !orderSection.hidden) closeOrderWindow();
+  if (event.key === "Escape" && cartOverlay && !cartOverlay.hidden) closeCart();
 });
 
 
@@ -1121,88 +1292,87 @@ document.addEventListener("keydown", event => {
 orderForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  if (!selectedProduct) return;
-
-  if (selectedProduct.available === false) {
-    alert("Este produto está esgotado. Não é possível efectuar a encomenda.");
-
+  if (isCartCheckout && !cart.length) {
+    alert("O carrinho está vazio.");
     closeOrderWindow();
-
+    return;
+  }
+  if (!isCartCheckout && !selectedProduct) return;
+  if (!isCartCheckout && selectedProduct.available === false) {
+    alert("Este produto está esgotado. Não é possível efectuar a encomenda.");
+    closeOrderWindow();
     return;
   }
 
-  const customerName =
-    document.getElementById("name").value.trim();
-
-  const customerPhone =
-    document.getElementById("phone").value.trim();
-
-  const deliveryDate =
-    document.getElementById("deliveryDate").value;
-
+  const customerName = document.getElementById("name").value.trim();
+  const customerPhone = document.getElementById("phone").value.trim();
+  const deliveryDate = document.getElementById("deliveryDate").value;
   const city = deliveryCity.value;
-
   const neighborhood = deliveryNeighborhood.value;
+  const location = document.getElementById("location").value.trim();
 
-  const location =
-    document.getElementById("location").value.trim();
-
-  if (
-    !customerName ||
-    !customerPhone ||
-    !deliveryDate ||
-    !city ||
-    !neighborhood ||
-    !location
-  ) {
+  if (!customerName || !customerPhone || !deliveryDate || !city || !neighborhood || !location) {
     alert("Por favor, preencha todos os campos da encomenda.");
     return;
   }
 
-  const unitPrice = getEffectivePrice(selectedProduct);
-  const total = unitPrice * selectedQuantity;
+  const items = isCartCheckout
+    ? cart.map(item => ({ ...item }))
+    : [{
+        productId: selectedProduct.id,
+        name: selectedProduct.name,
+        color: selectedColor || "",
+        size: selectedSize || "",
+        quantity: selectedQuantity,
+        unitPrice: getEffectivePrice(selectedProduct),
+        image: (selectedProduct.images || [])[0] || ""
+      }];
+
+  const total = items.reduce((sum, item) => sum + Number(item.unitPrice) * Number(item.quantity), 0);
+  const totalQuantity = items.reduce((sum, item) => sum + Number(item.quantity), 0);
+  const itemLines = items.map((item, index) =>
+    `${index + 1}. ${item.name}\n   Cor: ${item.color || "Não aplicável"}\n   Tamanho: ${item.size || "Não aplicável"}\n   Quantidade: ${item.quantity}\n   Preço unitário: ${formatPrice(item.unitPrice)}\n   Subtotal: ${formatPrice(item.unitPrice * item.quantity)}`
+  ).join("\n\n");
 
   const message = `
 *NOVA ENCOMENDA - ${STORE_NAME}*
 
-*Produto:* ${selectedProduct.name}
-*Cor:* ${selectedColor || "Não aplicável"}
-*Tamanho:* ${selectedSize || "Não aplicável"}
-*Quantidade:* ${selectedQuantity}
-*Preço unitário:* ${formatPrice(unitPrice)}
-*Total:* ${formatPrice(total)}
+*PRODUTOS (${items.length} artigo(s))*
+${itemLines}
+
+*TOTAL DA ENCOMENDA:* ${formatPrice(total)}
 
 *DADOS DO CLIENTE*
-
 *Nome:* ${customerName}
 *Telefone:* ${customerPhone}
 
 *DADOS DE ENTREGA*
-
 *Cidade:* ${city}
 *Bairro:* ${neighborhood}
 *Rua e referência:* ${location}
 *Dia preferido:* ${deliveryDate}
 
-*Entrega:* Grátis em Maputo e Matola
-*Pagamento:* Na entrega
+*Entrega:* ${DELIVERY_MESSAGE}
+*Pagamento:* ${PAYMENT_MESSAGE}
 
 Encomenda enviada através da loja online ${STORE_NAME}.
   `.trim();
 
-  const whatsappURL =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const first = items[0];
+  const combinedName = items.length === 1
+    ? first.name
+    : `Carrinho (${items.length} artigos): ${items.map(item => `${item.name} x${item.quantity}`).join("; ")}`;
 
-  /* Guarda no painel admin sem esperar, para o WhatsApp abrir logo */
   saveOrderToDatabase({
     customerName,
     customerPhone,
-    productId: selectedProduct.id,
-    productName: selectedProduct.name,
-    color: selectedColor || null,
-    size: selectedSize || null,
-    quantity: selectedQuantity,
-    unitPrice,
+    productId: first.productId,
+    productName: combinedName,
+    color: items.length === 1 ? (first.color || null) : "Vários",
+    size: items.length === 1 ? (first.size || null) : "Vários",
+    quantity: totalQuantity,
+    unitPrice: total / Math.max(1, totalQuantity),
     total,
     city,
     neighborhood,
@@ -1210,9 +1380,13 @@ Encomenda enviada através da loja online ${STORE_NAME}.
     deliveryDate
   });
 
+  if (isCartCheckout) {
+    cart = [];
+    saveCart();
+    renderCart();
+  }
   window.open(whatsappURL, "_blank");
 });
-
 
 
 /* =========================================
@@ -1222,8 +1396,14 @@ Encomenda enviada através da loja online ${STORE_NAME}.
 function renderStoreBanners(banners) {
   const carousel = document.querySelector(".hero-carousel");
   if (!carousel) return;
-  const validBanners = banners.filter(item => item && typeof item.url === "string" && item.url.trim());
-  if (!validBanners.length) return;
+  const validBanners = banners
+    .filter(item => item && item.active !== false && typeof item.url === "string" && item.url.trim())
+    .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
+  if (!validBanners.length) {
+    carousel.hidden = true;
+    return;
+  }
+  carousel.hidden = false;
 
   const slides = carousel.querySelector(".hero-slides");
   const dots = carousel.querySelector(".hero-dots");
