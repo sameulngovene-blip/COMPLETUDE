@@ -302,6 +302,23 @@
     .message.ok-message { color: var(--success); }
     .inline-link { border: 0; background: transparent; color: var(--primary); text-decoration: underline; font-size: 13px; padding: 0; }
 
+    .edit-overlay {
+      position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .edit-box {
+      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+      background: white; border-radius: 12px; padding: 20px;
+    }
+    .edit-box h3 { margin-bottom: 14px; font-size: 18px; }
+    .edit-box .field { margin-bottom: 12px; }
+    .edit-box .field input {
+      width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 7px; font-size: 15px;
+    }
+
+    .sub-title { font-size: 14px; margin-bottom: 12px; color: var(--primary); }
+    .panel .panel-grid { gap: 26px; }
+
     @media (max-width: 900px) {
       .panel-grid { grid-template-columns: 1fr; }
     }
@@ -309,98 +326,6 @@
       .order-grid { grid-template-columns: 1fr; }
       .ord-toolbar select, .ord-toolbar .secondary-button { flex: 1; }
     }
-
-
-    /* =========================================
-       DASHBOARD — REORGANIZAÇÃO VISUAL
-    ========================================= */
-    #view-dashboard.active-view { display: block; }
-    #view-dashboard .dashboard-note {
-      position: relative; display: flex; align-items: center; justify-content: space-between;
-      min-height: 142px; padding: 25px 30px; margin: 0 0 25px; overflow: hidden;
-      border: 1px solid #dce7df; border-radius: 14px;
-      background: linear-gradient(115deg, #eef5f0 0%, #f8faf8 70%, #e8f0eb 100%);
-      color: #20372a;
-    }
-    #view-dashboard .dashboard-note > div { position: relative; z-index: 1; max-width: 620px; }
-    .dashboard-eyebrow { display: block; margin-bottom: 8px; color: #8b754d; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
-    #view-dashboard .dashboard-note h2 { margin: 0 0 7px; font-size: clamp(21px, 2.4vw, 29px); letter-spacing: -.6px; }
-    #view-dashboard .dashboard-note p { margin: 0; color: #64736a; font-size: 13px; line-height: 1.6; }
-    .dashboard-note-mark { position: absolute; right: 32px; top: 50%; transform: translateY(-56%); color: rgba(31,62,44,.07); font-family: Georgia,serif; font-size: 145px; line-height: 1; font-weight: bold; }
-    .dashboard-section-title { margin: 22px 0 12px; color: #68736c; font-size: 11px; font-weight: 800; letter-spacing: 1.25px; text-transform: uppercase; }
-    #view-dashboard .stats { gap: 13px; margin-bottom: 20px; }
-    #view-dashboard .stat-card {
-      position: relative; min-height: 104px; padding: 18px 18px 16px 20px; overflow: hidden;
-      border: 1px solid #e7ebe7; border-radius: 11px; background: #fff;
-      box-shadow: 0 3px 12px rgba(25,45,32,.035); transition: transform .18s ease, box-shadow .18s ease;
-    }
-    #view-dashboard .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(25,45,32,.07); }
-    #view-dashboard .stat-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #9aaf9f; }
-    #view-dashboard .stats:first-of-type .stat-card:nth-child(2)::before { background: #3b9464; }
-    #view-dashboard .stats:first-of-type .stat-card:nth-child(3)::before { background: #d18a7c; }
-    #view-dashboard .stats:first-of-type .stat-card:nth-child(4)::before { background: #c5a05d; }
-    #view-dashboard .stat-card span { display: block; color: #778078; font-size: 11px; font-weight: 600; line-height: 1.4; }
-    #view-dashboard .stat-card strong { margin-top: 12px; color: #23372b; font-size: clamp(22px, 2vw, 28px); font-weight: 750; letter-spacing: -.6px; }
-    #view-dashboard > .panel { padding: 21px; border: 1px solid #e7ebe7; border-radius: 12px; box-shadow: 0 3px 12px rgba(25,45,32,.03); }
-    #view-dashboard > .panel h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 15px; color: #2d3931; font-size: 15px; }
-    #view-dashboard > .panel h2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c49a52; }
-    #view-dashboard .recent-product { padding: 12px; border-color: #edf0ed; border-radius: 8px; }
-    #view-dashboard .secondary-button { padding: 10px 14px; border: 1px solid #e1e7e1; background: #f7f9f7; color: #34483a; font-size: 12px; font-weight: 700; }
-    #view-statistics .panel { border-radius: 12px; box-shadow: 0 3px 12px rgba(25,45,32,.03); }
-    #view-statistics .stat-card { border-radius: 11px; box-shadow: 0 3px 12px rgba(25,45,32,.035); }
-    #view-statistics .chart { min-height: 220px; padding: 14px 8px 5px; border-radius: 9px; background: linear-gradient(180deg,#fbfcfb,#fff); }
-    #view-statistics .chart-bar { background: linear-gradient(180deg,#73947d,#294b37); border-radius: 5px 5px 2px 2px; }
-    #view-statistics .hbar-track { height: 9px; background: #edf1ed; }
-    #view-statistics .hbar-fill { background: linear-gradient(90deg,#c6a46b,#8d744b); }
-    @media (min-width: 1100px) {
-      #view-dashboard.active-view { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 18px; align-items: start; }
-      #view-dashboard .dashboard-note, #view-dashboard .dashboard-section-title, #view-dashboard .stats { grid-column: 1 / -1; }
-      #view-dashboard > .panel { min-width: 0; }
-    }
-    @media (max-width: 700px) {
-      #view-dashboard .dashboard-note { min-height: 126px; padding: 20px 17px; border-radius: 11px; }
-      .dashboard-note-mark { right: 8px; font-size: 105px; }
-      #view-dashboard .dashboard-note h2 { font-size: 21px; }
-      #view-dashboard .dashboard-note p { max-width: 250px; font-size: 12px; }
-      #view-dashboard .stats { gap: 9px; }
-      #view-dashboard .stat-card { min-height: 91px; padding: 13px 11px 12px 14px; }
-      #view-dashboard .stat-card span { font-size: 10px; }
-      #view-dashboard .stat-card strong { margin-top: 9px; font-size: 21px; }
-      #view-dashboard > .panel { padding: 15px; }
-    }
-
-    .settings-extra-grid { display:grid; grid-template-columns: minmax(0,2fr) minmax(130px,1fr) minmax(130px,1fr); gap:14px; margin:18px 0; }
-    .settings-extra-grid input[type="color"] { width:100%; height:43px; padding:4px; border:1px solid var(--border); border-radius:7px; background:#fff; }
-    .settings-logo-preview { display:block; max-width:190px; max-height:76px; object-fit:contain; margin-top:10px; padding:8px; border:1px solid var(--border); border-radius:7px; background:#fff; }
-    .settings-banner-manager { margin:20px 0; padding:16px; border:1px solid var(--border); border-radius:10px; background:#fbfcfb; }
-    .settings-banner-heading h3 { font-size:15px; margin-bottom:5px; }
-    .settings-banner-heading p { color:var(--muted); font-size:12px; line-height:1.5; margin-bottom:12px; }
-    .settings-banner-list { display:grid; gap:9px; }
-    .settings-banner-item { display:flex; align-items:center; gap:10px; padding:9px; border:1px solid var(--border); border-radius:8px; background:#fff; }
-    .settings-banner-item img { width:82px; height:48px; object-fit:cover; border-radius:5px; background:#f1f3f1; }
-    .settings-banner-meta { flex:1; min-width:0; font-size:12px; }
-    .settings-banner-meta strong { display:block; overflow-wrap:anywhere; }
-    .settings-banner-meta label { display:flex; align-items:center; gap:6px; margin-top:5px; color:var(--muted); font-size:11px; }
-    .settings-banner-actions { display:flex; gap:4px; flex-wrap:wrap; }
-    .settings-banner-actions button { border:1px solid var(--border); background:#fff; border-radius:5px; padding:6px 8px; font-size:11px; }
-    @media(max-width:700px) { .settings-extra-grid { grid-template-columns:1fr 1fr; } .settings-extra-grid .field:first-child { grid-column:1/-1; } .settings-banner-item { align-items:flex-start; flex-wrap:wrap; } .settings-banner-actions { margin-left:auto; } }
-  
-    /* EDIÇÃO DE ENCOMENDAS */
-    .order-edit-backdrop { position: fixed; inset: 0; z-index: 1000; background: #10181299; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
-    .order-edit-backdrop[hidden] { display: none !important; }
-    .order-edit-card { width: 100%; max-width: 760px; max-height: calc(100vh - 36px); overflow-y: auto; background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 20px 60px #0003; }
-    .order-edit-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
-    .order-edit-heading h2 { font-size: 20px; margin-bottom: 5px; }
-    .order-edit-heading p { color: var(--muted); font-size: 13px; }
-    .order-edit-close { width: 34px; height: 34px; border: 0; border-radius: 8px; background: #f0f2f0; font-size: 24px; color: var(--text); }
-    .order-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-    .order-edit-grid label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; color: #4c554f; }
-    .order-edit-grid input, .order-edit-grid select { width: 100%; min-width: 0; padding: 11px; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--text); outline: none; }
-    .order-edit-grid input:focus, .order-edit-grid select:focus { border-color: var(--gold); }
-    .order-edit-grid .full { grid-column: 1 / -1; }
-    .order-edit-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-    @media (max-width: 560px) { .order-edit-card { padding: 17px; } .order-edit-grid { grid-template-columns: 1fr; } .order-edit-grid .full { grid-column: auto; } .order-edit-actions button { flex: 1; } }
-
   </style>
 </head>
 <body>
@@ -481,17 +406,15 @@
         <!-- DASHBOARD -->
         <section class="admin-view active-view" id="view-dashboard">
           <div class="dashboard-note">
-            <div><span class="dashboard-eyebrow">CENTRO DE CONTROLO</span><h2>Bem-vindo à COMPLETUDE</h2><p>Acompanha o desempenho da tua loja e gere as operações num só lugar.</p></div>
-            <span class="dashboard-note-mark">C</span>
+            Bem-vindo ao painel administrativo da COMPLETUDE. Aqui podes acompanhar
+            os produtos da loja e aceder rapidamente à sua gestão.
           </div>
-          <h3 class="dashboard-section-title">Resumo dos produtos</h3>
           <div class="stats">
             <div class="stat-card"><span>Total de produtos</span><strong id="totalProducts">0</strong></div>
             <div class="stat-card"><span>Produtos disponíveis</span><strong id="availableProducts">0</strong></div>
             <div class="stat-card"><span>Produtos indisponíveis</span><strong id="unavailableProducts">0</strong></div>
             <div class="stat-card"><span>Categorias utilizadas</span><strong id="categoryCount">0</strong></div>
           </div>
-          <h3 class="dashboard-section-title">Resumo das encomendas</h3>
           <div class="stats">
             <div class="stat-card"><span>Encomendas pendentes</span><strong id="dashPending">0</strong></div>
             <div class="stat-card"><span>Encomendas hoje</span><strong id="dashToday">0</strong></div>
@@ -686,49 +609,6 @@
           </section>
         </section>
 
-        <!-- MODAL DE EDIÇÃO DE ENCOMENDA -->
-        <div class="order-edit-backdrop" id="orderEditModal" hidden>
-          <section class="order-edit-card" role="dialog" aria-modal="true" aria-labelledby="orderEditTitle">
-            <div class="order-edit-heading">
-              <div>
-                <h2 id="orderEditTitle">Editar encomenda</h2>
-                <p id="orderEditSubtitle">Altera os dados e guarda as modificações.</p>
-              </div>
-              <button type="button" class="order-edit-close" id="closeOrderEdit" aria-label="Fechar">×</button>
-            </div>
-            <form id="orderEditForm">
-              <input type="hidden" id="editOrderId">
-              <div class="order-edit-grid">
-                <label>Nome do cliente<input id="editOrderName" type="text" required></label>
-                <label>Telefone<input id="editOrderPhone" type="text"></label>
-                <label>Produto<input id="editOrderProduct" type="text" required></label>
-                <label>Cor<input id="editOrderColor" type="text"></label>
-                <label>Tamanho<input id="editOrderSize" type="text"></label>
-                <label>Quantidade<input id="editOrderQty" type="number" min="1" step="1" required></label>
-                <label>Preço unitário (Mts)<input id="editOrderUnit" type="number" min="0" step="0.01"></label>
-                <label>Total (Mts)<input id="editOrderTotal" type="number" min="0" step="0.01"></label>
-                <label>Cidade<input id="editOrderCity" type="text"></label>
-                <label>Bairro<input id="editOrderHood" type="text"></label>
-                <label class="full">Endereço / referência<input id="editOrderAddress" type="text"></label>
-                <label>Dia preferido<input id="editOrderDate" type="text" placeholder="Ex.: 10/12/2026"></label>
-                <label>Estado
-                  <select id="editOrderStatus">
-                    <option value="pending">Pendente</option>
-                    <option value="confirmed">Confirmada</option>
-                    <option value="delivered">Entregue</option>
-                    <option value="cancelled">Cancelada</option>
-                  </select>
-                </label>
-              </div>
-              <p id="orderEditMessage" class="message"></p>
-              <div class="order-edit-actions">
-                <button type="button" class="secondary-button" id="cancelOrderEdit">Cancelar</button>
-                <button type="submit" class="primary-button" id="saveOrderEdit">Guardar alterações</button>
-              </div>
-            </form>
-          </section>
-        </div>
-
         <!-- CLIENTES -->
         <section class="admin-view" id="view-customers">
           <section class="panel">
@@ -766,6 +646,27 @@
             <h2 id="chartTitle">Vendas ao longo do tempo</h2>
             <div id="statsChart" class="chart"></div>
             <p class="help-text">A receita não inclui encomendas canceladas.</p>
+          </section>
+
+          <section class="panel">
+            <h2>Atividade da loja (o que os visitantes fizeram)</h2>
+            <p class="help-text" id="activityNote" style="margin-bottom:14px"></p>
+            <div class="stats" id="activityKpis"></div>
+
+            <div class="panel-grid">
+              <div>
+                <h3 class="sub-title">Do clique ao pedido</h3>
+                <div id="activityFunnel" class="hbars"></div>
+              </div>
+
+              <div>
+                <h3 class="sub-title">De onde vêm as visitas</h3>
+                <div id="activitySources" class="hbars"></div>
+              </div>
+            </div>
+
+            <h3 class="sub-title" style="margin-top:22px">Produtos mais vistos</h3>
+            <div id="activityProducts" class="hbars"></div>
           </section>
 
           <div class="panel-grid">
@@ -819,29 +720,12 @@
                   <label for="settingPayment">Mensagem de pagamento</label>
                   <input type="text" id="settingPayment" placeholder="Pagamento na entrega">
                 </div>
-              </div>
 
-              <div class="settings-extra-grid">
                 <div class="field">
-                  <label for="settingLogoFile">Logótipo da loja</label>
-                  <input type="file" id="settingLogoFile" accept="image/*">
-                  <small class="help-text">A imagem será apresentada no cabeçalho e no rodapé da loja.</small>
-                  <img id="settingLogoPreview" class="settings-logo-preview" alt="Pré-visualização do logótipo" hidden>
+                  <label for="settingPixel">ID do Meta Pixel (Facebook / Instagram)</label>
+                  <input type="text" id="settingPixel" placeholder="Ex.: 123456789012345" inputmode="numeric">
+                  <small class="help-text">Encontra-o no Gestor de Eventos da Meta. Deixe vazio para desligar.</small>
                 </div>
-                <div class="field">
-                  <label for="settingOrderColor">Cor dos botões de encomenda</label>
-                  <input type="color" id="settingOrderColor" value="#198754">
-                </div>
-                <div class="field">
-                  <label for="settingAccentColor">Cor de destaque</label>
-                  <input type="color" id="settingAccentColor" value="#c49a52">
-                </div>
-              </div>
-
-              <div class="settings-banner-manager">
-                <div class="settings-banner-heading"><div><h3>Banners da página inicial</h3><p>Adiciona imagens, activa, desactiva ou altera a ordem de apresentação.</p></div></div>
-                <div class="field"><label for="settingBannerFiles">Adicionar banners</label><input type="file" id="settingBannerFiles" accept="image/*" multiple></div>
-                <div id="settingsBannerList" class="settings-banner-list"><p class="help-text">Ainda não existem banners personalizados.</p></div>
               </div>
 
               <div class="form-actions">
@@ -1661,6 +1545,11 @@ console.log("SUPABASE:", window.supabaseClient);
       pt: { pending: "pendente", confirmed: "confirmada", delivered: "entregue", cancelled: "cancelada" }
     };
 
+    const PERMISSION_HELP =
+      "A base de dados não permitiu a alteração (sem permissão).\n\n" +
+      "Solução: no Supabase, abra SQL Editor, cole e execute o ficheiro " +
+      "supabase-tabelas.sql e depois tente de novo.";
+
     let orders = [];
     let ordersLoading = false;
     let ordersLoadedAt = 0;
@@ -1722,6 +1611,7 @@ console.log("SUPABASE:", window.supabaseClient);
       const statusRaw = pick(row, F.status);
 
       return {
+        raw: row,
         id: row.id,
         shortId: shortId(row.id),
         created: isNaN(created) ? null : created,
@@ -1740,8 +1630,7 @@ console.log("SUPABASE:", window.supabaseClient);
         hood: String(pick(row, F.hood)),
         address: String(pick(row, F.address)),
         date: String(pick(row, F.date)),
-        notes: String(pick(row, F.notes)),
-        raw: row
+        notes: String(pick(row, F.notes))
       };
     }
 
@@ -1953,7 +1842,9 @@ console.log("SUPABASE:", window.supabaseClient);
 
               ${wa ? `<a class="small-button wa-button" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
 
-              <button type="button" class="small-button" data-edit-order="${escapeHTML(order.id)}">Editar</button>
+              <button type="button" class="small-button" data-edit-order="${escapeHTML(order.id)}">
+                Editar
+              </button>
 
               <button type="button" class="small-button delete-button" data-delete-order="${escapeHTML(order.id)}">
                 Eliminar
@@ -1965,110 +1856,6 @@ console.log("SUPABASE:", window.supabaseClient);
       }).join("");
     }
 
-    function orderColumn(order, fieldName) {
-      const raw = order && order.raw ? order.raw : {};
-      const candidates = ORDER_FIELDS[fieldName] || [];
-      return candidates.find(key => Object.prototype.hasOwnProperty.call(raw, key)) || null;
-    }
-
-    function showOrderEdit(order) {
-      el("editOrderId").value = String(order.id);
-      el("editOrderName").value = order.name === "Sem nome" ? "" : order.name;
-      el("editOrderPhone").value = order.phone;
-      el("editOrderProduct").value = order.product === "Produto" ? "" : order.product;
-      el("editOrderColor").value = order.color;
-      el("editOrderSize").value = order.size;
-      el("editOrderQty").value = order.qty;
-      el("editOrderUnit").value = order.unit;
-      el("editOrderTotal").value = order.total;
-      el("editOrderCity").value = order.city;
-      el("editOrderHood").value = order.hood;
-      el("editOrderAddress").value = order.address;
-      el("editOrderDate").value = order.date;
-      el("editOrderStatus").value = order.status;
-      el("orderEditMessage").textContent = "";
-      el("orderEditMessage").className = "message";
-      el("orderEditModal").dataset.orderId = String(order.id);
-      el("orderEditModal").hidden = false;
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeOrderEdit() {
-      el("orderEditModal").hidden = true;
-      document.body.style.overflow = "";
-    }
-
-    el("closeOrderEdit").addEventListener("click", closeOrderEdit);
-    el("cancelOrderEdit").addEventListener("click", closeOrderEdit);
-    el("orderEditModal").addEventListener("click", event => {
-      if (event.target === el("orderEditModal")) closeOrderEdit();
-    });
-
-    el("orderEditForm").addEventListener("submit", async function(event) {
-      event.preventDefault();
-      const id = el("editOrderId").value;
-      const order = orders.find(item => String(item.id) === id);
-      if (!order) return;
-
-      const qty = Math.max(1, Number(el("editOrderQty").value) || 1);
-      const unit = Math.max(0, Number(el("editOrderUnit").value) || 0);
-      const totalInput = el("editOrderTotal").value;
-      const total = totalInput === "" ? qty * unit : Math.max(0, Number(totalInput) || 0);
-      const status = el("editOrderStatus").value;
-      const values = {
-        name: el("editOrderName").value.trim(),
-        phone: el("editOrderPhone").value.trim(),
-        product: el("editOrderProduct").value.trim(),
-        color: el("editOrderColor").value.trim(),
-        size: el("editOrderSize").value.trim(),
-        qty,
-        unit,
-        total,
-        city: el("editOrderCity").value.trim(),
-        hood: el("editOrderHood").value.trim(),
-        address: el("editOrderAddress").value.trim(),
-        date: el("editOrderDate").value.trim()
-      };
-
-      if (!values.name || !values.product) {
-        el("orderEditMessage").textContent = "Preenche pelo menos o nome do cliente e o produto.";
-        return;
-      }
-
-      const payload = {};
-      Object.entries(values).forEach(([field, value]) => {
-        const column = orderColumn(order, field);
-        if (column) payload[column] = value;
-      });
-      payload[statusColumn] = statusValueToWrite(status);
-
-      const saveButton = el("saveOrderEdit");
-      saveButton.disabled = true;
-      saveButton.textContent = "A guardar...";
-      el("orderEditMessage").textContent = "";
-
-      try {
-        const { data, error } = await client
-          .from(ORDERS_TABLE)
-          .update(payload)
-          .eq("id", order.id)
-          .select("id")
-          .maybeSingle();
-
-        if (error) throw error;
-        if (!data) throw new Error("Nenhuma encomenda foi alterada. Verifica as permissões UPDATE da tabela orders no Supabase.");
-
-        closeOrderEdit();
-        await loadOrders();
-        alert("Encomenda atualizada com sucesso.");
-      } catch (error) {
-        el("orderEditMessage").textContent = "Não foi possível guardar: " + (error.message || error);
-      } finally {
-        saveButton.disabled = false;
-        saveButton.textContent = "Guardar alterações";
-      }
-    });
-
     el("ordersList").addEventListener("change", async function(event) {
       const select = event.target.closest("[data-status-for]");
       if (!select) return;
@@ -2077,68 +1864,180 @@ console.log("SUPABASE:", window.supabaseClient);
       const order = orders.find(item => String(item.id) === id);
       if (!order) return;
 
-      const previousStatus = order.status;
       const newStatus = select.value;
       const writeValue = statusValueToWrite(newStatus);
+
       select.disabled = true;
 
-      try {
-        const { data, error } = await client
-          .from(ORDERS_TABLE)
-          .update({ [statusColumn]: writeValue })
-          .eq("id", order.id)
-          .select("id")
-          .maybeSingle();
+      const { data: updated, error } = await client
+        .from(ORDERS_TABLE)
+        .update({ [statusColumn]: writeValue })
+        .eq("id", order.id)
+        .select();
 
-        if (error) throw error;
-        if (!data) throw new Error("Nenhuma encomenda foi alterada. Verifica as permissões UPDATE da tabela orders no Supabase.");
+      select.disabled = false;
 
-        order.status = newStatus;
-        order.statusRaw = writeValue;
-        if (order.raw) order.raw[statusColumn] = writeValue;
-        renderAllOrderViews();
-      } catch (error) {
-        alert("Erro ao atualizar o estado: " + (error.message || error));
-        select.value = previousStatus;
-      } finally {
-        select.disabled = false;
-      }
-    });
-
-    el("ordersList").addEventListener("click", async function(event) {
-      const editButton = event.target.closest("[data-edit-order]");
-      if (editButton) {
-        const orderToEdit = orders.find(item => String(item.id) === editButton.dataset.editOrder);
-        if (orderToEdit) showOrderEdit(orderToEdit);
+      if (error) {
+        alert("Erro ao atualizar o estado: " + error.message);
+        select.value = order.status;
         return;
       }
 
+      if (!updated || !updated.length) {
+        alert(PERMISSION_HELP);
+        select.value = order.status;
+        return;
+      }
+
+      order.status = newStatus;
+      order.statusRaw = writeValue;
+
+      renderAllOrderViews();
+    });
+
+    el("ordersList").addEventListener("click", async function(event) {
       const button = event.target.closest("[data-delete-order]");
       if (!button) return;
 
       const order = orders.find(item => String(item.id) === button.dataset.deleteOrder);
       if (!order) return;
 
-      if (!confirm("Eliminar a encomenda " + order.shortId + " de " + order.name + "? Esta ação não pode ser desfeita.")) return;
+      if (!confirm("Eliminar a encomenda " + order.shortId + " de " + order.name + "?")) return;
 
-      button.disabled = true;
-      try {
-        const { data, error } = await client
-          .from(ORDERS_TABLE)
-          .delete()
-          .eq("id", order.id)
-          .select("id")
-          .maybeSingle();
+      const { data: removed, error } = await client
+        .from(ORDERS_TABLE)
+        .delete()
+        .eq("id", order.id)
+        .select();
 
-        if (error) throw error;
-        if (!data) throw new Error("A encomenda não foi eliminada. Verifica as permissões DELETE da tabela orders no Supabase.");
-
-        orders = orders.filter(item => item !== order);
-        renderAllOrderViews();
-      } catch (error) {
-        alert("Erro ao eliminar a encomenda: " + (error.message || error));
-        button.disabled = false;
+      if (error) {
+        alert("Erro ao eliminar a encomenda: " + error.message);
+        return;
       }
+
+      if (!removed || !removed.length) {
+        alert(PERMISSION_HELP);
+        return;
+      }
+
+      orders = orders.filter(item => item !== order);
+      renderAllOrderViews();
+    });
+
+
+    /* ---------- Editar encomenda ---------- */
+
+    const EDIT_FIELDS = [
+      ["name", "Nome do cliente", "text"],
+      ["phone", "Telefone", "tel"],
+      ["product", "Produto", "text"],
+      ["qty", "Quantidade", "number"],
+      ["total", "Total (Mts)", "number"],
+      ["city", "Cidade", "text"],
+      ["hood", "Bairro", "text"],
+      ["address", "Rua e ponto de referência", "text"],
+      ["date", "Dia preferido para a entrega", "date"]
+    ];
+
+    function columnFor(order, field) {
+      const candidates = ORDER_FIELDS[field];
+      return candidates.find(name => name in order.raw) || candidates[0];
+    }
+
+    function openEditOrder(order) {
+      const overlay = document.createElement("div");
+      overlay.className = "edit-overlay";
+
+      overlay.innerHTML = `
+        <div class="edit-box">
+          <h3>Editar encomenda ${escapeHTML(order.shortId)}</h3>
+
+          <form>
+            ${EDIT_FIELDS.map(([field, label, type]) => `
+              <div class="field">
+                <label>${label}</label>
+                <input
+                  type="${type}"
+                  name="${field}"
+                  value="${escapeHTML(order[field] ?? "")}"
+                  ${type === "number" ? 'min="0" step="any"' : ""}
+                >
+              </div>
+            `).join("")}
+
+            <p class="message edit-message"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Guardar</button>
+              <button type="button" class="secondary-button edit-cancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+
+      const form = overlay.querySelector("form");
+      const message = overlay.querySelector(".edit-message");
+
+      overlay.querySelector(".edit-cancel").addEventListener("click", () => overlay.remove());
+
+      overlay.addEventListener("click", event => {
+        if (event.target === overlay) overlay.remove();
+      });
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const values = Object.fromEntries(new FormData(form).entries());
+        const payload = {};
+
+        EDIT_FIELDS.forEach(([field, , type]) => {
+          let value = String(values[field] ?? "").trim();
+
+          if (type === "number") {
+            payload[columnFor(order, field)] = value === "" ? 0 : Number(value);
+          } else if (type === "date") {
+            payload[columnFor(order, field)] = value || null;
+          } else {
+            payload[columnFor(order, field)] = value;
+          }
+        });
+
+        message.textContent = "A guardar...";
+
+        const { data: saved, error } = await client
+          .from(ORDERS_TABLE)
+          .update(payload)
+          .eq("id", order.id)
+          .select();
+
+        if (error) {
+          message.textContent = "Erro: " + error.message;
+          return;
+        }
+
+        if (!saved || !saved.length) {
+          message.textContent = "Sem permissão. Execute o supabase-tabelas.sql no Supabase.";
+          return;
+        }
+
+        const index = orders.findIndex(item => item === order);
+        const updatedOrder = normalizeOrder(saved[0]);
+
+        if (index >= 0) orders[index] = updatedOrder;
+
+        overlay.remove();
+        renderAllOrderViews();
+      });
+    }
+
+    el("ordersList").addEventListener("click", function(event) {
+      const button = event.target.closest("[data-edit-order]");
+      if (!button) return;
+
+      const order = orders.find(item => String(item.id) === button.dataset.editOrder);
+      if (order) openEditOrder(order);
     });
 
     ["ordersSearch", "ordersStatusFilter", "ordersPeriod"].forEach(id => {
@@ -2497,134 +2396,203 @@ console.log("SUPABASE:", window.supabaseClient);
     el("statsPeriod").addEventListener("change", renderStatistics);
     el("statsMetric").addEventListener("change", renderStatistics);
 
+
+    /* ---------- Atividade da loja (visitas e funil) ---------- */
+
+    const EVENTS_TABLE = "events";
+
+    let storeEvents = [];
+    let eventsError = "";
+
+    async function loadEvents() {
+      if (!client) return;
+
+      const period = el("statsPeriod").value;
+
+      let query = client
+        .from(EVENTS_TABLE)
+        .select("created_at, session_id, event, product_name, source")
+        .order("created_at", { ascending: false })
+        .limit(10000);
+
+      if (period !== "all") {
+        query = query.gte("created_at", startOfDay(addDays(new Date(), -(Number(period) - 1))).toISOString());
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        eventsError = 'Não foi possível ler a tabela "' + EVENTS_TABLE + '": ' + error.message;
+        storeEvents = [];
+      } else {
+        eventsError = "";
+        storeEvents = data || [];
+      }
+
+      renderActivity();
+    }
+
+    function sessionsOf(eventName) {
+      return new Set(
+        storeEvents.filter(item => item.event === eventName).map(item => item.session_id)
+      );
+    }
+
+    function renderActivity() {
+      const note = el("activityNote");
+
+      ["activityKpis", "activityFunnel", "activitySources", "activityProducts"].forEach(id => {
+        el(id).innerHTML = "";
+      });
+
+      if (eventsError) {
+        note.textContent = eventsError +
+          " — execute o ficheiro supabase-tabelas.sql no Supabase para criar a tabela.";
+        return;
+      }
+
+      const visitors = sessionsOf("page_view");
+
+      if (!visitors.size) {
+        note.textContent =
+          "Ainda não há visitas registadas neste período. O registo começa a contar assim que o novo script.js estiver no site.";
+        return;
+      }
+
+      note.textContent =
+        "Cada visitante conta uma vez. Só entram aqui as pessoas cuja página chegou a abrir, por isso, se o anúncio teve mais cliques do que visitantes, parte dos cliques não chegou a carregar a loja.";
+
+      const viewed = sessionsOf("view_product");
+      const started = sessionsOf("order_start");
+      const sent = sessionsOf("order_sent");
+      const whatsapp = sessionsOf("whatsapp_click");
+      const favorites = sessionsOf("favorite");
+
+      const percent = count => Math.round((count / visitors.size) * 100) + "%";
+
+      el("activityKpis").innerHTML = `
+        <div class="stat-card"><span>Visitantes</span><strong>${visitors.size}</strong></div>
+        <div class="stat-card"><span>Viram um produto</span><strong>${viewed.size}</strong></div>
+        <div class="stat-card"><span>Iniciaram pedido</span><strong>${started.size}</strong></div>
+        <div class="stat-card"><span>Pedidos enviados</span><strong>${sent.size}</strong></div>
+      `;
+
+      el("activityFunnel").innerHTML = hbarsHTML([
+        { label: "Abriram a loja", value: visitors.size, text: visitors.size + " (100%)" },
+        { label: "Viram um produto", value: viewed.size, text: viewed.size + " (" + percent(viewed.size) + ")" },
+        { label: "Guardaram nos favoritos", value: favorites.size, text: favorites.size + " (" + percent(favorites.size) + ")" },
+        { label: "Abriram o formulário de pedido", value: started.size, text: started.size + " (" + percent(started.size) + ")" },
+        { label: "Enviaram o pedido", value: sent.size, text: sent.size + " (" + percent(sent.size) + ")" },
+        { label: "Tocaram no WhatsApp do topo", value: whatsapp.size, text: whatsapp.size + " (" + percent(whatsapp.size) + ")" }
+      ], "Sem dados.");
+
+      const bySource = new Map();
+      const seen = new Set();
+
+      storeEvents
+        .filter(item => item.event === "page_view")
+        .forEach(item => {
+          if (seen.has(item.session_id)) return;
+          seen.add(item.session_id);
+
+          const label = item.source || "direto";
+          bySource.set(label, (bySource.get(label) || 0) + 1);
+        });
+
+      el("activitySources").innerHTML = hbarsHTML(
+        [...bySource.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([label, count]) => ({ label, value: count, text: count + " (" + percent(count) + ")" })),
+        "Sem dados."
+      );
+
+      const byProduct = new Map();
+
+      storeEvents
+        .filter(item => item.event === "view_product" && item.product_name)
+        .forEach(item => {
+          byProduct.set(item.product_name, (byProduct.get(item.product_name) || 0) + 1);
+        });
+
+      el("activityProducts").innerHTML = hbarsHTML(
+        [...byProduct.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([label, count]) => ({ label, value: count, text: count + " vez(es)" })),
+        "Ainda ninguém abriu um produto."
+      );
+    }
+
+    el("statsPeriod").addEventListener("change", loadEvents);
+
     /* ---------- Definições da loja ---------- */
 
     const SETTING_FIELDS = {
       store_name: "settingStoreName",
       whatsapp_number: "settingWhatsapp",
       delivery_message: "settingDelivery",
-      payment_message: "settingPayment"
+      payment_message: "settingPayment",
+      meta_pixel_id: "settingPixel"
     };
-    let settingsLogoUrl = "";
-    let settingsBanners = [];
-
-    function renderSettingsBanners() {
-      const box = el("settingsBannerList");
-      if (!settingsBanners.length) {
-        box.innerHTML = '<p class="help-text">Ainda não existem banners personalizados.</p>';
-        return;
-      }
-      box.innerHTML = settingsBanners.map((banner, index) => `
-        <div class="settings-banner-item" data-banner-index="${index}">
-          <img src="${escapeHTML(banner.url)}" alt="${escapeHTML(banner.alt || "Banner")}">
-          <div class="settings-banner-meta"><strong>${escapeHTML(banner.alt || "Banner " + (index + 1))}</strong><label><input type="checkbox" data-banner-active ${banner.active !== false ? "checked" : ""}> Mostrar na loja</label></div>
-          <div class="settings-banner-actions"><button type="button" data-banner-action="up">↑</button><button type="button" data-banner-action="down">↓</button><button type="button" data-banner-action="delete">Remover</button></div>
-        </div>
-      `).join("");
-    }
-
-    async function uploadStoreImage(file, folder) {
-      const cleanName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
-      const path = `store-assets/${folder}-${Date.now()}-${cleanName}`;
-      const { error } = await client.storage.from(BUCKET_NAME).upload(path, file, {
-        upsert: true,
-        contentType: file.type || "image/jpeg",
-        cacheControl: "3600"
-      });
-      if (error) throw error;
-      return client.storage.from(BUCKET_NAME).getPublicUrl(path).data.publicUrl;
-    }
-
-    el("settingLogoFile").addEventListener("change", function() {
-      const file = this.files && this.files[0];
-      const preview = el("settingLogoPreview");
-      if (!file) return;
-      preview.src = URL.createObjectURL(file);
-      preview.hidden = false;
-    });
-
-    el("settingsBannerList").addEventListener("click", function(event) {
-      const button = event.target.closest("[data-banner-action]");
-      if (!button) return;
-      const row = button.closest("[data-banner-index]");
-      const index = Number(row.dataset.bannerIndex);
-      const action = button.dataset.bannerAction;
-      if (action === "delete") settingsBanners.splice(index, 1);
-      if (action === "up" && index > 0) [settingsBanners[index - 1], settingsBanners[index]] = [settingsBanners[index], settingsBanners[index - 1]];
-      if (action === "down" && index < settingsBanners.length - 1) [settingsBanners[index + 1], settingsBanners[index]] = [settingsBanners[index], settingsBanners[index + 1]];
-      renderSettingsBanners();
-    });
-
-    el("settingsBannerList").addEventListener("change", function(event) {
-      if (!event.target.matches("[data-banner-active]")) return;
-      const row = event.target.closest("[data-banner-index]");
-      const banner = settingsBanners[Number(row.dataset.bannerIndex)];
-      if (banner) banner.active = event.target.checked;
-    });
 
     async function loadSettingsForm() {
       const message = el("settingsMessage");
       message.className = "message";
       message.textContent = "";
+
       const { data, error } = await client.from(SETTINGS_TABLE).select("*");
+
       if (error) {
-        message.textContent = 'Não foi possível ler a tabela "' + SETTINGS_TABLE + '": ' + error.message;
+        message.textContent =
+          'Não foi possível ler a tabela "' + SETTINGS_TABLE + '": ' + error.message;
         return;
       }
-      const values = {};
-      (data || []).forEach(row => { values[row.key] = row.value; });
-      Object.entries(SETTING_FIELDS).forEach(([key, fieldId]) => { el(fieldId).value = values[key] ?? ""; });
-      settingsLogoUrl = values.logo_url || "";
-      if (settingsLogoUrl) { el("settingLogoPreview").src = settingsLogoUrl; el("settingLogoPreview").hidden = false; }
-      el("settingOrderColor").value = /^#[0-9a-f]{6}$/i.test(values.order_button_color || "") ? values.order_button_color : "#198754";
-      el("settingAccentColor").value = /^#[0-9a-f]{6}$/i.test(values.accent_color || "") ? values.accent_color : "#c49a52";
-      try { settingsBanners = values.banners_json ? JSON.parse(values.banners_json) : []; } catch (_) { settingsBanners = []; }
-      if (!Array.isArray(settingsBanners)) settingsBanners = [];
-      renderSettingsBanners();
+
+      (data || []).forEach(row => {
+        const fieldId = SETTING_FIELDS[row.key];
+        if (fieldId) el(fieldId).value = row.value ?? "";
+      });
     }
 
     el("settingsForm").addEventListener("submit", async function(event) {
       event.preventDefault();
+
       const message = el("settingsMessage");
       const button = el("settingsSave");
+
       const whatsapp = el("settingWhatsapp").value.replace(/\D/g, "");
+
       if (el("settingWhatsapp").value.trim() && whatsapp.length < 9) {
         message.className = "message";
         message.textContent = "O número de WhatsApp parece incompleto.";
         return;
       }
+
       el("settingWhatsapp").value = whatsapp;
+      el("settingPixel").value = el("settingPixel").value.replace(/\D/g, "");
+
+      const rows = Object.entries(SETTING_FIELDS).map(([key, fieldId]) => ({
+        key,
+        value: el(fieldId).value.trim(),
+        updated_at: new Date().toISOString()
+      }));
+
       button.disabled = true;
       message.className = "message";
-      message.textContent = "A guardar definições e imagens...";
-      try {
-        const logoFile = el("settingLogoFile").files[0];
-        if (logoFile) settingsLogoUrl = await uploadStoreImage(logoFile, "logo");
-        const bannerFiles = Array.from(el("settingBannerFiles").files || []);
-        for (const file of bannerFiles) {
-          const url = await uploadStoreImage(file, "banner");
-          settingsBanners.push({ url, alt: file.name.replace(/\.[^.]+$/, ""), active: true });
-        }
-        settingsBanners = settingsBanners.map((banner, index) => ({ ...banner, sort_order: index }));
-        const rows = Object.entries(SETTING_FIELDS).map(([key, fieldId]) => ({ key, value: el(fieldId).value.trim(), updated_at: new Date().toISOString() }));
-        rows.push(
-          { key: "logo_url", value: settingsLogoUrl, updated_at: new Date().toISOString() },
-          { key: "order_button_color", value: el("settingOrderColor").value, updated_at: new Date().toISOString() },
-          { key: "accent_color", value: el("settingAccentColor").value, updated_at: new Date().toISOString() },
-          { key: "banners_json", value: JSON.stringify(settingsBanners), updated_at: new Date().toISOString() }
-        );
-        const { error } = await client.from(SETTINGS_TABLE).upsert(rows, { onConflict: "key" });
-        if (error) throw error;
-        el("settingLogoFile").value = "";
-        el("settingBannerFiles").value = "";
-        renderSettingsBanners();
-        message.className = "message ok-message";
-        message.textContent = "Definições guardadas. A loja já usa as novas personalizações.";
-      } catch (error) {
+      message.textContent = "A guardar...";
+
+      const { error } = await client.from(SETTINGS_TABLE).upsert(rows, { onConflict: "key" });
+
+      button.disabled = false;
+
+      if (error) {
         message.textContent = "Erro ao guardar: " + error.message;
-      } finally {
-        button.disabled = false;
+        return;
       }
+
+      message.className = "message ok-message";
+      message.textContent = "Definições guardadas. A loja já usa os novos dados.";
     });
 
     /* ---------- Palavra-passe ---------- */
@@ -2668,6 +2636,7 @@ console.log("SUPABASE:", window.supabaseClient);
       const checks = [
         [ORDERS_TABLE, "Encomendas"],
         [SETTINGS_TABLE, "Definições"],
+        [EVENTS_TABLE, "Atividade da loja"],
         ["products", "Produtos"]
       ];
 
@@ -2706,6 +2675,8 @@ console.log("SUPABASE:", window.supabaseClient);
 
         if (Date.now() - ordersLoadedAt > 20000) loadOrders();
       }
+
+      if (viewName === "statistics") loadEvents();
 
       if (viewName === "settings") {
         loadSettingsForm();
