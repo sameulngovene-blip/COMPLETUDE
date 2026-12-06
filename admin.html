@@ -384,6 +384,23 @@
     .settings-banner-actions { display:flex; gap:4px; flex-wrap:wrap; }
     .settings-banner-actions button { border:1px solid var(--border); background:#fff; border-radius:5px; padding:6px 8px; font-size:11px; }
     @media(max-width:700px) { .settings-extra-grid { grid-template-columns:1fr 1fr; } .settings-extra-grid .field:first-child { grid-column:1/-1; } .settings-banner-item { align-items:flex-start; flex-wrap:wrap; } .settings-banner-actions { margin-left:auto; } }
+  
+    /* EDIÇÃO DE ENCOMENDAS */
+    .order-edit-backdrop { position: fixed; inset: 0; z-index: 1000; background: #10181299; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
+    .order-edit-backdrop[hidden] { display: none !important; }
+    .order-edit-card { width: 100%; max-width: 760px; max-height: calc(100vh - 36px); overflow-y: auto; background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 20px 60px #0003; }
+    .order-edit-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+    .order-edit-heading h2 { font-size: 20px; margin-bottom: 5px; }
+    .order-edit-heading p { color: var(--muted); font-size: 13px; }
+    .order-edit-close { width: 34px; height: 34px; border: 0; border-radius: 8px; background: #f0f2f0; font-size: 24px; color: var(--text); }
+    .order-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .order-edit-grid label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; color: #4c554f; }
+    .order-edit-grid input, .order-edit-grid select { width: 100%; min-width: 0; padding: 11px; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--text); outline: none; }
+    .order-edit-grid input:focus, .order-edit-grid select:focus { border-color: var(--gold); }
+    .order-edit-grid .full { grid-column: 1 / -1; }
+    .order-edit-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    @media (max-width: 560px) { .order-edit-card { padding: 17px; } .order-edit-grid { grid-template-columns: 1fr; } .order-edit-grid .full { grid-column: auto; } .order-edit-actions button { flex: 1; } }
+
   </style>
 </head>
 <body>
@@ -668,6 +685,49 @@
             <p id="ordersMessage" class="message"></p>
           </section>
         </section>
+
+        <!-- MODAL DE EDIÇÃO DE ENCOMENDA -->
+        <div class="order-edit-backdrop" id="orderEditModal" hidden>
+          <section class="order-edit-card" role="dialog" aria-modal="true" aria-labelledby="orderEditTitle">
+            <div class="order-edit-heading">
+              <div>
+                <h2 id="orderEditTitle">Editar encomenda</h2>
+                <p id="orderEditSubtitle">Altera os dados e guarda as modificações.</p>
+              </div>
+              <button type="button" class="order-edit-close" id="closeOrderEdit" aria-label="Fechar">×</button>
+            </div>
+            <form id="orderEditForm">
+              <input type="hidden" id="editOrderId">
+              <div class="order-edit-grid">
+                <label>Nome do cliente<input id="editOrderName" type="text" required></label>
+                <label>Telefone<input id="editOrderPhone" type="text"></label>
+                <label>Produto<input id="editOrderProduct" type="text" required></label>
+                <label>Cor<input id="editOrderColor" type="text"></label>
+                <label>Tamanho<input id="editOrderSize" type="text"></label>
+                <label>Quantidade<input id="editOrderQty" type="number" min="1" step="1" required></label>
+                <label>Preço unitário (Mts)<input id="editOrderUnit" type="number" min="0" step="0.01"></label>
+                <label>Total (Mts)<input id="editOrderTotal" type="number" min="0" step="0.01"></label>
+                <label>Cidade<input id="editOrderCity" type="text"></label>
+                <label>Bairro<input id="editOrderHood" type="text"></label>
+                <label class="full">Endereço / referência<input id="editOrderAddress" type="text"></label>
+                <label>Dia preferido<input id="editOrderDate" type="text" placeholder="Ex.: 10/12/2026"></label>
+                <label>Estado
+                  <select id="editOrderStatus">
+                    <option value="pending">Pendente</option>
+                    <option value="confirmed">Confirmada</option>
+                    <option value="delivered">Entregue</option>
+                    <option value="cancelled">Cancelada</option>
+                  </select>
+                </label>
+              </div>
+              <p id="orderEditMessage" class="message"></p>
+              <div class="order-edit-actions">
+                <button type="button" class="secondary-button" id="cancelOrderEdit">Cancelar</button>
+                <button type="submit" class="primary-button" id="saveOrderEdit">Guardar alterações</button>
+              </div>
+            </form>
+          </section>
+        </div>
 
         <!-- CLIENTES -->
         <section class="admin-view" id="view-customers">
@@ -1680,7 +1740,8 @@ console.log("SUPABASE:", window.supabaseClient);
         hood: String(pick(row, F.hood)),
         address: String(pick(row, F.address)),
         date: String(pick(row, F.date)),
-        notes: String(pick(row, F.notes))
+        notes: String(pick(row, F.notes)),
+        raw: row
       };
     }
 
@@ -1892,6 +1953,8 @@ console.log("SUPABASE:", window.supabaseClient);
 
               ${wa ? `<a class="small-button wa-button" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
 
+              <button type="button" class="small-button" data-edit-order="${escapeHTML(order.id)}">Editar</button>
+
               <button type="button" class="small-button delete-button" data-delete-order="${escapeHTML(order.id)}">
                 Eliminar
               </button>
@@ -1902,6 +1965,110 @@ console.log("SUPABASE:", window.supabaseClient);
       }).join("");
     }
 
+    function orderColumn(order, fieldName) {
+      const raw = order && order.raw ? order.raw : {};
+      const candidates = ORDER_FIELDS[fieldName] || [];
+      return candidates.find(key => Object.prototype.hasOwnProperty.call(raw, key)) || null;
+    }
+
+    function showOrderEdit(order) {
+      el("editOrderId").value = String(order.id);
+      el("editOrderName").value = order.name === "Sem nome" ? "" : order.name;
+      el("editOrderPhone").value = order.phone;
+      el("editOrderProduct").value = order.product === "Produto" ? "" : order.product;
+      el("editOrderColor").value = order.color;
+      el("editOrderSize").value = order.size;
+      el("editOrderQty").value = order.qty;
+      el("editOrderUnit").value = order.unit;
+      el("editOrderTotal").value = order.total;
+      el("editOrderCity").value = order.city;
+      el("editOrderHood").value = order.hood;
+      el("editOrderAddress").value = order.address;
+      el("editOrderDate").value = order.date;
+      el("editOrderStatus").value = order.status;
+      el("orderEditMessage").textContent = "";
+      el("orderEditMessage").className = "message";
+      el("orderEditModal").dataset.orderId = String(order.id);
+      el("orderEditModal").hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeOrderEdit() {
+      el("orderEditModal").hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    el("closeOrderEdit").addEventListener("click", closeOrderEdit);
+    el("cancelOrderEdit").addEventListener("click", closeOrderEdit);
+    el("orderEditModal").addEventListener("click", event => {
+      if (event.target === el("orderEditModal")) closeOrderEdit();
+    });
+
+    el("orderEditForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const id = el("editOrderId").value;
+      const order = orders.find(item => String(item.id) === id);
+      if (!order) return;
+
+      const qty = Math.max(1, Number(el("editOrderQty").value) || 1);
+      const unit = Math.max(0, Number(el("editOrderUnit").value) || 0);
+      const totalInput = el("editOrderTotal").value;
+      const total = totalInput === "" ? qty * unit : Math.max(0, Number(totalInput) || 0);
+      const status = el("editOrderStatus").value;
+      const values = {
+        name: el("editOrderName").value.trim(),
+        phone: el("editOrderPhone").value.trim(),
+        product: el("editOrderProduct").value.trim(),
+        color: el("editOrderColor").value.trim(),
+        size: el("editOrderSize").value.trim(),
+        qty,
+        unit,
+        total,
+        city: el("editOrderCity").value.trim(),
+        hood: el("editOrderHood").value.trim(),
+        address: el("editOrderAddress").value.trim(),
+        date: el("editOrderDate").value.trim()
+      };
+
+      if (!values.name || !values.product) {
+        el("orderEditMessage").textContent = "Preenche pelo menos o nome do cliente e o produto.";
+        return;
+      }
+
+      const payload = {};
+      Object.entries(values).forEach(([field, value]) => {
+        const column = orderColumn(order, field);
+        if (column) payload[column] = value;
+      });
+      payload[statusColumn] = statusValueToWrite(status);
+
+      const saveButton = el("saveOrderEdit");
+      saveButton.disabled = true;
+      saveButton.textContent = "A guardar...";
+      el("orderEditMessage").textContent = "";
+
+      try {
+        const { data, error } = await client
+          .from(ORDERS_TABLE)
+          .update(payload)
+          .eq("id", order.id)
+          .select("id")
+          .maybeSingle();
+
+        if (error) throw error;
+        if (!data) throw new Error("Nenhuma encomenda foi alterada. Verifica as permissões UPDATE da tabela orders no Supabase.");
+
+        closeOrderEdit();
+        await loadOrders();
+        alert("Encomenda atualizada com sucesso.");
+      } catch (error) {
+        el("orderEditMessage").textContent = "Não foi possível guardar: " + (error.message || error);
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Guardar alterações";
+      }
+    });
+
     el("ordersList").addEventListener("change", async function(event) {
       const select = event.target.closest("[data-status-for]");
       if (!select) return;
@@ -1910,48 +2077,68 @@ console.log("SUPABASE:", window.supabaseClient);
       const order = orders.find(item => String(item.id) === id);
       if (!order) return;
 
+      const previousStatus = order.status;
       const newStatus = select.value;
       const writeValue = statusValueToWrite(newStatus);
-
       select.disabled = true;
 
-      const { error } = await client
-        .from(ORDERS_TABLE)
-        .update({ [statusColumn]: writeValue })
-        .eq("id", order.id);
+      try {
+        const { data, error } = await client
+          .from(ORDERS_TABLE)
+          .update({ [statusColumn]: writeValue })
+          .eq("id", order.id)
+          .select("id")
+          .maybeSingle();
 
-      select.disabled = false;
+        if (error) throw error;
+        if (!data) throw new Error("Nenhuma encomenda foi alterada. Verifica as permissões UPDATE da tabela orders no Supabase.");
 
-      if (error) {
-        alert("Erro ao atualizar o estado: " + error.message);
-        select.value = order.status;
-        return;
+        order.status = newStatus;
+        order.statusRaw = writeValue;
+        if (order.raw) order.raw[statusColumn] = writeValue;
+        renderAllOrderViews();
+      } catch (error) {
+        alert("Erro ao atualizar o estado: " + (error.message || error));
+        select.value = previousStatus;
+      } finally {
+        select.disabled = false;
       }
-
-      order.status = newStatus;
-      order.statusRaw = writeValue;
-
-      renderAllOrderViews();
     });
 
     el("ordersList").addEventListener("click", async function(event) {
+      const editButton = event.target.closest("[data-edit-order]");
+      if (editButton) {
+        const orderToEdit = orders.find(item => String(item.id) === editButton.dataset.editOrder);
+        if (orderToEdit) showOrderEdit(orderToEdit);
+        return;
+      }
+
       const button = event.target.closest("[data-delete-order]");
       if (!button) return;
 
       const order = orders.find(item => String(item.id) === button.dataset.deleteOrder);
       if (!order) return;
 
-      if (!confirm("Eliminar a encomenda " + order.shortId + " de " + order.name + "?")) return;
+      if (!confirm("Eliminar a encomenda " + order.shortId + " de " + order.name + "? Esta ação não pode ser desfeita.")) return;
 
-      const { error } = await client.from(ORDERS_TABLE).delete().eq("id", order.id);
+      button.disabled = true;
+      try {
+        const { data, error } = await client
+          .from(ORDERS_TABLE)
+          .delete()
+          .eq("id", order.id)
+          .select("id")
+          .maybeSingle();
 
-      if (error) {
-        alert("Erro ao eliminar a encomenda: " + error.message);
-        return;
+        if (error) throw error;
+        if (!data) throw new Error("A encomenda não foi eliminada. Verifica as permissões DELETE da tabela orders no Supabase.");
+
+        orders = orders.filter(item => item !== order);
+        renderAllOrderViews();
+      } catch (error) {
+        alert("Erro ao eliminar a encomenda: " + (error.message || error));
+        button.disabled = false;
       }
-
-      orders = orders.filter(item => item !== order);
-      renderAllOrderViews();
     });
 
     ["ordersSearch", "ordersStatusFilter", "ordersPeriod"].forEach(id => {
