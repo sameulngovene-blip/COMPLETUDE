@@ -2642,15 +2642,40 @@ console.log("SUPABASE:", window.supabaseClient);
 
       const html = [];
 
-      for (const [table, label] of checks) {
-        const { count, error } = await client
-          .from(table)
-          .select("*", { count: "exact", head: true });
+      /* quem está com sessão iniciada (útil para as permissões) */
+      try {
+        const { data } = await client.auth.getUser();
 
-        html.push(error
-          ? `<div class="diag-item fail"><b>✗</b><span><strong>${label}</strong> (${escapeHTML(table)}): ${escapeHTML(error.message)}</span></div>`
-          : `<div class="diag-item ok"><b>✓</b><span><strong>${label}</strong> (${escapeHTML(table)}): ligação certa, ${count ?? 0} registo(s).</span></div>`
-        );
+        if (data && data.user) {
+          html.push(
+            `<div class="diag-item"><b>i</b><span>Sessão iniciada como <strong>${escapeHTML(data.user.email || "sem e-mail")}</strong><br>ID: ${escapeHTML(data.user.id)}</span></div>`
+          );
+        }
+      } catch (error) {}
+
+      for (const [table, label] of checks) {
+        /* leitura normal (e não "head"), para o erro trazer mensagem */
+        const { data, count, error } = await client
+          .from(table)
+          .select("*", { count: "exact" })
+          .limit(1);
+
+        if (error) {
+          const detail =
+            error.message ||
+            error.details ||
+            error.hint ||
+            (error.code ? "código " + error.code : "") ||
+            "erro sem mensagem (a tabela pode não existir ou estar bloqueada)";
+
+          html.push(
+            `<div class="diag-item fail"><b>✗</b><span><strong>${label}</strong> (${escapeHTML(table)}): ${escapeHTML(detail)}</span></div>`
+          );
+        } else {
+          html.push(
+            `<div class="diag-item ok"><b>✓</b><span><strong>${label}</strong> (${escapeHTML(table)}): ligação certa, ${count ?? (data || []).length} registo(s).</span></div>`
+          );
+        }
       }
 
       box.innerHTML = html.join("");
