@@ -115,6 +115,7 @@
       .hero-next { right: 24px; }
     }
   </style>
+  <link rel="stylesheet" href="produto.css?v=1">
 </head>
 
 <body>
@@ -289,7 +290,7 @@
           <svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.8-8 10.6-8 10.6Z" /></svg>
         </button>
 
-        <button type="button" id="detailOrderButton">Fazer o pedido</button>
+        <button type="button" id="detailOrderButton">Encomendar e pagar na entrega</button>
 
       </div>
 
@@ -333,6 +334,8 @@
       <h2 id="orderModalTitle">Finalize o seu pedido</h2>
 
       <p>Preencha os seus dados para confirmar a encomenda pelo WhatsApp.</p>
+
+      <div class="pay-note">Pagamento só na entrega</div>
 
       <div class="selected-product" id="selectedProduct"></div>
 
@@ -395,6 +398,7 @@
   <script src="supabase-config.js?v=1"></script>
   <script src="products.js?v=3"></script>
   <script src="script.js?v=11"></script>
+  <script src="produto.js?v=1"></script>
 
 </body>
 </html>

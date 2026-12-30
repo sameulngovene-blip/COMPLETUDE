@@ -533,6 +533,13 @@
               <div id="preview" class="image-preview"></div>
             </div>
 
+            <div class="field full-field">
+              <label for="productVideo">Vídeo do produto</label>
+              <input type="file" id="productVideo" accept="video/mp4,video/webm">
+              <small class="help-text">Um vídeo MP4 ou WebM, até 50 MB. Ao editar, o vídeo actual é mantido se não escolher outro.</small>
+              <label><input type="checkbox" id="removeVideo"> Remover o vídeo actual</label>
+            </div>
+
           </div>
 
           <label class="availability-check">
@@ -1369,6 +1376,14 @@ console.log("SUPABASE:", window.supabaseClient);
         return;
       }
 
+      const videoFile = document.getElementById("productVideo").files[0];
+      const removeVideo = document.getElementById("removeVideo").checked;
+
+      if (videoFile && videoFile.size > 50 * 1024 * 1024) {
+        setFormMessage("O vídeo não pode passar de 50 MB.");
+        return;
+      }
+
       saveButton.disabled = true;
       saveButton.textContent = "A GUARDAR...";
       setFormMessage("");
@@ -1392,6 +1407,12 @@ console.log("SUPABASE:", window.supabaseClient);
           available,
           updated_at: new Date().toISOString()
         };
+
+        if (videoFile) {
+          productData.video = (await uploadImages([videoFile], slug))[0];
+        } else if (removeVideo) {
+          productData.video = null;
+        }
 
         let result;
 
